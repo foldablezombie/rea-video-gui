@@ -4,7 +4,9 @@
 
 **English** · [한국어](ko.md) · [日本語](ja.md) · [简体中文](zh.md) · [Русский](ru.md) · [Español](es.md) · [Português](pt.md) · [Français](fr.md) · [Deutsch](de.md) · [Tiếng Việt](vi.md) · [বাংলা](bn.md) · [Türkçe](tr.md)
 
-Edit ordinary video and REA Video breakdowns locally, then save shot-by-shot directions for an agent. The package includes Python, Pillow, PyYAML, FFmpeg and FFprobe. No account, API key, REA Video or Capsule Cinema installation is required.
+Edit ordinary video and REA Video breakdowns locally, then save shot-by-shot directions for an agent. The package includes Python, Pillow, PyYAML. No account, API key, REA Video or Capsule Cinema installation is required.
+
+Download the archive for your system from [GitHub Releases](https://github.com/foldablezombie/rea-video-gui/releases/tag/v0.2). Extract it completely and keep the launcher with its folders. Install [FFmpeg](https://ffmpeg.org/download.html) with FFprobe and make both commands available on your PATH.
 
 ## Start the editor
 

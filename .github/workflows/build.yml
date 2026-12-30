@@ -30,10 +30,11 @@ jobs:
       - run: cargo test --locked --manifest-path src-tauri/Cargo.toml --release --target-dir .cache/target
       - run: python -X utf8 packaging/build.py ${{ matrix.target }}
       - run: python -X utf8 packaging/verify.py ${{ matrix.target }}
+      - run: python -X utf8 packaging/github_bundle.py ${{ matrix.target }}
       - uses: actions/upload-artifact@v4
         with:
           name: rea-video-gui-0.2-${{ matrix.target }}
           path: |
-            builds/*.zip
-            builds/*.tar.gz
-            builds/*.sha256
+            builds/github/*.zip
+            builds/github/*.tar.gz
+            builds/github/*.sha256

@@ -14,7 +14,7 @@ Open a video or a REA Video breakdown and mark a range on the timeline. Write sh
 
 ## Install and launch
 
-Extract the entire 0.2 archive for your system. Keep the launcher and its folders together. On GitHub, open a successful **Actions → Portable packages** run to download its build artifacts.
+Download the archive for your system from [GitHub Releases](https://github.com/foldablezombie/rea-video-gui/releases/tag/v0.2). Extract it completely and keep the launcher with its folders. Install [FFmpeg](https://ffmpeg.org/download.html) with FFprobe and make both commands available on your PATH.
 
 - **macOS · Apple Silicon**　`rea-video-gui-0.2-macos-arm64.zip` → `rea-video-gui.app`
 - **Windows x64 · WebView2**　`rea-video-gui-0.2-windows-x64.zip` → `rea-video-gui.exe`

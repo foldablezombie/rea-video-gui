@@ -4,7 +4,9 @@
 
 [English](en.md) · [한국어](ko.md) · [日本語](ja.md) · [简体中文](zh.md) · [Русский](ru.md) · [Español](es.md) · [Português](pt.md) · [Français](fr.md) · [Deutsch](de.md) · **Tiếng Việt** · [বাংলা](bn.md) · [Türkçe](tr.md)
 
-Chỉnh sửa video và bản phân tích REA Video trên máy, sau đó lưu chỉ dẫn từng cảnh cho trợ lý. Gói có Python, Pillow, PyYAML, FFmpeg và FFprobe. Không cần tài khoản, khóa API hay cài REA Video hoặc Capsule Cinema.
+Chỉnh sửa video và bản phân tích REA Video trên máy, sau đó lưu chỉ dẫn từng cảnh cho trợ lý. Gói có Python, Pillow, PyYAML. Không cần tài khoản, khóa API hay cài REA Video hoặc Capsule Cinema.
+
+Tải gói phù hợp với hệ điều hành từ [GitHub Releases](https://github.com/foldablezombie/rea-video-gui/releases/tag/v0.2). Giải nén toàn bộ và giữ tệp chạy cùng các thư mục đi kèm. Cài [FFmpeg](https://ffmpeg.org/download.html) kèm FFprobe và thêm cả hai lệnh vào PATH.
 
 ## Khởi động
 

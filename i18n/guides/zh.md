@@ -4,7 +4,9 @@
 
 [English](en.md) · [한국어](ko.md) · [日本語](ja.md) · **简体中文** · [Русский](ru.md) · [Español](es.md) · [Português](pt.md) · [Français](fr.md) · [Deutsch](de.md) · [Tiếng Việt](vi.md) · [বাংলা](bn.md) · [Türkçe](tr.md)
 
-在本机编辑普通视频和 REA Video 分析结果，按镜头保存给智能体的制作指令。发行包内含 Python、Pillow、PyYAML、FFmpeg 和 FFprobe。无需账号、API 密钥，也无需安装 REA Video 或 Capsule Cinema。
+在本机编辑普通视频和 REA Video 分析结果，按镜头保存给智能体的制作指令。发行包内含 Python、Pillow、PyYAML。无需账号、API 密钥，也无需安装 REA Video 或 Capsule Cinema。
+
+从 [GitHub Releases](https://github.com/foldablezombie/rea-video-gui/releases/tag/v0.2) 下载适合你系统的压缩包，完整解压并将启动程序和附带的文件夹放在一起。请安装 [FFmpeg](https://ffmpeg.org/download.html)，确保在 PATH 中可以找到 ffmpeg 和 ffprobe。
 
 ## 启动编辑器
 

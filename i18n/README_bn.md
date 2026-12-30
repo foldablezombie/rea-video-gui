@@ -14,7 +14,7 @@
 
 ## ইনস্টল ও চালু করা
 
-আপনার সিস্টেমের জন্য 0.2 প্যাকেজটি পুরোপুরি আনজিপ করুন। চালু করার ফাইল ও সঙ্গে থাকা ফোল্ডারগুলো একসঙ্গে রাখুন। GitHub-এ বিল্ড করলে **Actions → Portable packages** থেকে সফল রানটি খুলে আপনার সিস্টেমের আর্টিফ্যাক্টটি ডাউনলোড করুন।
+[GitHub Releases](https://github.com/foldablezombie/rea-video-gui/releases/tag/v0.2) থেকে আপনার সিস্টেমের জন্য আর্কাইভটি ডাউনলোড করে পুরোটা আনজিপ করুন। চালু করার ফাইল ও সব ফোল্ডার একসঙ্গে রাখুন। FFprobe সহ [FFmpeg](https://ffmpeg.org/download.html) ইনস্টল করে দুটি কমান্ডই PATH-এ যোগ করুন।
 
 - **macOS · Apple Silicon**　`rea-video-gui-0.2-macos-arm64.zip` → `rea-video-gui.app`
 - **Windows x64 · WebView2**　`rea-video-gui-0.2-windows-x64.zip` → `rea-video-gui.exe`

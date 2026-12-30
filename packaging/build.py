@@ -110,21 +110,22 @@ def sync(target):
         run('codesign','--force','--sign','-',base/(PRODUCT+'.app'))
     return base
 
-def archive(base,target):
+def archive(base,target,output=OUT):
+    output.mkdir(parents=True,exist_ok=True)
     if target.startswith('linux'):
-        out=OUT/(base.name+'.tar.gz')
+        out=output/(base.name+'.tar.gz')
         with tarfile.open(out,'w:gz',compresslevel=4) as tar:tar.add(base,arcname=base.name)
     else:
-        out=OUT/(base.name+'.zip')
+        out=output/(base.name+'.zip')
         if target=='macos-arm64':
             if out.exists():out.unlink()
             run('ditto','-c','-k','--norsrc','--keepParent',base,out)
         else:
             with zipfile.ZipFile(out,'w',compression=zipfile.ZIP_DEFLATED,compresslevel=4) as z:
                 for item in base.rglob('*'):
-                    if item.is_file():z.write(item,item.relative_to(OUT))
+                    if item.is_file():z.write(item,item.relative_to(base.parent))
     with out.open('rb') as f:digest=hashlib.file_digest(f,'sha256').hexdigest()
-    (OUT/(out.name+'.sha256')).write_text(f'{digest}  {out.name}\n',encoding='utf8')
+    (output/(out.name+'.sha256')).write_text(f'{digest}  {out.name}\n',encoding='utf8')
     print(out,digest,flush=True)
 
 if __name__=='__main__':

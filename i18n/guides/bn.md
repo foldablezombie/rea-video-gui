@@ -4,7 +4,9 @@
 
 [English](en.md) · [한국어](ko.md) · [日本語](ja.md) · [简体中文](zh.md) · [Русский](ru.md) · [Español](es.md) · [Português](pt.md) · [Français](fr.md) · [Deutsch](de.md) · [Tiếng Việt](vi.md) · **বাংলা** · [Türkçe](tr.md)
 
-নিজের কম্পিউটারে ভিডিও ও REA Video বিশ্লেষণ সম্পাদনা করে এজেন্টের জন্য শট অনুযায়ী নির্দেশনা রাখুন। প্যাকেজে Python, Pillow, PyYAML, FFmpeg ও FFprobe আছে। অ্যাকাউন্ট, API কী, REA Video বা Capsule Cinema ইনস্টল করার প্রয়োজন নেই।
+নিজের কম্পিউটারে ভিডিও ও REA Video বিশ্লেষণ সম্পাদনা করে এজেন্টের জন্য শট অনুযায়ী নির্দেশনা রাখুন। প্যাকেজে Python, Pillow, PyYAML আছে। অ্যাকাউন্ট, API কী, REA Video বা Capsule Cinema ইনস্টল করার প্রয়োজন নেই।
+
+[GitHub Releases](https://github.com/foldablezombie/rea-video-gui/releases/tag/v0.2) থেকে আপনার সিস্টেমের জন্য আর্কাইভটি ডাউনলোড করে পুরোটা আনজিপ করুন। চালু করার ফাইল ও সব ফোল্ডার একসঙ্গে রাখুন। FFprobe সহ [FFmpeg](https://ffmpeg.org/download.html) ইনস্টল করে দুটি কমান্ডই PATH-এ যোগ করুন।
 
 ## শুরু
 

@@ -4,7 +4,9 @@
 
 [English](en.md) · **한국어** · [日本語](ja.md) · [简体中文](zh.md) · [Русский](ru.md) · [Español](es.md) · [Português](pt.md) · [Français](fr.md) · [Deutsch](de.md) · [Tiếng Việt](vi.md) · [বাংলা](bn.md) · [Türkçe](tr.md)
 
-REA Video의 분석 자료와 일반 영상을 편집하고, 구간별 연출 지시를 저장하는 로컬 편집기입니다. 실행 파일이 컴퓨터 안에서 편집 서버를 시작하고 Tauri 2 기반 전용 창을 엽니다. 앱에는 Python, Pillow, PyYAML, FFmpeg, FFprobe가 포함됩니다. 계정, API 키, 유료 서비스, REA Video 또는 Capsule Cinema 설치가 필요 없습니다.
+REA Video의 분석 자료와 일반 영상을 편집하고, 구간별 연출 지시를 저장하는 로컬 편집기입니다. 실행 파일이 컴퓨터 안에서 편집 서버를 시작하고 Tauri 2 기반 전용 창을 엽니다. 앱에는 Python, Pillow, PyYAML이 포함됩니다. 계정, API 키, 유료 서비스, REA Video 또는 Capsule Cinema 설치가 필요 없습니다.
+
+[GitHub Releases](https://github.com/foldablezombie/rea-video-gui/releases/tag/v0.2)에서 운영체제에 맞는 압축 파일을 받아 전부 풀고, 실행 파일과 동봉된 폴더를 함께 두세요. [FFmpeg](https://ffmpeg.org/download.html)를 설치하고 터미널에서 `ffmpeg`와 `ffprobe`를 모두 실행할 수 있도록 PATH를 설정하세요.
 
 ## 시작하기
 

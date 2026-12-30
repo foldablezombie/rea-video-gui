@@ -4,7 +4,9 @@
 
 [English](en.md) · [한국어](ko.md) · **日本語** · [简体中文](zh.md) · [Русский](ru.md) · [Español](es.md) · [Português](pt.md) · [Français](fr.md) · [Deutsch](de.md) · [Tiếng Việt](vi.md) · [বাংলা](bn.md) · [Türkçe](tr.md)
 
-通常の動画や REA Video の解析結果をローカルで編集し、カットごとの制作指示をエージェント用に保存します。Python、Pillow、PyYAML、FFmpeg、FFprobe を同梱しています。アカウント、API キー、REA Video や Capsule Cinema のインストールは不要です。
+通常の動画や REA Video の解析結果をローカルで編集し、カットごとの制作指示をエージェント用に保存します。Python、Pillow、PyYAML を同梱しています。アカウント、API キー、REA Video や Capsule Cinema のインストールは不要です。
+
+[GitHub Releases](https://github.com/foldablezombie/rea-video-gui/releases/tag/v0.2) からお使いの OS 用のファイルをダウンロードしてすべて展開し、実行ファイルと同梱フォルダーを一緒に保管してください。[FFmpeg](https://ffmpeg.org/download.html) をインストールし、ffmpeg と ffprobe の両方に PATH を通してください。
 
 ## 起動
 

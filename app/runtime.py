@@ -59,7 +59,13 @@ def locale_script(header,choice='auto'):
 def tool(name):
     binary=ROOT.parent/'bin'/(name+('.exe' if os.name=='nt' else ''))
     if binary.is_file():return str(binary)
-    return shutil.which(name) or name
+    found=shutil.which(name)
+    if found:return found
+    # Finder may start the app without the shell's Homebrew directories.
+    if sys.platform=='darwin':
+        found=shutil.which(name,path='/opt/homebrew/bin:/usr/local/bin')
+        if found:return found
+    return name
 
 def process(args,**options):
     if os.name=='nt':options['creationflags']=subprocess.CREATE_NO_WINDOW

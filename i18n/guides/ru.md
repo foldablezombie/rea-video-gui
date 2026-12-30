@@ -4,7 +4,9 @@
 
 [English](en.md) · [한국어](ko.md) · [日本語](ja.md) · [简体中文](zh.md) · **Русский** · [Español](es.md) · [Português](pt.md) · [Français](fr.md) · [Deutsch](de.md) · [Tiếng Việt](vi.md) · [বাংলা](bn.md) · [Türkçe](tr.md)
 
-Редактируйте видео и разборы REA Video на своём компьютере, сохраняйте указания агенту по каждому плану. В комплекте Python, Pillow, PyYAML, FFmpeg и FFprobe. Аккаунт, ключ API и установка REA Video или Capsule Cinema не требуются.
+Редактируйте видео и разборы REA Video на своём компьютере, сохраняйте указания агенту по каждому плану. В комплекте Python, Pillow, PyYAML. Аккаунт, ключ API и установка REA Video или Capsule Cinema не требуются.
+
+Скачайте архив для вашей системы из [GitHub Releases](https://github.com/foldablezombie/rea-video-gui/releases/tag/v0.2). Распакуйте его целиком и оставьте программу рядом с папками из архива. Установите [FFmpeg](https://ffmpeg.org/download.html) с FFprobe и добавьте обе программы в PATH.
 
 ## Запуск
 

@@ -14,7 +14,7 @@ Ouvrez une vidéo ou une analyse REA Video et délimitez un passage sur la timel
 
 ## Installation et lancement
 
-Décompressez entièrement l’archive 0.2 de votre système. Gardez le lanceur et les dossiers fournis ensemble. Si vous compilez sur GitHub, ouvrez une exécution réussie dans **Actions → Portable packages** et téléchargez l’artefact adapté à votre système.
+Téléchargez l’archive de votre système sur [GitHub Releases](https://github.com/foldablezombie/rea-video-gui/releases/tag/v0.2). Décompressez-la entièrement et gardez le lanceur avec les dossiers fournis. Installez [FFmpeg](https://ffmpeg.org/download.html) avec FFprobe et ajoutez les deux commandes au PATH.
 
 - **macOS · Apple Silicon**　`rea-video-gui-0.2-macos-arm64.zip` → `rea-video-gui.app`
 - **Windows x64 · WebView2**　`rea-video-gui-0.2-windows-x64.zip` → `rea-video-gui.exe`

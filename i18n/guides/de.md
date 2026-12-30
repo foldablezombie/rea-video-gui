@@ -4,7 +4,9 @@
 
 [English](en.md) · [한국어](ko.md) · [日本語](ja.md) · [简体中文](zh.md) · [Русский](ru.md) · [Español](es.md) · [Português](pt.md) · [Français](fr.md) · **Deutsch** · [Tiếng Việt](vi.md) · [বাংলা](bn.md) · [Türkçe](tr.md)
 
-Videos und REA-Video-Analysen lokal bearbeiten und Anweisungen pro Szene für einen Agenten speichern. Python, Pillow, PyYAML, FFmpeg und FFprobe sind enthalten. Kein Konto, kein API-Schlüssel und keine Installation von REA Video oder Capsule Cinema erforderlich.
+Videos und REA-Video-Analysen lokal bearbeiten und Anweisungen pro Szene für einen Agenten speichern. Python, Pillow, PyYAML sind enthalten. Kein Konto, kein API-Schlüssel und keine Installation von REA Video oder Capsule Cinema erforderlich.
+
+Lade das Archiv für dein System von [GitHub Releases](https://github.com/foldablezombie/rea-video-gui/releases/tag/v0.2) herunter. Entpacke es vollständig und lass die Startdatei und die enthaltenen Ordner zusammen. Installiere [FFmpeg](https://ffmpeg.org/download.html) mit FFprobe und füge beide Programme zum PATH hinzu.
 
 ## Start
 

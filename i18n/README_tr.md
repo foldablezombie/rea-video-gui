@@ -14,7 +14,7 @@ Bir videoyu veya REA Video analizini açıp zaman çizelgesinde bir aralık seç
 
 ## Kurulum ve başlatma
 
-Sisteminize uygun 0.2 arşivini tamamen çıkarın. Başlatıcıyı ve beraberindeki klasörleri bir arada tutun. GitHub üzerinde derlediyseniz **Actions → Portable packages** bölümünde başarılı çalıştırmayı açıp sisteminizin derleme çıktısını indirin.
+[GitHub Releases](https://github.com/foldablezombie/rea-video-gui/releases/tag/v0.2) üzerinden sisteminize uygun arşivi indirin. Tamamını çıkarın ve çalıştırma dosyasını klasörlerle birlikte tutun. [FFmpeg](https://ffmpeg.org/download.html) ile FFprobe’u kurun ve her iki komutu da PATH’e ekleyin.
 
 - **macOS · Apple Silicon**　`rea-video-gui-0.2-macos-arm64.zip` → `rea-video-gui.app`
 - **Windows x64 · WebView2**　`rea-video-gui-0.2-windows-x64.zip` → `rea-video-gui.exe`

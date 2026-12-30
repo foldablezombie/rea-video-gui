@@ -14,7 +14,7 @@
 
 ## インストールと起動
 
-お使いの OS 用の 0.2 配布ファイルをすべて展開し、実行ファイルと同梱フォルダーを一緒に保管してください。 GitHub でビルドした場合は **Actions → Portable packages** の成功した実行から、OS に合う成果物をダウンロードします。
+[GitHub Releases](https://github.com/foldablezombie/rea-video-gui/releases/tag/v0.2) からお使いの OS 用のファイルをダウンロードしてすべて展開し、実行ファイルと同梱フォルダーを一緒に保管してください。[FFmpeg](https://ffmpeg.org/download.html) をインストールし、ffmpeg と ffprobe の両方に PATH を通してください。
 
 - **macOS · Apple Silicon**　`rea-video-gui-0.2-macos-arm64.zip` → `rea-video-gui.app`
 - **Windows x64 · WebView2**　`rea-video-gui-0.2-windows-x64.zip` → `rea-video-gui.exe`

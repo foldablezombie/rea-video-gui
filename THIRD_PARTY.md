@@ -1,6 +1,8 @@
 # Bundled components for rea-video-gui 0.2
 
-The app runs locally. The release includes a standalone CPython runtime and two separate media command-line programs. The exact download URLs and SHA-256 or SHA-512 hashes are recorded in `dependencies.json` in each bundle and in `packaging/dependencies.json` in the source project.
+GitHub downloads include the Python runtime. Install [FFmpeg and FFprobe](https://ffmpeg.org/download.html) separately and put both on PATH. On macOS the app also checks `/opt/homebrew/bin` and `/usr/local/bin`.
+
+Local test builds produced by `packaging/build.py` bundle the two media programs listed below. The pinned macOS FFmpeg reports `--enable-nonfree` and cannot be redistributed. See the [FFmpeg license notes](https://ffmpeg.org/doxygen/trunk/md_LICENSE.html). Run `python packaging/github_bundle.py <target>` after building locally to create an archive in `builds/github/` that excludes both tools. The exact download URLs and SHA-256 or SHA-512 hashes are recorded in `dependencies.json` in each bundle and in `packaging/dependencies.json` in the source project.
 
 | Component | Version or source | Notices |
 |---|---|---|

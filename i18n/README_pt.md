@@ -14,7 +14,7 @@ Abra um vídeo ou uma análise do REA Video e marque um trecho na linha do tempo
 
 ## Instalação e execução
 
-Extraia todo o pacote 0.2 do seu sistema. Deixe o executável junto das pastas incluídas. Se você compilou no GitHub, abra uma execução bem-sucedida em **Actions → Portable packages** e baixe o artefato do seu sistema.
+Baixe o arquivo do seu sistema em [GitHub Releases](https://github.com/foldablezombie/rea-video-gui/releases/tag/v0.2). Extraia tudo e mantenha o executável junto às pastas incluídas. Instale o [FFmpeg](https://ffmpeg.org/download.html) com o FFprobe e adicione os dois comandos ao PATH.
 
 - **macOS · Apple Silicon**　`rea-video-gui-0.2-macos-arm64.zip` → `rea-video-gui.app`
 - **Windows x64 · WebView2**　`rea-video-gui-0.2-windows-x64.zip` → `rea-video-gui.exe`

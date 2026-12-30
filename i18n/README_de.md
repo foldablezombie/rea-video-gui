@@ -14,7 +14,7 @@
 
 ## Installation und Start
 
-Entpacke das gesamte Archiv der Version 0.2 für dein System. Lass die Startdatei und die mitgelieferten Ordner zusammen. Bei einem Build auf GitHub findest du das Artefakt für dein System unter **Actions → Portable packages** im erfolgreichen Lauf.
+Lade das Archiv für dein System von [GitHub Releases](https://github.com/foldablezombie/rea-video-gui/releases/tag/v0.2) herunter. Entpacke es vollständig und lass die Startdatei und die enthaltenen Ordner zusammen. Installiere [FFmpeg](https://ffmpeg.org/download.html) mit FFprobe und füge beide Programme zum PATH hinzu.
 
 - **macOS · Apple Silicon**　`rea-video-gui-0.2-macos-arm64.zip` → `rea-video-gui.app`
 - **Windows x64 · WebView2**　`rea-video-gui-0.2-windows-x64.zip` → `rea-video-gui.exe`

@@ -4,7 +4,9 @@
 
 [English](en.md) · [한국어](ko.md) · [日本語](ja.md) · [简体中文](zh.md) · [Русский](ru.md) · [Español](es.md) · **Português** · [Français](fr.md) · [Deutsch](de.md) · [Tiếng Việt](vi.md) · [বাংলা](bn.md) · [Türkçe](tr.md)
 
-Edite vídeos e análises do REA Video localmente e salve instruções por plano para um agente. O pacote inclui Python, Pillow, PyYAML, FFmpeg e FFprobe. Dispensa conta, chave de API e instalação do REA Video ou Capsule Cinema.
+Edite vídeos e análises do REA Video localmente e salve instruções por plano para um agente. O pacote inclui Python, Pillow, PyYAML. Dispensa conta, chave de API e instalação do REA Video ou Capsule Cinema.
+
+Baixe o arquivo do seu sistema em [GitHub Releases](https://github.com/foldablezombie/rea-video-gui/releases/tag/v0.2). Extraia tudo e mantenha o executável junto às pastas incluídas. Instale o [FFmpeg](https://ffmpeg.org/download.html) com o FFprobe e adicione os dois comandos ao PATH.
 
 ## Como iniciar
 

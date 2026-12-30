@@ -4,7 +4,9 @@
 
 [English](en.md) · [한국어](ko.md) · [日本語](ja.md) · [简体中文](zh.md) · [Русский](ru.md) · [Español](es.md) · [Português](pt.md) · [Français](fr.md) · [Deutsch](de.md) · [Tiếng Việt](vi.md) · [বাংলা](bn.md) · **Türkçe**
 
-Videoları ve REA Video analizlerini bilgisayarınızda düzenleyin. Her plan için ajana talimat kaydedin. Paket Python, Pillow, PyYAML, FFmpeg ve FFprobe içerir. Hesap, API anahtarı, REA Video veya Capsule Cinema kurulumu gerekmez.
+Videoları ve REA Video analizlerini bilgisayarınızda düzenleyin. Her plan için ajana talimat kaydedin. Paket Python, Pillow, PyYAML içerir. Hesap, API anahtarı, REA Video veya Capsule Cinema kurulumu gerekmez.
+
+[GitHub Releases](https://github.com/foldablezombie/rea-video-gui/releases/tag/v0.2) üzerinden sisteminize uygun arşivi indirin. Tamamını çıkarın ve çalıştırma dosyasını klasörlerle birlikte tutun. [FFmpeg](https://ffmpeg.org/download.html) ile FFprobe’u kurun ve her iki komutu da PATH’e ekleyin.
 
 ## Başlatma
 
