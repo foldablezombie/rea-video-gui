@@ -1,0 +1,60 @@
+{
+  "macos-arm64": {
+    "python": [
+      "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.12.16%2B20261215-aarch64-apple-darwin-install_only_stripped.tar.gz",
+      "608715a9847420a9928bdf8d2fb8138b85fdd688880a5f957c25513160597255"
+    ],
+    "ffmpeg": [
+      "https://registry.npmjs.org/@ffmpeg-installer/darwin-arm64/-/darwin-arm64-4.1.5.tgz",
+      "858a9388feb7997cfbc1241fbaa7c5c1f2ce7f0c050a151e75e0952a406d97f72589a4cceff78f23d6d5cdf67673e756bb74ea0b02c3456352279a6a665f28b4"
+    ],
+    "PyYAML": [
+      "https://files.pythonhosted.org/packages/89/a0/6cf41a19a1f2f3feab0e9c0b74134aa2ce6849093d5517a0c550fe37a648/pyyaml-6.0.3-cp312-cp312-macosx_11_0_arm64.whl",
+      "fc09d0aa354569bc501d4e787133afc08552722d3ab34836a80547331bb5d4a0"
+    ],
+    "pillow": [
+      "https://files.pythonhosted.org/packages/d8/95/0a351b9289c2b5cbde0bacd4a83ebc44023e835490a727b2a3bd60ddc0f4/pillow-12.2.0-cp312-cp312-macosx_11_0_arm64.whl",
+      "f3f40b3c5a968281fd507d519e444c35f0ff171237f4fdde090dd60699458421"
+    ],
+    "ffprobe": [
+      "https://registry.npmjs.org/@ffprobe-installer/darwin-arm64/-/darwin-arm64-5.0.1.tgz",
+      "bf0342363a241fc85f91b97a9bde732021f0912ce112f0c2dc6541714a791d7f3ee30b17d7448fdc1f9b1aeafb5d4cd3219e1c429809984200c7a4d4c117a932"
+    ]
+  },
+  "windows-x64": {
+    "python": [
+      "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.12.16%2B20261215-x86_64-pc-windows-msvc-install_only_stripped.tar.gz",
+      "51ce1061f62891598a63d3adefd55d4e6381ac82f2d2dbc7fe352511789831da"
+    ],
+    "ffmpeg": [
+      "https://files.pythonhosted.org/packages/00/ba/b3b0bc096cf3662a7a771976145d060e6fdc5d51360d18adfc918ebdd017/ffmpeg_binaries-1.1.0-py3-none-win_amd64.whl",
+      "8d5fbaf2d28fcc72e8d2c22628977cf8863641592c9ec15358290490f9195b9e"
+    ],
+    "PyYAML": [
+      "https://files.pythonhosted.org/packages/86/bf/899e81e4cce32febab4fb42bb97dcdf66bc135272882d1987881a4b519e9/pyyaml-6.0.3-cp312-cp312-win_amd64.whl",
+      "5fcd34e47f6e0b794d17de1b4ff496c00986e1c83f7ab2fb8fcfe9616ff7477b"
+    ],
+    "pillow": [
+      "https://files.pythonhosted.org/packages/5d/7b/25a221d2c761c6a8ae21bfa3874988ff2583e19cf8a27bf2fee358df7942/pillow-12.2.0-cp312-cp312-win_amd64.whl",
+      "7f84204dee22a783350679a0333981df803dac21a0190d706a50475e361c93f5"
+    ]
+  },
+  "linux-x64": {
+    "python": [
+      "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.12.16%2B20261215-x86_64-unknown-linux-gnu-install_only_stripped.tar.gz",
+      "482ab7e324d42b0701f9ae88a8a86e9591b84a9a89d69e91d760796474609aad"
+    ],
+    "ffmpeg": [
+      "https://files.pythonhosted.org/packages/59/e0/bc323ac2de7630f6d5dd5f0a2e737fd267a6b02eb904faddc9003b9bb3a7/ffmpeg_binaries-1.1.0-py3-none-manylinux1_x86_64.whl",
+      "b8a6d67f5895a8a105e25746db3bb3a4d6b76629cde22814f9866fd9af76a399"
+    ],
+    "PyYAML": [
+      "https://files.pythonhosted.org/packages/8b/9d/b3589d3877982d4f2329302ef98a8026e7f4443c765c46cfecc8858c6b4b/pyyaml-6.0.3-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+      "ba1cc08a7ccde2d2ec775841541641e4548226580ab850948cbfda66a1befcdc"
+    ],
+    "pillow": [
+      "https://files.pythonhosted.org/packages/e9/9e/c05e19657fd57841e476be1ab46c4d501bffbadbafdc31a6d665f8b737b6/pillow-12.2.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+      "b86024e52a1b269467a802258c25521e6d742349d760728092e1bc2d135b4d76"
+    ]
+  }
+}

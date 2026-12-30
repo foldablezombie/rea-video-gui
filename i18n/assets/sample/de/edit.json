@@ -1,0 +1,149 @@
+{
+  "schema": "rea-video-gui/0.1",
+  "source": "9d1e80182411fb6520216c234f931fb3fe9b0b637ec831dc14b1486666171db6",
+  "base": "source",
+  "swaps": [],
+  "rules": {
+    "그림체": {
+      "mode": "유지",
+      "text": ""
+    },
+    "선 굵기": {
+      "mode": "유지",
+      "text": ""
+    },
+    "색감": {
+      "mode": "유지",
+      "text": ""
+    },
+    "카메라 구도": {
+      "mode": "유지",
+      "text": ""
+    },
+    "편집 리듬": {
+      "mode": "유지",
+      "text": ""
+    },
+    "등장인물": {
+      "mode": "유지",
+      "text": ""
+    },
+    "의상": {
+      "mode": "유지",
+      "text": ""
+    },
+    "배경": {
+      "mode": "유지",
+      "text": ""
+    },
+    "소품": {
+      "mode": "유지",
+      "text": ""
+    },
+    "행동": {
+      "mode": "유지",
+      "text": ""
+    },
+    "대사": {
+      "mode": "유지",
+      "text": ""
+    },
+    "효과음": {
+      "mode": "유지",
+      "text": ""
+    },
+    "배경음악": {
+      "mode": "유지",
+      "text": ""
+    },
+    "자막·로고": {
+      "mode": "유지",
+      "text": ""
+    },
+    "엔딩": {
+      "mode": "유지",
+      "text": ""
+    }
+  },
+  "memo": "",
+  "cuts": [
+    {
+      "start": 2.0,
+      "end": 4.0,
+      "gain": 100,
+      "approved": false,
+      "clip": "4cf00b1bbb0208dcd7caac0686f5deda3fabf512b47268d49e3b97872e2c1a2a.mp4",
+      "music": "",
+      "ref": "",
+      "source": "",
+      "why": "",
+      "prompt": "",
+      "voice": "",
+      "sound": "",
+      "picture": "",
+      "cast": "",
+      "prop": "Mondsichel und Sterne",
+      "action": "Halte das Boot auf Kurs. Nur die zweite Einstellung spielt bei Nacht.",
+      "videoFrame": 0
+    }
+  ],
+  "timeline": {
+    "version": 1,
+    "items": [
+      {
+        "id": "15f1bf48-4ffc-46e4-9ec6-99d19cd1188f",
+        "l": "video",
+        "a": 0,
+        "b": 48,
+        "offset": 0
+      },
+      {
+        "id": "2a4cac4e-72b4-43d3-9154-7f44af022571",
+        "l": "video",
+        "a": 96,
+        "b": 144,
+        "offset": 96
+      },
+      {
+        "id": "2247753b-1bf5-4a6c-8a39-843a52e4b296",
+        "l": "audio",
+        "a": 0,
+        "b": 144,
+        "gain": 100,
+        "offset": 0
+      },
+      {
+        "id": "2ef31b89-99da-4e22-b92f-09b642d09c6a",
+        "l": "prop",
+        "a": 48,
+        "b": 96,
+        "prop": "Mondsichel und Sterne"
+      },
+      {
+        "id": "3acfb508-2766-4ade-a1f9-308acb2c3f58",
+        "l": "action",
+        "a": 48,
+        "b": 96,
+        "action": "Halte das Boot auf Kurs. Nur die zweite Einstellung spielt bei Nacht."
+      },
+      {
+        "id": "6c24e925-c368-4c28-8143-39216a39ad13",
+        "l": "video",
+        "a": 48,
+        "b": 96,
+        "offset": 0,
+        "clip": "4cf00b1bbb0208dcd7caac0686f5deda3fabf512b47268d49e3b97872e2c1a2a.mp4",
+        "name": "Night.mp4"
+      }
+    ],
+    "off": [],
+    "locks": [],
+    "library": [
+      {
+        "type": "clip",
+        "key": "4cf00b1bbb0208dcd7caac0686f5deda3fabf512b47268d49e3b97872e2c1a2a.mp4",
+        "name": "Night.mp4"
+      }
+    ]
+  }
+}

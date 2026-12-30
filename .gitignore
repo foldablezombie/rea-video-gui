@@ -1,0 +1,9 @@
+.cache/
+.venv/
+builds/
+*.pyc
+__pycache__/
+.DS_Store
+
+src-tauri/target/
+src-tauri/gen/

@@ -1,0 +1,45 @@
+{
+  "start": 0,
+  "end": 144,
+  "frames": 144,
+  "seconds": 6.0,
+  "streams": {
+    "video": {
+      "codec_type": "video",
+      "width": 960,
+      "height": 540,
+      "avg_frame_rate": "24/1",
+      "duration": "6.000000",
+      "nb_frames": "144"
+    },
+    "audio": {
+      "codec_type": "audio",
+      "avg_frame_rate": "0/0",
+      "duration": "6.000000",
+      "nb_frames": "283"
+    }
+  },
+  "decode": "pass",
+  "base": "source",
+  "edits": [
+    {
+      "start": 2.0,
+      "end": 4.0,
+      "gain": 100,
+      "approved": false,
+      "clip": "4cf00b1bbb0208dcd7caac0686f5deda3fabf512b47268d49e3b97872e2c1a2a.mp4",
+      "music": "",
+      "ref": "",
+      "source": "",
+      "why": "",
+      "prompt": "",
+      "voice": "",
+      "sound": "",
+      "picture": "",
+      "cast": "",
+      "prop": "",
+      "action": "",
+      "videoFrame": 0
+    }
+  ]
+}

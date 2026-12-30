@@ -1,0 +1,149 @@
+{
+  "schema": "rea-video-gui/0.1",
+  "source": "9d1e80182411fb6520216c234f931fb3fe9b0b637ec831dc14b1486666171db6",
+  "base": "source",
+  "swaps": [],
+  "rules": {
+    "그림체": {
+      "mode": "유지",
+      "text": ""
+    },
+    "선 굵기": {
+      "mode": "유지",
+      "text": ""
+    },
+    "색감": {
+      "mode": "유지",
+      "text": ""
+    },
+    "카메라 구도": {
+      "mode": "유지",
+      "text": ""
+    },
+    "편집 리듬": {
+      "mode": "유지",
+      "text": ""
+    },
+    "등장인물": {
+      "mode": "유지",
+      "text": ""
+    },
+    "의상": {
+      "mode": "유지",
+      "text": ""
+    },
+    "배경": {
+      "mode": "유지",
+      "text": ""
+    },
+    "소품": {
+      "mode": "유지",
+      "text": ""
+    },
+    "행동": {
+      "mode": "유지",
+      "text": ""
+    },
+    "대사": {
+      "mode": "유지",
+      "text": ""
+    },
+    "효과음": {
+      "mode": "유지",
+      "text": ""
+    },
+    "배경음악": {
+      "mode": "유지",
+      "text": ""
+    },
+    "자막·로고": {
+      "mode": "유지",
+      "text": ""
+    },
+    "엔딩": {
+      "mode": "유지",
+      "text": ""
+    }
+  },
+  "memo": "",
+  "cuts": [
+    {
+      "start": 2.0,
+      "end": 4.0,
+      "gain": 100,
+      "approved": false,
+      "clip": "4cf00b1bbb0208dcd7caac0686f5deda3fabf512b47268d49e3b97872e2c1a2a.mp4",
+      "music": "",
+      "ref": "",
+      "source": "",
+      "why": "",
+      "prompt": "",
+      "voice": "",
+      "sound": "",
+      "picture": "",
+      "cast": "",
+      "prop": "초승달과 별",
+      "action": "배는 같은 방향으로 움직이게 두고 가운데 컷만 밤으로 바꿔 주세요.",
+      "videoFrame": 0
+    }
+  ],
+  "timeline": {
+    "version": 1,
+    "items": [
+      {
+        "id": "0a8bb761-633e-4195-b93d-d87a26e6bf79",
+        "l": "video",
+        "a": 0,
+        "b": 48,
+        "offset": 0
+      },
+      {
+        "id": "585ec156-aead-4e1b-a704-9e1ef1b89ffb",
+        "l": "video",
+        "a": 96,
+        "b": 144,
+        "offset": 96
+      },
+      {
+        "id": "f4ddd182-b295-4016-8d4a-8895d52dfa82",
+        "l": "audio",
+        "a": 0,
+        "b": 144,
+        "gain": 100,
+        "offset": 0
+      },
+      {
+        "id": "5b7af89b-fb1e-41de-83b7-52f890bfa0c2",
+        "l": "prop",
+        "a": 48,
+        "b": 96,
+        "prop": "초승달과 별"
+      },
+      {
+        "id": "6d1e93ff-b79c-4f63-a9a1-42948352e251",
+        "l": "action",
+        "a": 48,
+        "b": 96,
+        "action": "배는 같은 방향으로 움직이게 두고 가운데 컷만 밤으로 바꿔 주세요."
+      },
+      {
+        "id": "ae914905-2854-4382-9299-2a5519a0d2b8",
+        "l": "video",
+        "a": 48,
+        "b": 96,
+        "offset": 0,
+        "clip": "4cf00b1bbb0208dcd7caac0686f5deda3fabf512b47268d49e3b97872e2c1a2a.mp4",
+        "name": "Night.mp4"
+      }
+    ],
+    "off": [],
+    "locks": [],
+    "library": [
+      {
+        "type": "clip",
+        "key": "4cf00b1bbb0208dcd7caac0686f5deda3fabf512b47268d49e3b97872e2c1a2a.mp4",
+        "name": "Night.mp4"
+      }
+    ]
+  }
+}

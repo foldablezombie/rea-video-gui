@@ -1,0 +1,89 @@
+# <img src="assets/mark.svg" width="34" height="34" alt=""> rea-video-gui 0.2
+
+[English](../README.md) · [简体中文](README_zh.md) · [Русский](README_ru.md) · [日本語](README_ja.md) · [한국어](README_ko.md) · [Español](README_es.md) · [Português](README_pt.md) · [Français](README_fr.md) · [Deutsch](README_de.md) · **Tiếng Việt** · [বাংলা](README_bn.md) · [Türkçe](README_tr.md)
+
+## Thay một cảnh mà vẫn giữ nhịp dựng của cả video.
+
+Mở video hoặc bản phân tích của REA Video rồi chọn một đoạn trên dòng thời gian. Bạn có thể viết chỉ dẫn cho trợ lý AI hoặc ghép hình và tiếng có sẵn. Chỉnh sửa trên máy không cần tài khoản hay khóa API.
+
+**[Tải ví dụ · ZIP](assets/sample/Sail.zip)**　·　[Xem thành phẩm · MP4](assets/sample/Sail-edit.mp4)　·　[Hướng dẫn](guides/vi.md)
+
+![Bên trái là bản gốc, bên phải là bản dựng. Trong sáu giây thuyền lướt trên biển, chỉ đoạn từ giây 2 đến giây 4 chuyển sang ban đêm.](assets/sail.gif)
+
+*Bên trái là bản gốc, bên phải là bản dựng. Trong sáu giây thuyền lướt trên biển, chỉ đoạn từ giây 2 đến giây 4 chuyển sang ban đêm.*
+
+## Cài đặt và khởi chạy
+
+Giải nén toàn bộ gói 0.2 dành cho hệ điều hành của bạn. Giữ tệp chạy cùng các thư mục đi kèm. Nếu bạn đóng gói trên GitHub, mở lần chạy thành công trong **Actions → Portable packages** rồi tải gói dành cho hệ điều hành của bạn.
+
+- **macOS · Apple Silicon**　`rea-video-gui-0.2-macos-arm64.zip` → `rea-video-gui.app`
+- **Windows x64 · WebView2**　`rea-video-gui-0.2-windows-x64.zip` → `rea-video-gui.exe`
+- **Linux x64 · glibc · WebKitGTK 4.1 · GStreamer**　`rea-video-gui-0.2-linux-x64.tar.gz` → `./rea-video-gui`
+
+## Bắt đầu nhanh · Chuyển cảnh thứ hai sang ban đêm
+
+1. Giải nén tệp ZIP mẫu rồi thả thư mục **Daylight** vào cửa sổ ứng dụng. Nếu có nhiều kết quả, chọn `Sail.mp4` rồi nhấn `Mở`.
+2. Chọn **02 Open water** bên trái. Trong thẻ `Cảnh`, điền `Đạo cụ` và `Hành động` theo mẫu dưới đây.
+   - **P1** · Trăng lưỡi liềm và sao
+   - **M1** · Giữ hướng đi của thuyền. Chỉ chuyển cảnh giữa sang ban đêm.
+3. Vào `Tư liệu` → `Thay video` và chọn `Night.mp4` trong gói mẫu. Dùng `So sánh` để kiểm tra vị trí thuyền ở hai bên.
+4. Nhấn `Lưu chỉ dẫn` để lưu chỉ dẫn. Để tạo MP4, chọn `Tư liệu` → `Kết xuất và kiểm tra`.
+
+![Bản gốc và cảnh đêm đặt cạnh nhau, bên dưới là các rãnh đạo cụ và hành động từ giây 2 đến giây 4](assets/editor-vi.png)
+
+**Kiểm tra bản mẫu**　960 × 540 · 24 fps · [Báo cáo kiểm tra](assets/sample/check.json)
+
+Đã thay các khung hình từ 48 đến 95 trong tổng số 144 khung hình. Hình và tiếng đều dài sáu giây và giải mã thành công. Video mẫu không có tiếng.
+
+## Bạn có thể thay đổi gì?
+
+| Mục tiêu | Cách làm |
+| --- | --- |
+| Thay nhân vật chính trong cả phim | Nhập hai tên và thêm ảnh tham chiếu trong `Vai diễn` để yêu cầu thay vai. |
+| Chỉ đạo một hành động | Mô tả đạo cụ trên P1 và chuyển động trên M1. Kiểm tra khung hình chính trên K1. |
+| Chỉ thay âm thanh | Thêm âm thanh trong `Tư liệu` và chỉnh âm lượng của đoạn trên A1. |
+
+## Chuyển việc cho trợ lý AI
+
+Bạn có thể bắt đầu bằng một tệp MP4. Nếu có bản phân tích của [REA Video](https://github.com/JuneYaooo/rea-video), hãy mở gói chứa `VIDEO.md` và video gốc. Có thể dùng thêm [Capsule Cinema](https://github.com/JuneYaooo/capsule-cinema) để tạo clip mới.
+
+| 01 · Phân tích | 02 · Chỉ dẫn | 03 · Sản xuất | 04 · Ghép và kiểm tra |
+| --- | --- | --- | --- |
+| REA Video | **rea-video-gui** | AI / Capsule Cinema | **rea-video-gui** |
+| `VIDEO.md` | `HANDOFF.md` | MP4 / WAV | MP4 + JSON |
+
+Sau khi lưu, chọn `Lịch sử` → `Sao chép yêu cầu cho trợ lý`. Gửi đường dẫn vừa sao chép cùng yêu cầu như sau.
+
+> Đọc HANDOFF.md và edit.json cùng phiên bản. Tóm tắt các thay đổi ở cảnh thứ hai. Giữ nguyên bản gốc và cho tôi xem trước hai điểm nối cùng các khung hình chính chưa duyệt. Chờ tôi đồng ý trước khi tải tệp lên hoặc tạo nội dung có tính phí.
+
+**Tệp xuất mẫu**　[HANDOFF.md](assets/sample/vi/HANDOFF.md) · [edit.json](assets/sample/vi/edit.json) · [remake/intent.yaml](assets/sample/vi/remake/intent.yaml)
+
+Đường dẫn đã được rút gọn. Khi sản xuất, hãy dùng các tệp bạn đã lưu.
+
+## Câu hỏi thường gặp
+
+### Vì sao nhập chỉ dẫn mà MP4 vẫn như cũ?
+
+Văn bản và khung hình chính được lưu thành chỉ dẫn. Ứng dụng không tự tạo video hay tải tệp lên. Hãy thêm clip thay thế để đổi hình.
+
+### Thả thư mục có tạo bản sao không?
+
+Ứng dụng máy tính 0.2 mở bản gốc. Trình duyệt sao chép tệp được thả vào `imports/`. Dùng `Duyệt…` để mở bản gốc trong trình duyệt.
+
+### Làm sao tiếp tục chỉnh sửa?
+
+Mở lại đúng nguồn và vị trí lưu. Với bản sao từ 0.1, mở thư mục tương ứng trong `imports/`. Giữ cả tệp đính kèm vì JSON chỉ lưu tham chiếu.
+
+### Vì sao chỉ có một cảnh?
+
+Nếu thiếu dữ liệu cắt cảnh, cả video sẽ là một cảnh. Chọn đoạn thủ công hoặc đặt `timeline.json` cạnh video như trong ví dụ.
+
+### Cách kiểm tra khi gặp lỗi?
+
+Chạy ứng dụng với `--self-test`. Khi báo lỗi, ghi rõ hệ điều hành, phiên bản, các bước tái hiện và thông báo lỗi. Xóa đường dẫn cá nhân và địa chỉ máy chủ cục bộ.
+
+---
+
+**[Phím tắt, lưu trữ và đóng gói](guides/vi.md)** · [Thành phần bên thứ ba](../THIRD_PARTY.md)
+
+`Lưu chỉ dẫn`　`Ctrl+S` / `⌘S`　 ·　 CLI　`--lang vi` · `--project` · `--self-test` · `--no-browser`

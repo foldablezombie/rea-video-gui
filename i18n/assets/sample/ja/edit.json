@@ -1,0 +1,149 @@
+{
+  "schema": "rea-video-gui/0.1",
+  "source": "9d1e80182411fb6520216c234f931fb3fe9b0b637ec831dc14b1486666171db6",
+  "base": "source",
+  "swaps": [],
+  "rules": {
+    "그림체": {
+      "mode": "유지",
+      "text": ""
+    },
+    "선 굵기": {
+      "mode": "유지",
+      "text": ""
+    },
+    "색감": {
+      "mode": "유지",
+      "text": ""
+    },
+    "카메라 구도": {
+      "mode": "유지",
+      "text": ""
+    },
+    "편집 리듬": {
+      "mode": "유지",
+      "text": ""
+    },
+    "등장인물": {
+      "mode": "유지",
+      "text": ""
+    },
+    "의상": {
+      "mode": "유지",
+      "text": ""
+    },
+    "배경": {
+      "mode": "유지",
+      "text": ""
+    },
+    "소품": {
+      "mode": "유지",
+      "text": ""
+    },
+    "행동": {
+      "mode": "유지",
+      "text": ""
+    },
+    "대사": {
+      "mode": "유지",
+      "text": ""
+    },
+    "효과음": {
+      "mode": "유지",
+      "text": ""
+    },
+    "배경음악": {
+      "mode": "유지",
+      "text": ""
+    },
+    "자막·로고": {
+      "mode": "유지",
+      "text": ""
+    },
+    "엔딩": {
+      "mode": "유지",
+      "text": ""
+    }
+  },
+  "memo": "",
+  "cuts": [
+    {
+      "start": 2.0,
+      "end": 4.0,
+      "gain": 100,
+      "approved": false,
+      "clip": "4cf00b1bbb0208dcd7caac0686f5deda3fabf512b47268d49e3b97872e2c1a2a.mp4",
+      "music": "",
+      "ref": "",
+      "source": "",
+      "why": "",
+      "prompt": "",
+      "voice": "",
+      "sound": "",
+      "picture": "",
+      "cast": "",
+      "prop": "三日月と星",
+      "action": "船の進路はそのままに、中央のカットだけ夜にしてください。",
+      "videoFrame": 0
+    }
+  ],
+  "timeline": {
+    "version": 1,
+    "items": [
+      {
+        "id": "28dc6a5d-98b5-4b1b-92c8-f8338c57937c",
+        "l": "video",
+        "a": 0,
+        "b": 48,
+        "offset": 0
+      },
+      {
+        "id": "3b985900-5fef-4636-90a8-58b2ced82ad7",
+        "l": "video",
+        "a": 96,
+        "b": 144,
+        "offset": 96
+      },
+      {
+        "id": "80ead405-00ce-4429-bc8e-4aa7866e42f0",
+        "l": "audio",
+        "a": 0,
+        "b": 144,
+        "gain": 100,
+        "offset": 0
+      },
+      {
+        "id": "b569ffa9-3d10-47a1-bb8c-04555824e1cd",
+        "l": "prop",
+        "a": 48,
+        "b": 96,
+        "prop": "三日月と星"
+      },
+      {
+        "id": "cf0cb027-a50a-4582-8319-a0a1e9bfabd9",
+        "l": "action",
+        "a": 48,
+        "b": 96,
+        "action": "船の進路はそのままに、中央のカットだけ夜にしてください。"
+      },
+      {
+        "id": "484331d5-3862-4714-9318-903618b5a023",
+        "l": "video",
+        "a": 48,
+        "b": 96,
+        "offset": 0,
+        "clip": "4cf00b1bbb0208dcd7caac0686f5deda3fabf512b47268d49e3b97872e2c1a2a.mp4",
+        "name": "Night.mp4"
+      }
+    ],
+    "off": [],
+    "locks": [],
+    "library": [
+      {
+        "type": "clip",
+        "key": "4cf00b1bbb0208dcd7caac0686f5deda3fabf512b47268d49e3b97872e2c1a2a.mp4",
+        "name": "Night.mp4"
+      }
+    ]
+  }
+}

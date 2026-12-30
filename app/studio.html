@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>rea-video-gui 0.2</title>
+<link rel="stylesheet" href="studio.css"></head><body>
+<header>
+<div class="brand"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#76ebcd"/><path d="M9 10H31M9 30H31M10 16H14M10 23H14M20 15L29 20L20 25Z" fill="#142824" stroke="#142824" stroke-width="2.6" stroke-linejoin="round"/></svg>
+<div><h1>rea-video-gui <small>0.2</small></h1><small id="projectName">로컬 프로젝트</small></div></div>
+<button id="openFolder"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 19V5h7l2 3h9v3H7l-4 8h16l3-8"/></svg>폴더 열기</button>
+<nav><button data-page="general">전체 설정</button><button data-page="cast">배역표</button><button data-page="files">저장 기록</button></nav>
+<span class="grow"></span><span id="status">불러오는 중</span>
+<select data-language aria-label="Language"></select><button class="quit" title="종료">⏻</button><button id="help" title="단축키 (?)" data-icon="keyboard"></button>
+<button class="primary" id="save" disabled data-icon="save">에이전트용 저장</button>
+</header>
+<main>
+<aside>
+<div class="bar"><b>프로젝트</b><small class="grow" id="counter"></small><button data-icon="add" id="importMedia" title="영상, 음원, 이미지 가져오기"></button></div>
+<div class="tabs" id="bins"><button class="on" data-bin="shots">원본 컷</button><button data-bin="assets">미디어</button><button data-bin="edits">편집 목록</button></div>
+<div class="search"><input id="search" type="search" placeholder="컷 이름 또는 번호 검색" aria-label="프로젝트 검색"></div>
+<div id="library"></div>
+<small id="foot"></small>
+</aside>
+<section id="monitor">
+<div class="bar"><small id="resolution"></small><span class="grow"></span>
+<select id="base" aria-label="기준 영상"></select><button id="fullscreen" data-icon="expand" title="미리보기 확대"></button></div>
+<div id="stage" data-mode="pair">
+<div class="screen" id="left"><video id="source" muted playsinline preload="auto"></video><img id="fallback" hidden alt="원본 프레임"><span>원본</span></div>
+<div class="screen" id="right"><video id="video" muted playsinline preload="auto"></video><span id="videoLabel">편집본</span></div>
+<div class="screen" id="still" hidden><img id="refPic" alt="키프레임"><span>참조 이미지</span></div>
+</div>
+<audio id="audio" preload="auto"></audio>
+<div class="row center modes"><div id="modes" class="seg">
+<button data-mode="src">원본</button><button data-mode="out">편집본</button><button data-mode="pair" class="on">좌우 비교</button><button data-mode="wipe">와이프</button><button data-mode="mix">겹치기</button><button data-mode="ref">키프레임</button>
+</div><input type="range" id="mix" hidden value="50" aria-label="비교 비율"></div>
+<div class="transport"><time id="clock"></time><div class="row center">
+<button id="home" data-icon="first" title="처음으로"></button><button id="prev" data-icon="prev" title="이전 프레임 (←)"></button>
+<button id="play" data-icon="play" title="재생 / 정지 (Space)"></button>
+<button id="next" data-icon="next" title="다음 프레임 (→)"></button><button id="loop" data-icon="loop" title="구간 반복"></button>
+</div><div class="row end"><button id="mute" title="모니터 소리 켜기 / 끄기" data-icon="speaker"></button><time id="duration"></time></div></div>
+</section>
+<section id="panel">
+<div class="bar"><b>인스펙터</b><span class="grow"></span><span class="chip" id="shotid"></span></div>
+<div id="inspectTabs" class="tabs"><button class="on" data-tab="edit">장면</button><button data-tab="key">키프레임</button><button data-tab="ai">AI 지시</button><button data-tab="io">미디어</button><button data-tab="rea">REA</button></div>
+<div id="inspect">
+<div class="row between"><h3 id="title">장면을 선택하세요</h3><small class="mono" id="length"></small></div>
+<div class="grid range"><label>시작 · 초<input type="number" step=".001" id="start"></label><label>종료 · 초<input type="number" step=".001" id="end"></label></div>
+<div class="row quick"><button id="inpoint">I 시작</button><button id="outpoint">O 종료</button></div>
+<div class="pane" id="edit"><div id="fields"></div></div>
+<div class="pane" id="key" hidden><div class="row between"><b>참조 이미지</b><button id="selectRef">＋ 추가</button></div>
+<div class="gallery" id="gallery"></div><div class="row"><button id="viewRef">크게 보기</button><button id="clearRef">선택 해제</button></div>
+<label>작업 상태<select id="phase"></select></label><label>이미지 프롬프트<textarea data-f="picture"></textarea></label></div>
+<div class="pane" id="ai" hidden>
+<label>영상 프롬프트<textarea rows="4" data-f="prompt" placeholder="촬영 구도와 동작의 순서"></textarea></label>
+<div class="row between"><b>합친 프롬프트</b><button id="copy">복사</button></div><pre id="promptView"></pre></div>
+<div class="pane" id="io" hidden>
+<b>선택 구간 미디어</b><small>영상은 화면만, 음원은 소리만 교체합니다. 짧으면 마지막 화면과 무음으로 채웁니다.</small>
+<div class="row"><button id="clip">영상 교체</button><button id="deleteClip">기준 영상 복원</button></div><small id="clipNote"></small>
+<div class="row"><button id="music">음원 교체</button><button id="deleteMusic">기준 음원 복원</button></div><small id="musicNote"></small>
+<label>구간 음량 <b id="gainLabel"></b><input id="gain" type="range" min="0" max="200"></label>
+<button id="cut">구간 MP4 추출</button><button id="assemble">전체 조립 · 자동 검수</button><small id="renderStatus"></small>
+<small>실제 미디어만 조립합니다. 배역, 소품과 같은 글 지시는 저장 후 에이전트에게 전달하세요.</small>
+</div>
+<div class="pane" id="rea" hidden><div id="analysis"></div><div id="prior"></div>
+<label>기존 장면<textarea data-f="source"></textarea></label><label>변경 이유<textarea data-f="why"></textarea></label></div>
+</div>
+</section></main>
+<div id="divider" title="드래그해서 타임라인 높이 조절"></div>
+<section id="timeline">
+<div class="toolbar">
+<div class="row"><button data-icon="undo" id="undo" title="실행 취소 ⌘Z"></button><button data-icon="redo" id="redo" title="다시 실행 ⇧⌘Z"></button><i></i>
+<button id="split" data-icon="cut" title="분할 ⌘B">분할</button><button id="duplicate" data-icon="copy" title="복제 ⌘D">복제</button><button data-icon="trash" id="remove" title="삭제 Delete"></button><i></i>
+<button data-icon="magnet" id="snap" class="on" title="경계에 맞추기 (S)"></button><button id="rangePlay" title="구간만 재생 (/)">구간 재생</button>
+<button id="newRange" title="재생 헤드의 컷 선택">컷 선택</button></div>
+<small class="grow" id="focusText"></small>
+<div class="row"><button data-icon="minus" id="less" title="축소 (−)"></button><input type="range" id="scale" min="0" max="7" step=".05" aria-label="타임라인 배율"><button data-icon="add" id="more" title="확대 (+)"></button><button id="fit">전체 보기</button></div>
+</div>
+<div id="scroll"><div id="board"></div></div>
+<footer><small id="tips">빈 트랙을 드래그해 구간을 지정하거나 우클릭으로 추가하세요.</small><span class="grow"></span><small id="saveInfo">로컬 편집</small></footer>
+</section>
+<div id="menu" hidden></div>
+<dialog id="pages"><div class="row between modalbar"><b>rea-video-gui</b><button id="closePages">닫기</button></div>
+<section id="general" class="workspace stack" hidden>
+<h2>전체 설정</h2><p class="hint">유지는 선택한 리메이크 기준입니다. 특정 구간에 입력한 내용이 전체 설정보다 우선합니다.</p>
+<div class="card" id="rules"></div><div class="card"><label class="field">공통 지시<textarea rows="3" id="memo" placeholder="모든 장면에서 지키고 싶은 사항"></textarea></label></div>
+</section>
+<section id="cast" class="workspace stack" hidden><h2>배역표</h2><p class="hint">기존 REA Video의 교체 설정입니다. 변경하면 다음 작업지시서에 반영됩니다. 배역표에서 삭제해도 영상 속 인물은 그대로 남습니다.</p><div id="actors" class="stack"></div><div><button id="addCast">＋ 교체 항목 추가</button></div></section>
+<section id="files" class="workspace stack" hidden>
+<h2>저장 기록</h2><div class="card stack"><h3>에이전트에게 전달하기</h3><p>상단의 에이전트용 저장을 누르면 아래 저장 위치에 작업지시서와 버전별 파일이 생깁니다. 기존 영상과 분석은 바뀌지 않습니다.</p>
+<div class="notice" id="path">rea-video-gui/HANDOFF.md</div><div class="row"><button id="copyRequest">에이전트 요청문 복사</button></div><small>자동으로 대화를 보내거나 외부 서비스를 호출하지 않습니다. 영상 생성은 별도 작업입니다.</small></div>
+<div class="card stack"><h3>편집본 관리</h3><div class="row"><button id="download">현재 JSON 내려받기</button><button id="import">저장한 JSON 열기</button><button id="reset">처음 설정으로</button></div><small>다른 버전은 저장 위치 아래 exports의 날짜별 폴더에서 edit.json을 선택하세요. 직접 추가한 자료는 assets 폴더에 보관됩니다.</small>
+<div id="history" class="stack"></div></div><div class="card stack"><h3>최근에 저장한 작업지시서</h3><pre id="brief"></pre></div>
+</section>
+</dialog><dialog id="folders" aria-labelledby="folderTitle"><div class="stack">
+<div class="row between"><h2 id="folderTitle">작업 폴더 열기</h2><select data-language aria-label="Language"></select><button class="mini" id="closeFolders">닫기</button></div>
+<p class="hint">리메이크·REA 분석 폴더 또는 영상이 있는 폴더를 고르세요. 원본 파일은 그대로 유지됩니다.</p>
+<button type="button" id="folderDrop">
+<svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 26H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h8l3 4h11a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-6"/><path d="M16 16v12m-5-5 5 5 5-5"/></svg>
+<strong>여기에 작업 폴더를 놓으세요</strong>
+<small>드래그하면 필요한 파일을 이 컴퓨터에 복사합니다. 원본 경로로 열려면 클릭하세요.</small>
+</button>
+<div id="dropStatus" role="status" hidden></div>
+<div><label for="rootPath">작업 폴더</label>
+<div class="row"><input type="text" id="rootPath" placeholder="폴더 경로를 붙여 넣어도 됩니다" autocomplete="off"><button id="pickRoot">폴더 선택…</button></div></div>
+<div id="optionRow" hidden><label for="options">열 프로젝트 또는 영상</label><select id="options"></select></div>
+<details id="saveOptions"><summary>저장 위치 <small id="savingLabel">프로젝트별 자동 분리</small></summary>
+<div class="row"><input id="savePath" placeholder="기본값 · 편집기 안에 저장" aria-label="저장 상위 폴더"><button id="pickSave">저장 폴더 선택…</button><button class="mini" id="defaultSave">기본값</button></div>
+<p class="hint">직접 고르면 해당 폴더 안에 rea-video-gui와 프로젝트별 하위 폴더를 사용합니다. 기존 저장 기록은 이동하지 않습니다.</p></details>
+<div id="folderMsg" role="status" hidden></div>
+<div class="row between"><button class="quit">종료</button><button class="primary" id="doOpen">목록 확인</button></div>
+</div></dialog>
+<dialog id="browser"><div class="stack"><div class="row between"><b>폴더 선택</b><button id="cancelBrowse">취소</button></div>
+<div class="row"><button id="up">↑</button><select id="roots"></select></div><div id="where"></div><div id="directories"></div><small id="browseError"></small><button class="primary" id="confirmBrowse">이 폴더 선택</button></div></dialog>
+<dialog id="dialog"><div class="row between" style="margin-bottom:12px"><b id="modalTitle"></b><button id="close" class="mini">닫기</button></div><div id="media"></div></dialog>
+<div id="alert" role="status" hidden></div>
+<script src="locale.js"></script><script src="i18n.js"></script><script src="studio.js"></script><script src="tools.js"></script><script src="drop.js"></script><script>init().catch(error)</script></body></html>

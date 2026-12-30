@@ -1,0 +1,149 @@
+{
+  "schema": "rea-video-gui/0.1",
+  "source": "9d1e80182411fb6520216c234f931fb3fe9b0b637ec831dc14b1486666171db6",
+  "base": "source",
+  "swaps": [],
+  "rules": {
+    "그림체": {
+      "mode": "유지",
+      "text": ""
+    },
+    "선 굵기": {
+      "mode": "유지",
+      "text": ""
+    },
+    "색감": {
+      "mode": "유지",
+      "text": ""
+    },
+    "카메라 구도": {
+      "mode": "유지",
+      "text": ""
+    },
+    "편집 리듬": {
+      "mode": "유지",
+      "text": ""
+    },
+    "등장인물": {
+      "mode": "유지",
+      "text": ""
+    },
+    "의상": {
+      "mode": "유지",
+      "text": ""
+    },
+    "배경": {
+      "mode": "유지",
+      "text": ""
+    },
+    "소품": {
+      "mode": "유지",
+      "text": ""
+    },
+    "행동": {
+      "mode": "유지",
+      "text": ""
+    },
+    "대사": {
+      "mode": "유지",
+      "text": ""
+    },
+    "효과음": {
+      "mode": "유지",
+      "text": ""
+    },
+    "배경음악": {
+      "mode": "유지",
+      "text": ""
+    },
+    "자막·로고": {
+      "mode": "유지",
+      "text": ""
+    },
+    "엔딩": {
+      "mode": "유지",
+      "text": ""
+    }
+  },
+  "memo": "",
+  "cuts": [
+    {
+      "start": 2.0,
+      "end": 4.0,
+      "gain": 100,
+      "approved": false,
+      "clip": "4cf00b1bbb0208dcd7caac0686f5deda3fabf512b47268d49e3b97872e2c1a2a.mp4",
+      "music": "",
+      "ref": "",
+      "source": "",
+      "why": "",
+      "prompt": "",
+      "voice": "",
+      "sound": "",
+      "picture": "",
+      "cast": "",
+      "prop": "弯月和星星",
+      "action": "保持帆船的航向，只把中间的镜头换成夜景。",
+      "videoFrame": 0
+    }
+  ],
+  "timeline": {
+    "version": 1,
+    "items": [
+      {
+        "id": "c2b9d504-8464-42db-a96b-4f5c253701d6",
+        "l": "video",
+        "a": 0,
+        "b": 48,
+        "offset": 0
+      },
+      {
+        "id": "e3c44e39-c7f3-4e6f-8189-2cfa7450e553",
+        "l": "video",
+        "a": 96,
+        "b": 144,
+        "offset": 96
+      },
+      {
+        "id": "c515ea16-4403-4feb-a823-886fe69f1edb",
+        "l": "audio",
+        "a": 0,
+        "b": 144,
+        "gain": 100,
+        "offset": 0
+      },
+      {
+        "id": "7c5ff311-8b95-4412-9694-c34436b2c1ff",
+        "l": "prop",
+        "a": 48,
+        "b": 96,
+        "prop": "弯月和星星"
+      },
+      {
+        "id": "9de07d0e-46ff-4484-8917-6ca99b584798",
+        "l": "action",
+        "a": 48,
+        "b": 96,
+        "action": "保持帆船的航向，只把中间的镜头换成夜景。"
+      },
+      {
+        "id": "d5682d72-045b-4755-8256-3604f1fac653",
+        "l": "video",
+        "a": 48,
+        "b": 96,
+        "offset": 0,
+        "clip": "4cf00b1bbb0208dcd7caac0686f5deda3fabf512b47268d49e3b97872e2c1a2a.mp4",
+        "name": "Night.mp4"
+      }
+    ],
+    "off": [],
+    "locks": [],
+    "library": [
+      {
+        "type": "clip",
+        "key": "4cf00b1bbb0208dcd7caac0686f5deda3fabf512b47268d49e3b97872e2c1a2a.mp4",
+        "name": "Night.mp4"
+      }
+    ]
+  }
+}

@@ -1,0 +1,149 @@
+{
+  "schema": "rea-video-gui/0.1",
+  "source": "9d1e80182411fb6520216c234f931fb3fe9b0b637ec831dc14b1486666171db6",
+  "base": "source",
+  "swaps": [],
+  "rules": {
+    "그림체": {
+      "mode": "유지",
+      "text": ""
+    },
+    "선 굵기": {
+      "mode": "유지",
+      "text": ""
+    },
+    "색감": {
+      "mode": "유지",
+      "text": ""
+    },
+    "카메라 구도": {
+      "mode": "유지",
+      "text": ""
+    },
+    "편집 리듬": {
+      "mode": "유지",
+      "text": ""
+    },
+    "등장인물": {
+      "mode": "유지",
+      "text": ""
+    },
+    "의상": {
+      "mode": "유지",
+      "text": ""
+    },
+    "배경": {
+      "mode": "유지",
+      "text": ""
+    },
+    "소품": {
+      "mode": "유지",
+      "text": ""
+    },
+    "행동": {
+      "mode": "유지",
+      "text": ""
+    },
+    "대사": {
+      "mode": "유지",
+      "text": ""
+    },
+    "효과음": {
+      "mode": "유지",
+      "text": ""
+    },
+    "배경음악": {
+      "mode": "유지",
+      "text": ""
+    },
+    "자막·로고": {
+      "mode": "유지",
+      "text": ""
+    },
+    "엔딩": {
+      "mode": "유지",
+      "text": ""
+    }
+  },
+  "memo": "",
+  "cuts": [
+    {
+      "start": 2.0,
+      "end": 4.0,
+      "gain": 100,
+      "approved": false,
+      "clip": "4cf00b1bbb0208dcd7caac0686f5deda3fabf512b47268d49e3b97872e2c1a2a.mp4",
+      "music": "",
+      "ref": "",
+      "source": "",
+      "why": "",
+      "prompt": "",
+      "voice": "",
+      "sound": "",
+      "picture": "",
+      "cast": "",
+      "prop": "Croissant de lune et étoiles",
+      "action": "Garde le cap du voilier. Seul le deuxième plan passe en nuit.",
+      "videoFrame": 0
+    }
+  ],
+  "timeline": {
+    "version": 1,
+    "items": [
+      {
+        "id": "d0399ffe-7aef-4713-8122-e220e5fe3c49",
+        "l": "video",
+        "a": 0,
+        "b": 48,
+        "offset": 0
+      },
+      {
+        "id": "1a1da28e-fd48-493d-8794-8a984e805f5b",
+        "l": "video",
+        "a": 96,
+        "b": 144,
+        "offset": 96
+      },
+      {
+        "id": "ac2932a3-8c02-4587-92b9-ecc9e1c83278",
+        "l": "audio",
+        "a": 0,
+        "b": 144,
+        "gain": 100,
+        "offset": 0
+      },
+      {
+        "id": "a02d8c24-36f1-4f17-89ce-ea4c7632de9f",
+        "l": "prop",
+        "a": 48,
+        "b": 96,
+        "prop": "Croissant de lune et étoiles"
+      },
+      {
+        "id": "c8974e57-dce1-4191-9ac8-6a85584f95fb",
+        "l": "action",
+        "a": 48,
+        "b": 96,
+        "action": "Garde le cap du voilier. Seul le deuxième plan passe en nuit."
+      },
+      {
+        "id": "6dca9756-9fae-4460-b919-19088b83afc9",
+        "l": "video",
+        "a": 48,
+        "b": 96,
+        "offset": 0,
+        "clip": "4cf00b1bbb0208dcd7caac0686f5deda3fabf512b47268d49e3b97872e2c1a2a.mp4",
+        "name": "Night.mp4"
+      }
+    ],
+    "off": [],
+    "locks": [],
+    "library": [
+      {
+        "type": "clip",
+        "key": "4cf00b1bbb0208dcd7caac0686f5deda3fabf512b47268d49e3b97872e2c1a2a.mp4",
+        "name": "Night.mp4"
+      }
+    ]
+  }
+}
