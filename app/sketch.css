@@ -1,0 +1,78 @@
+.skBar,.skBottom{padding:8px 12px}
+#skTools,#skInspector{overflow:auto;padding:9px;display:flex;flex-direction:column;gap:7px}
+#skTools button{flex:none;justify-content:flex-start;padding:6px;white-space:normal;font-size:11px;text-align:left}
+#skTools b{font-size:16px;min-width:16px;font-weight:500}
+#skTools button.on{background:#354f4d;box-shadow:inset 2px 0 #76ebcd}
+#skInspector>*{flex:none}
+#skWorkspace{display:grid;grid-template-rows:minmax(0,1fr) auto}
+#skWorkspace>.row{flex-wrap:wrap;gap:8px}
+#skPaper{background-color:#111318;background-image:radial-gradient(#2b2f36 1px,transparent 1px);background-size:16px 16px;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:8px}
+#skCanvas{touch-action:none;cursor:crosshair;max-width:100%;max-height:100%;background:#161a20;box-shadow:0 4px 20px #0007;user-select:none}
+#skCanvas:focus{outline:none}
+#skLayout button:disabled{cursor:default}
+#skWorkspace label,.skBottom label,#skInspector label:not(:has(textarea)){display:flex;align-items:center;gap:5px}
+#skInspector input[type=range]{min-width:40px;flex:1}
+#skOpacity{width:70px}#skLayout #skStep{width:48px}
+#skLayout #skColor{padding:0;width:38px;height:29px}
+.skGrid{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+.skGrid label input{margin:0;font-size:11px}
+#skImage{display:flex;gap:4px}
+#skHint{color:#ebc28e;font-size:11.5px;margin-top:5px;overflow-wrap:anywhere}
+.skBottom input[type=number]{max-width:87px;margin:0}
+#board .skMark{position:absolute;top:0;bottom:0;transform:translateX(-50%);color:#ffc494;z-index:3;padding:0 3px;background:transparent}
+#board .skMark:hover{color:#fff}
+#board .skRange{position:absolute;background:#eb9c4933;height:55%;top:22%;border-inline:1px solid #ffb46955}
+#board .skRange.sel{background:#edaa7166}
+#deltaInfo{overflow-wrap:anywhere;white-space:pre-wrap;user-select:text}
+#deltaStage,#deltaVersion{flex:1;min-width:142px}
+@media(max-width:960px){#skLayout{grid-template-columns:83px minmax(0,1fr) 201px}#skLayout button{font-size:11px;padding:5px}#skTools{padding:5px}.skBar{gap:4px}}
+
+/* Workspace, tool properties and selection review */
+#skBase{max-width:480px;min-width:120px}
+#skSaved{color:var(--mint);font-size:11px;margin-right:auto}
+#skTools{gap:4px;padding:8px 6px}
+#skTools button{line-height:1.15;background:transparent;min-height:31px}
+#skTools button:hover{background:#303b46}
+#skTools button.on{background:#25433f;color:var(--mint)}
+#skTools button:is([data-tool=pen],[data-tool=move],[data-tool=text],[data-tool=brush],[data-tool=start]){margin-top:8px}
+#skInspector{padding:12px;gap:9px}
+#skInspector .stack{gap:6px}
+#skInspector #skToolTitle{font-size:13px;color:var(--mint)}
+#skHistory{font-size:11px;width:48%;padding:5px}
+#skNib,#skBrush,#skTransform,#skPreserve{padding:8px;background:#232a33;border:1px solid #333c48;border-radius:8px}
+#skInspector summary,#itemMenu summary{font-weight:600;font-size:12px;cursor:pointer}
+#skKeep{margin-top:8px}
+#skWorkspace{min-height:0;grid-template-rows:auto minmax(0,1fr) auto}
+#skPaper{min-height:0;min-width:0;position:relative;isolation:isolate;touch-action:none}
+#skPaper:is(.hand,.panning),#skPaper:is(.hand,.panning) canvas{cursor:grab!important}
+#skCanvas{object-fit:contain;width:auto;height:auto;min-width:0;flex:none}
+#skWorkspace .skView{flex-wrap:nowrap;background:#171b21;gap:4px}
+.skView button{font-size:11px;padding:5px 9px}
+#skFit{min-width:56px;font-variant-numeric:tabular-nums}
+#skWorkspace>.row{padding:7px 9px}
+#skWorkspace #skOpacity{min-width:45px;max-width:92px}
+#skWorkspace label{font-size:11px}
+#skWorkspace .skBar label input{margin:0}
+#storyDialog{width:min(1100px,94vw)}
+#storyGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(244px,100%),1fr));gap:14px;align-items:start}
+#storyGrid button{min-height:132px;white-space:normal;overflow-wrap:anywhere}
+#storyGrid .storyCard{display:grid;grid-template-columns:minmax(0,1fr);text-align:left;gap:7px;padding:10px;background:#262d36;border:1px solid #394452}
+#storyGrid button:hover{border-color:var(--mint)}
+.storyCard img{width:100%;aspect-ratio:16/9;object-fit:contain;background:#11161a;border-radius:5px}
+.storyCard span{font-size:12px;font-weight:400;line-height:1.55;white-space:pre-wrap}
+.storyCard b{color:var(--mint)}
+.storyNew{border:1px dashed #637486;background:none}
+#itemMenu{border:1px solid #455463;background:#1b2128;border-radius:8px;padding:12px}
+#itemRows{max-height:34vh;overflow:auto;margin:10px 0}
+.itemRow,.itemRow label,#itemImages{display:flex;gap:10px;align-items:center}
+.itemRow{border-top:1px solid #353e49;padding:8px 3px}
+.itemRow label{flex:1;min-width:0;overflow-wrap:anywhere;cursor:pointer}
+.itemRow small{display:block;margin-top:4px;font-size:11px}
+.itemRow img,#itemImages img{background:repeating-conic-gradient(#192329 0% 25%,#2e3640 25% 50%) 0/12px 12px;object-fit:contain;width:74px;height:44px;border-radius:5px}
+#itemImages{overflow:auto;margin:10px 0}
+#itemImages img{width:140px;height:80px}
+#itemImages .selectionPreview{width:auto;max-width:100%;height:136px;object-fit:contain;cursor:zoom-in}
+#rmFields #skReplacement{width:100%;margin:4px 0;box-sizing:border-box}
+#itemPrompt{resize:vertical;line-height:1.5;margin-bottom:12px;max-height:50vh}
+#itemReview{overflow:auto}
+@media(max-width:1100px){#skLayout{grid-template-columns:86px minmax(0,1fr) 238px}#skInspector{padding:8px}#skLayout .skBar{gap:4px}#skWorkspace .skView button{padding:4px 6px}#skLayout button{font-size:11px}#monitor #base{max-width:36%}}

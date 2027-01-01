@@ -1,30 +1,106 @@
-# rea-video-gui 0.2 · Hướng dẫn
+# rea-video-gui 0.4.8 · Hướng dẫn
 
 [← README](../README_vi.md)
 
 [English](en.md) · [한국어](ko.md) · [日本語](ja.md) · [简体中文](zh.md) · [Русский](ru.md) · [Español](es.md) · [Português](pt.md) · [Français](fr.md) · [Deutsch](de.md) · **Tiếng Việt** · [বাংলা](bn.md) · [Türkçe](tr.md)
 
+### 0.4.8 · Thao tác nhanh `⌘K / Ctrl+K`
+
+Mở **☰** để xem cài đặt, phân vai, sản xuất nâng cao và lịch sử. Chọn lớp bên trái, đánh dấu bằng công cụ dưới video và nhập chỉ dẫn bên phải. Mở **•••** để áp dụng hoặc hủy chỉnh sửa.
+
+**Lưu phiên bản** `⌘S / Ctrl+S` · ☑ **Yêu cầu tác nhân** → `request.json` · **Yêu cầu và kết quả**
+
+**Chọn cả đoạn** · Chọn hàng loạt sẽ thêm các lớp khớp với video hiện tại. Chọn riêng các lớp từ video khác và xác nhận trước khi sao chép. Mở lại yêu cầu để so sánh kết quả nhận được.
+
+Ứng dụng mở hộp thoại của hệ điều hành khi khởi động hoặc khi mở thư mục. Trên Mac, bạn có thể chọn video hoặc thư mục trong cùng một cửa sổ. Hủy khi khởi động hoặc nhấn **▾** để chọn video, mở dự án gần đây, kéo thả thư mục hoặc chọn nơi lưu.
+
 Chỉnh sửa video và bản phân tích REA Video trên máy, sau đó lưu chỉ dẫn từng cảnh cho trợ lý. Gói có Python, Pillow, PyYAML. Không cần tài khoản, khóa API hay cài REA Video hoặc Capsule Cinema.
 
-Tải gói phù hợp với hệ điều hành từ [GitHub Releases](https://github.com/foldablezombie/rea-video-gui/releases/tag/v0.2). Giải nén toàn bộ và giữ tệp chạy cùng các thư mục đi kèm. Cài [FFmpeg](https://ffmpeg.org/download.html) kèm FFprobe và thêm cả hai lệnh vào PATH.
+Tải gói phù hợp với hệ điều hành từ [GitHub Releases](https://github.com/foldablezombie/rea-video-gui/releases). Giải nén toàn bộ và giữ tệp chạy cùng các thư mục đi kèm. Cài [FFmpeg](https://ffmpeg.org/download.html) kèm FFprobe và thêm cả hai lệnh vào PATH.
+
+Chọn đơn vị trên rãnh G để xem phân tích REA. Chọn mô hình và công thức trong Sản xuất, sau đó kiểm tra thay đổi với Dry Run. Đặt riêng khung đầu và cuối.
+
+`plan.json` · `gemini/index.html` · `.video-capsule.zip`
+
+**[Điều khiển cục bộ](../../AGENTS.md)** · Bật điều khiển → Sao chép ID phiên  
+Tác nhân trên máy này có thể đọc khung hình và trạng thái dự án, chỉnh sửa bản phác thảo và lưu thay đổi. Thao tác thủ công sẽ tạm dừng tự động hóa. Phiên kết thúc khi đổi dự án hoặc sau 15 phút không có yêu cầu.
+
+**⚙ Tùy chọn** · macOS `⌘,` · Windows / Linux `Ctrl+,`
+
+Chung · Ngôn ngữ hiển thị · Phím tắt · Phác thảo · Dòng thời gian · Chỉ dẫn cho tác nhân
+
+Theo mặc định, tác nhân tự chọn kỹ năng và phương pháp. Bạn có thể chỉ định kỹ năng cho từng bước trong cài đặt. Với chỉnh sửa từng phần hoặc sản xuất, nội dung sao chép gồm chỉ dẫn ngắn và đường dẫn đến `request.json` chứa phạm vi, tài liệu và yêu cầu phê duyệt.
+
+## Yêu cầu · 0.4.8
+
+Chạy yêu cầu trong ứng dụng máy tính. `$rea-video` phân tích và kiểm tra toàn bộ video. `$capsule-cinema` dùng lại kết quả để sản xuất. Khi nhận `complete.json`, hãy xem báo cáo, kiểm tra tệp còn thiếu trong mục Phân tích và lưu ZIP.
+
+Trong **Yêu cầu và kết quả**, nhóm các lớp từ nhiều khung hình hoặc chỉ nhập văn bản. Nhập các mục đã chọn, so sánh rồi duyệt hoặc từ chối kết quả. Dùng lịch sử để khôi phục trạng thái trước.
+
+**Nhập kế hoạch** → [review-plan.json](../assets/sample/review-plan.json) · **So sánh kết quả** → **Lịch sử duyệt**
+
+Duyệt video sẽ thay toàn bộ hình trong đoạn này. Giữ nguyên âm thanh.
+
+## 0.4.8 · D / X / Enter
+
+**Thêm chỉnh sửa** · **Thuộc tính** · **Khoảng chỉnh sửa** · **Khoảng làm việc** · **Ẩn rãnh trống**
+
+Dự án mở ngay trên một khung vẽ. Kéo trên dải khung hình để chọn khoảng. **D** chọn bút, **Esc** bỏ công cụ và giữ các nét đã vẽ. Nhấn vào thẻ để tiếp tục với lớp đó. Sau khi áp dụng hoặc sao chép các chỉnh sửa đã chọn, bạn có thể vẽ tiếp. Hủy chỉ bỏ thay đổi kể từ lần áp dụng gần nhất.
+
+Dùng **Option/Alt + con lăn** hoặc **[ / ]** để chỉnh cỡ cọ. Kéo số để di chuyển và nhấp vào chỗ trống để đóng ghi chú. Mở bản xem trước cuối cùng sẽ lưu các chỉnh sửa.
+
+**B** Bút · **E** Tẩy · **P** Đa giác · **M** Cọ chuyển động · **T** Văn bản
+
+**V** Chọn · **X** Thay thế · **Shift+B** Thêm · **Shift+E** Xóa · **Shift+P** Bảo vệ · **Shift+M** Hành động · **Shift+T** Ghi chú
+
+**Nâng cao** → **L** Chọn tự do · **P** Đa giác · **Space** Di chuyển · **▦** Bảng phân cảnh
+
+Chỉnh sửa → Chọn tất cả → Sao chép mục đã chọn → Xem trước nội dung sao chép → Sao chép
+
+`sketches/<id>/directions.json` · `CHANGES.md` · `changes.json` · `changes/<stage>.json`
+
+### Chỉ gửi thay đổi của bản phác thảo
+
+**Lịch sử → Thay đổi → phiên bản → Phác thảo → Yêu cầu tùy chỉnh**
+
+Sửa **Yêu cầu tùy chỉnh**, kiểm tra **Xem trước nội dung sao chép** và chọn **Sao chép yêu cầu**. Ứng dụng sao chép cả yêu cầu mặc định, nội dung của bạn và đường dẫn. Nội dung được lưu trên máy theo từng dự án và bước.
+
+```text
+{project} · {stage} · {units}
+Chỉ sửa các đoạn có bản phác thảo đã thay đổi. Giữ nguyên nét vẽ và nhân vật. Cho tôi xem các khung hình chính trước và chờ tôi duyệt rồi mới tải lên Google Flow hoặc tạo video.
+```
+
+Khi sao chép, ứng dụng nhớ nội dung cho dự án và bước này. Để trống nếu chỉ muốn sao chép yêu cầu mặc định.
+
+`{project}` → Remake257 · `{stage}` → Phác thảo · `{units}` → G7, G8, G9, G10 · `{version}` → 20261230-105000-123456
+
+Nội dung mới hoặc đã sửa trong **Chỉ đạo** nằm ở trường `note` của `changes/sketch.json`. Ghi chú không đổi có thể bị lược bỏ. Hãy nhắc lại các yêu cầu quan trọng trong cuộc trò chuyện. Ứng dụng sao chép đường dẫn nên tác nhân cần có quyền truy cập tệp và phiên bản gốc.
+
+### Chỉ dẫn bằng lời mà không cần vẽ
+
+Cho tác nhân biết đường dẫn dự án có thể truy cập, khoảng thời gian, hành động, những gì cần giữ và kết quả cần xem trước.
+
+```text
+Trong Remake257, từ giây 20 đến 29, thay bánh quy bằng bọt dầu gội. Chó con tạo bọt và Maru mát xa da đầu cho mèo. Giữ nguyên nét vẽ, nhân vật, bố cục và các cảnh khác. Cho tôi xem khung hình chính và chờ tôi duyệt trước khi tải lên hoặc tạo video.
+```
 
 ## Khởi động
 
 Giải nén toàn bộ gói và giữ nguyên cấu trúc. Trình biên tập mở trong cửa sổ Tauri 2 riêng.
 
-- **macOS · Apple Silicon**　`rea-video-gui-0.2-macos-arm64.zip` → `rea-video-gui.app`
-- **Windows x64**　`rea-video-gui-0.2-windows-x64.zip` → `rea-video-gui.exe` · WebView2
-- **Linux x64 · glibc**　`rea-video-gui-0.2-linux-x64.tar.gz` → `./rea-video-gui` · WebKitGTK 4.1 + GStreamer
+- **macOS · Apple Silicon**　`rea-video-gui-0.4.8-macos-arm64.zip` → `rea-video-gui.app`
+- **Windows x64**　`rea-video-gui-0.4.8-windows-x64.zip` → `rea-video-gui.exe` · WebView2
+- **Linux x64 · glibc**　`rea-video-gui-0.4.8-linux-x64.tar.gz` → `./rea-video-gui` · WebKitGTK 4.1 + GStreamer
 
 ```sh
-tar -xzf rea-video-gui-0.2-linux-x64.tar.gz
-cd rea-video-gui-0.2-linux-x64
+tar -xzf rea-video-gui-0.4.8-linux-x64.tar.gz
+cd rea-video-gui-0.4.8-linux-x64
 ./rea-video-gui
 ```
 
 Lưu trước khi đóng và nhấn **⏻** để thoát. Trên Mac, nhấn biểu tượng Dock để trở lại cửa sổ.
 
-Khi khởi động, ứng dụng chọn ngôn ngữ được hỗ trợ đầu tiên trong danh sách ưu tiên của trình duyệt. pt-BR dùng tiếng Bồ Đào Nha, zh-TW dùng tiếng Trung giản thể. Nếu không phát hiện được, ứng dụng dùng tiếng Anh. Hãy lưu trước khi đổi ngôn ngữ hoặc chọn Tự động. Lựa chọn áp dụng cho thẻ này và chỉ dẫn mới. Nội dung đã nhập và phân tích cũ được giữ nguyên.
+Lựa chọn ngôn ngữ được lưu. Chế độ tự động theo trình duyệt và dùng tiếng Anh nếu không khớp. Hãy lưu trước khi đổi.
 
 ## Mở dự án
 
@@ -40,8 +116,8 @@ Dùng lại cùng nguồn và nơi lưu để tiếp tục lịch sử. Trong tr
 
 1. Trong `Cài đặt` chọn giữ, đổi hoặc bỏ từng mục trong 15 mục. Mô tả thay đổi. Nhập tên cũ, tên mới và ảnh tham chiếu trong `Vai diễn`.
 2. Chọn cảnh hoặc kéo để đánh dấu đoạn. Trong `Cảnh` nhập vai, đạo cụ, hành động, lời thoại và hiệu ứng. Ví dụ từ giây 2 đến 4, nhân vật dùng hai tay hứng bọt xà phòng.
-3. Kiểm tra `Khung chính` và đặt trạng thái. Sao chép câu lệnh hình ảnh và video từ `Câu lệnh`. So sánh cạnh nhau, gạt hoặc chồng hình. Bấm `Lưu chỉ dẫn`. Ứng dụng không tải tệp lên hay gọi dịch vụ tạo nội dung.
-4. Trong `Tư liệu` thay hình và âm thanh riêng, chỉnh âm lượng rồi chọn `Xuất đoạn MP4` hoặc `Kết xuất và kiểm tra`. MP4 chỉ phản ánh chỉnh sửa tư liệu. Mỗi tệp PNG/JPG, MP4/MOV hoặc WAV/MP3/M4A tối đa 150 MB. Đoạn ngắn được bù bằng khung cuối hoặc im lặng. Ứng dụng kiểm tra khung, kích thước, tốc độ, thời lượng âm thanh và giải mã.
+3. Kiểm tra `Khung chính` và đặt trạng thái. Sao chép câu lệnh hình ảnh và video từ `Câu lệnh`. So sánh cạnh nhau, gạt hoặc chồng hình. Bấm `Lưu phiên bản`. Ứng dụng không tải tệp lên hay gọi dịch vụ tạo nội dung.
+4. Trong `Thay hình/âm thanh` thay hình và âm thanh riêng, chỉnh âm lượng rồi chọn `Xuất đoạn MP4` hoặc `Kết xuất và kiểm tra`. MP4 chỉ phản ánh chỉnh sửa tư liệu. Mỗi tệp PNG/JPG, MP4/MOV hoặc WAV/MP3/M4A tối đa 150 MB. Đoạn ngắn được bù bằng khung cuối hoặc im lặng. Ứng dụng kiểm tra khung, kích thước, tốc độ, thời lượng âm thanh và giải mã.
 
 ### Dòng thời gian · Phím tắt
 
@@ -60,7 +136,7 @@ Thời gian hiển thị theo phút, giây và khung. Không gồm khung kết t
 | Nhân đôi | Ctrl+D | ⌘D |
 | Hoàn tác | Ctrl+Z | ⌘Z |
 | Làm lại | Ctrl+Shift+Z | ⇧⌘Z |
-| Lưu chỉ dẫn | Ctrl+S | ⌘S |
+| Lưu phiên bản | Ctrl+S | ⌘S |
 | Xóa khối | Delete / Backspace | Delete / Backspace |
 | Bám vào cạnh | S | S |
 | Phóng to / thu nhỏ | + / − | + / − |
@@ -83,7 +159,7 @@ Gửi đường dẫn `HANDOFF.md` mới nhất cho trợ lý. Mỗi `exports/<v
 
 Mở bản cũ hoặc nhập JSON qua `Lịch sử`. Lưu tạo bản mới. Nếu cửa sổ khác đã lưu, hãy tải JSON trước khi làm mới.
 
-`Tải JSON` → `downloads/` · 0.2
+`Tải JSON` → `downloads/` · 0.4.8
 
 ## Từ phân tích bằng REA Video đến dựng phim với Capsule Cinema
 
@@ -93,7 +169,7 @@ Mở bản cũ hoặc nhập JSON qua `Lịch sử`. Lưu tạo bản mới. N�
 
 1. Trong môi trường [REA Video](https://github.com/JuneYaooo/rea-video), chạy `rea-video decompose ref.mp4 -o episode/package --lang en`. Nếu đã có bản phân tích, mở `episode` và chọn REA Video. Giữ `VIDEO.md`, video gốc tương ứng, `video/shots/` và `breakdown.json` cùng nhau.
 2. Giữ nét vẽ, bố cục và nhịp dựng. Dùng `swaps` cho nhân vật thay trên toàn phim. Từ giây 20 đến 29, thay bánh quy bằng bọt dầu gội trên P1. Trên M1, ghi cảnh chó con đưa bọt để cừu xoa nhẹ đầu mèo. Kiểm tra tư thế trên K1.
-3. Chọn **Lưu chỉ dẫn** rồi **Lịch sử → Sao chép yêu cầu cho trợ lý**. Gửi đường dẫn đến `HANDOFF.md` và thư mục phân tích cho trợ lý. Yêu cầu xem trước kế hoạch khung hình chính và số lần gọi mô hình. `adapt.at` đánh dấu điểm đầu. Xem điểm cuối trong `edit.json` cùng phiên bản.
+3. Chọn **Lưu phiên bản** rồi **Lịch sử → Sao chép yêu cầu cho trợ lý**. Gửi đường dẫn đến `HANDOFF.md` và thư mục phân tích cho trợ lý. Yêu cầu xem trước kế hoạch khung hình chính và số lần gọi mô hình. `adapt.at` đánh dấu điểm đầu. Xem điểm cuối trong `edit.json` cùng phiên bản.
 
 Để tự thực hiện, sao chép toàn bộ gói phân tích sang thư mục mới. Tại thư mục gốc của [Capsule Cinema](https://github.com/JuneYaooo/capsule-cinema), kích hoạt môi trường Python 3.12 và thêm `rea-video` vào PATH. Trên macOS hoặc Linux, đặt `PKG` thành thư mục chứa bản sao `VIDEO.md`.
 

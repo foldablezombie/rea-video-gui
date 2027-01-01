@@ -10,13 +10,13 @@ function zoom(src,label,video=false){
 }
 $('close').onclick=()=>$('dialog').close();$('dialog').onclose=()=>$('media').replaceChildren();
 // Some system WebViews do not implement JavaScript confirm/prompt panels.
-function ask(message){
+function ask(message,accept='OK'){
  if(!window.__REA_DESKTOP__)return Promise.resolve(window.confirm(message));
  if(document.getElementById('question'))return Promise.resolve(false);
  return new Promise(resolve=>{
   const dialog=tag('dialog'),controls=tag('div',undefined,'row between');
   dialog.id='question';
-  controls.append(button(tr('취소'),()=>dialog.close()),button('OK',()=>dialog.close('yes'),'primary'));
+  controls.append(button(tr('취소'),()=>dialog.close()),button(accept,()=>dialog.close('yes'),'primary'));
   dialog.append(tag('p',message),controls);
   dialog.onclose=()=>{dialog.remove();resolve(dialog.returnValue==='yes')};
   document.body.append(dialog);dialog.showModal()
@@ -58,48 +58,70 @@ function general(){
 function cast(){
  $('actors').replaceChildren(...P.swaps.map((x,i)=>{
  const box=tag('div',undefined,'cast card'),pic=tag('div',undefined,'stack'),fields=tag('div',undefined,'stack');
+ const status=tag('small',undefined,'hint');
+ function describe(){
+  const warning=!x.from.trim()&&!!x.to.trim();
+  status.style.color=warning?'#ffd18d':'';
+  status.textContent=tr(isCastPair(x)?'교체 적용':warning?'원본 배역이 없어 교체 요청에서 제외됩니다.':
+   x.from.trim()?'원본 유지':x.ref?'참조 이미지로만 보관':'빈 항목은 요청에서 제외됩니다.');
+ }
+ function update(key,value){
+  const wasPair=isCastPair(x);
+  x[key]=value;
+  if(key==='ref')cast();else describe();
+  change(wasPair||isCastPair(x))
+ }
+ describe();fields.append(status);
  const im=tag('img');if(x.ref){im.src=url(x.ref);im.alt=tr('배역 참조');im.onclick=()=>zoom(im.src,x.to);pic.append(im)}
  const row=tag('div',undefined,'row');
- row.append(button(tr('이미지 선택'),()=>attach('ref',k=>{x.ref=k;cast();change(true)}),'mini'));
- if(x.ref)row.append(button(tr('해제'),()=>{x.ref='';cast();change(true)},'mini'));
+ row.append(button(tr('이미지 선택'),()=>attach('ref',k=>update('ref',k)),'mini'));
+ if(x.ref)row.append(button(tr('해제'),()=>update('ref',''),'mini'));
  pic.append(row);
  for(const k of ['from','to']){
- const l=tag('label',k==='from'?tr('원본 배역 · 소품'):tr('교체할 대상'),'field'),el=tag(k==='from'?'input':'textarea');el.value=x[k];el.oninput=()=>{x[k]=el.value;change(true)};l.append(el);fields.append(l)
+ const l=tag('label',k==='from'?tr('원본 배역 · 소품'):tr('교체할 대상'),'field'),el=tag(k==='from'?'input':'textarea');el.value=x[k];el.oninput=()=>update(k,el.value);l.append(el);fields.append(l)
  }
  const controls=tag('div',undefined,'row between');const sel=tag('select');sel.className='grow';
- optionList(sel,{'':tr('기존 참조에서 고르기'),...D.refs},x.ref in D.refs?x.ref:'');sel.onchange=()=>{x.ref=sel.value;cast();change(true)};
- controls.append(sel,button(tr('항목 삭제'),async()=>{if(await ask(tr('이 항목을 교체 목록에서 뺄까요?'))){P.swaps.splice(i,1);cast();change(true)}},'mini'));fields.append(controls);
+ optionList(sel,{'':tr('기존 참조에서 고르기'),...D.refs},x.ref in D.refs?x.ref:'');sel.onchange=()=>update('ref',sel.value);
+ controls.append(sel,button(tr('항목 삭제'),async()=>{if(await ask(tr('이 항목을 교체 목록에서 뺄까요?'))){P.swaps.splice(i,1);cast();change(isCastPair(x))}},'mini'));fields.append(controls);
  box.append(pic,fields);return box
  }))
 }
-$('addCast').onclick=()=>{P.swaps.push({from:'',to:'',ref:''});cast();change(true);$('actors').lastChild.querySelector('input').focus()};
+$('addCast').onclick=()=>{P.swaps.push({from:'',to:'',ref:''});cast();change();$('actors').lastChild.querySelector('input').focus()};
 function records(data){
+ Sketch.changes(data);
  $('brief').textContent=data.brief||tr('저장된 작업지시서가 없습니다.');
  $('path').textContent=D.output+'/HANDOFF.md'+(version?'\n'+D.output+'/exports/'+version+'/':'');
  $('history').replaceChildren(...data.versions.map(stamp=>{
  const row=tag('div',undefined,'row between');
  row.append(tag('span',stamp.slice(0,4)+'.'+stamp.slice(4,6)+'.'+stamp.slice(6,8)+'  '+stamp.slice(9,11)+':'+stamp.slice(11,13)+':'+stamp.slice(13,15)+(stamp===version?tr('   ·   최근 저장'):''),'mono'),
- button(tr('이 버전 열기'),async()=>{if(dirty&&!await ask(tr('저장하지 않은 편집을 닫고 불러올까요?')))return;
- try{loadState(await api('version?id='+stamp))}catch(e){error(e)}},'mini'));return row
+ button(tr('이 버전 열기'),async()=>{
+ try{
+  const next=await api('version?id='+stamp);
+  if(await Sketch.replaceProject('저장하지 않은 편집을 닫고 불러올까요?'))loadState(next)
+ }catch(e){error(e)}},'mini'));return row
  }))
 }
 $('save').onclick=async()=>{
- if(!P||$('save').disabled)return;const before=snapshot();$('save').disabled=true;
- try{
- const r=await api('save',{state:P,version});version=r.version;saved=before;dirty=snapshot()!==saved;syncStatus();records(r);
- notify(tr('저장 완료 · ')+D.output+'/HANDOFF.md')
- }catch(e){error(e)}finally{$('save').disabled=false}
+ if(!P||$('save').disabled)return;
+ delete $('save').dataset.failure;
+ const keepDraft=Sketch.hasDraft()&&$('skApply').disabled;
+ try{return await Sketch.saveVersion(async()=>{
+ if(Sketch.active()&&!keepDraft&&!await Sketch.finish(false))return;
+ await Sketch.flush();const before=snapshot(),r=await api('save',{state:P,version});version=r.version;Sketch.saved();saved=before;dirty=snapshot()!==saved;syncStatus();Sketch.remix.delivery();records(r);
+
+ notify(tr('저장 완료 · ')+D.output+'/HANDOFF.md'+(keepDraft?' · '+tr('스케치')+' — '+tr('임시 저장'):''));return r
+ })}catch(e){$('save').dataset.failure=e.message||String(e);notify(tr('버전 저장')+' · '+(e.message||String(e)))}
 };
-$('copyRequest').onclick=()=>!version||dirty?notify(tr('먼저 에이전트용 저장을 눌러 주세요.')):copy(D.output+tr('/HANDOFF.md와 연결된 edit.json을 읽고 기존 제작 방식으로 변경할 구간만 준비해 줘. 미확인 키프레임은 먼저 보여 줘.'));
+$('copyRequest').onclick=()=>$('save').dataset.transfer||$('save').dataset.saving?false:!version||dirty?notify(tr('먼저 버전 저장을 눌러 주세요.')):copy(Prefs.prompt('all')+'\n'+D.output+tr('/HANDOFF.md와 연결된 edit.json을 읽고 기존 제작 방식으로 변경할 구간만 준비해 줘. 미확인 키프레임은 먼저 보여 줘.'));
 $('download').onclick=async()=>{try{
  if(window.__REA_DESKTOP__){
   const {path}=await api('export-json',{state:P});
   return showText(tr('저장 완료 · ')+D.name,path)
  }
  const data=await api('validate',{state:P});const a=tag('a');a.download=D.name+'-edit.json';a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)}catch(e){error(e)}};
-$('import').onclick=()=>pick('.json',async f=>{const p=await api('validate',{state:JSON.parse(await f.text())});if(!dirty||await ask(tr('저장하지 않은 편집을 닫고 불러올까요?'))){loadState(p)}});
-$('reset').onclick=async()=>{if(await ask(tr('현재 입력을 닫고 초기 설정으로 돌아갈까요? 저장된 기록은 유지됩니다.'))){loadState(clone(D.initial))}};
-window.onbeforeunload=e=>{if(dirty){e.preventDefault();e.returnValue=''}};
+$('import').onclick=()=>pick('.json',async f=>{const p=await api('validate',{state:JSON.parse(await f.text())});if(await Sketch.replaceProject('저장하지 않은 편집을 닫고 불러올까요?')){loadState(p)}});
+$('reset').onclick=async()=>{if(await Sketch.replaceProject('현재 입력을 닫고 초기 설정으로 돌아갈까요? 저장된 기록은 유지됩니다.',true)){loadState(clone(D.initial))}};
+window.onbeforeunload=e=>{if((dirty||Sketch.hasDraft())&&Prefs.get('confirm')){e.preventDefault();e.returnValue=''}};
 let scannedRoot='',busy=false;
 function setRoot(path,copyName=''){
  const field=$('rootPath');
@@ -130,20 +152,62 @@ async function scan(){
  optionList($('options'),r.options,'0');$('optionRow').hidden=false;
 }
 async function navigate(url){
- if(dirty&&!await ask(tr('저장하지 않은 편집이 있습니다. 내용을 버리고 폴더를 바꿀까요?')))return;
+ await Prefs.flush();await Prefs.session(true);
+ if(P&&!await Sketch.replaceProject('저장하지 않은 편집이 있습니다. 내용을 버리고 폴더를 바꿀까요?'))return;
  dirty=false;location.assign(languageURL(url,LANGUAGE_CHOICE))
 }
-$('openFolder').onclick=()=>{
+function showFolderOptions(){
+ if($('folders').open)return;
  stop();resetOptions();setRoot(D?.root||'',D?.importName);$('savePath').value=D?.saveRoot||'';
  $('saveOptions').open=Boolean(D?.saveRoot);savingLabel();
  $('folders').showModal()
+}
+const startOptions=$('startOptions');
+startOptions.hidden=!window.__REA_DESKTOP__;
+startOptions.title=tr('작업 시작')+' · '+tr('저장 위치');
+startOptions.setAttribute('aria-label',startOptions.title);
+startOptions.onclick=showFolderOptions;
+let pickingPath=false;
+async function choosePath(mode,autoOpen=false,direct=false){
+ if(pickingPath||busy)return;
+ const fallback=()=>{
+  browsingMovie=mode==='video';browsingSave=mode==='save';
+  return listDir()
+ };
+ if(!window.__REA_DESKTOP__)return fallback();
+ let path;
+ pickingPath=true;
+ try{
+  path=await window.__TAURI_INTERNALS__.invoke('pick_path',{mode});
+ }catch(e){
+  console.warn('System picker unavailable',e);
+  return fallback()
+ }finally{pickingPath=false}
+ return applyPickedPath(path,mode,autoOpen,direct)
+}
+async function applyPickedPath(path,mode,autoOpen,direct){
+ if(!path){
+  if(direct&&P)$('folders').close();
+  return
+ }
+ if(mode==='save'){$('savePath').value=path;savingLabel();return}
+ setRoot(path);
+ return folderAction(async()=>{
+  await scan();
+  if(autoOpen&&$('options').length===1)await openScanned()
+ })
+}
+$('openFolder').onclick=()=>{
+ if(busy||pickingPath)return;
+ showFolderOptions();
+ if(window.__REA_DESKTOP__)return choosePath('project',true,true)
 };
 $('closeFolders').onclick=()=>$('folders').close();
 $('folders').oncancel=e=>{if(busy)e.preventDefault()};
 $('rootPath').oninput=()=>{delete $('rootPath').dataset.copy;$('rootPath').title='';resetOptions()};
 $('savePath').oninput=savingLabel;
 $('defaultSave').onclick=()=>{$('savePath').value='';savingLabel()};
-let browsingSave=false, folder='';
+let browsingSave=false, browsingMovie=false, folder='';
 async function listDir(path=''){
  try{
   const d=await api('browse',{path});
@@ -153,13 +217,19 @@ async function listDir(path=''){
   $('roots').replaceChildren(new Option('⌂',''),...d.roots.map(r=>new Option(r,r)));
   $('roots').onchange=e=>listDir(e.target.value);
   $('directories').replaceChildren(...d.folders.map(name=>button('▸  '+name,()=>listDir(folder+(folder.endsWith(d.sep)?'':d.sep)+name))));
+  if(browsingMovie)for(const name of d.videos)$('directories').prepend(button('▶  '+name,()=>{
+    $('browser').close();setRoot(d.path+(d.path.endsWith(d.sep)?'':d.sep)+name);
+    folderAction(async()=>{await scan();await openScanned()})
+  },'wfMovie'));
+  $('confirmBrowse').hidden=browsingMovie;
   $('directories').scrollTop=0;
   $('browseError').textContent='';
   if(!$('browser').open)$('browser').showModal()
  }catch(e){if($('browser').open)$('browseError').textContent=e.message;else folderMessage(e.message)}
 }
-$('pickRoot').onclick=()=>{browsingSave=false;listDir()};
-$('pickSave').onclick=()=>{browsingSave=true;listDir()};
+$('wfVideo').onclick=()=>choosePath('video',true);
+$('pickRoot').onclick=()=>choosePath('folder');
+$('pickSave').onclick=()=>choosePath('save');
 $('cancelBrowse').onclick=()=>$('browser').close();
 $('confirmBrowse').onclick=()=>{
  $('browser').close();
@@ -167,8 +237,14 @@ $('confirmBrowse').onclick=()=>{
  else{setRoot(folder);folderAction(scan)}
 };
 async function quitEditor(fromWindow=false){
- if((dirty||!fromWindow)&&!await ask(dirty?tr('저장하지 않은 편집을 버리고 종료할까요?'):tr('편집기를 종료할까요?')))return;
- stop();await api('quit',{});dirty=false;P=null;
+ const changed=dirty||Sketch.hasDraft();
+ if(Prefs.get('confirm')&&(changed||!fromWindow)&&!await ask(changed?tr('저장하지 않은 편집을 버리고 종료할까요?'):tr('편집기를 종료할까요?')))return;
+ stop();await Prefs.flush();await Prefs.session(true);
+ if(changed){
+  if(Prefs.get('confirm'))await Sketch.discardRecovery();
+  else await Sketch.autosave()
+ }
+ await api('quit',{});dirty=false;P=null;
  document.body.replaceChildren(tag('h2',tr('종료했습니다. 이 탭을 닫아 주세요.')));
 }
 all('.quit').forEach(b=>b.onclick=()=>quitEditor().catch(error));

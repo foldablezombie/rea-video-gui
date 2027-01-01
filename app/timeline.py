@@ -3,7 +3,7 @@ from collections import defaultdict
 from math import isfinite
 
 FIELDS={'cast':['cast','castRef'],'prop':['prop'],'action':['action','source','why','prompt'],
-        'voice':['voice'],'sound':['sound'],'key':['picture','ref','approved','status'],
+        'voice':['voice'],'sound':['sound'],'key':['picture','ref','endRef','approved','status'],
         'video':['clip'],'audio':['music','gain']}
 STATES=['수정 요청','키프레임 대기','키프레임 확인','생성 대기','제작 완료','재작업']
 
@@ -31,7 +31,7 @@ def compile_edits(project,p,media_only=False):
         for key in FIELDS[lane]:
             val=x.get(key,'')
             if key=='approved':
-                if not isinstance(val,bool) or val and not x.get('ref'): raise ValueError('확인할 키프레임을 선택하세요.')
+                if not isinstance(val,bool) or val and not (x.get('ref') or x.get('endRef')): raise ValueError('확인할 키프레임을 선택하세요.')
             elif key=='gain':
                 if not isinstance(val,(float,int)) or not isfinite(val) or not 0<=val<=200: raise ValueError('음량을 확인하세요.')
             elif not isinstance(val,str) or len(val)>16000:

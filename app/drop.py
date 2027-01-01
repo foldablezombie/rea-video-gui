@@ -7,11 +7,12 @@ import tempfile
 from pathlib import Path
 
 import projects
+import analysis_store
 import runtime
 
 INVALID='폴더를 읽지 못했습니다. 폴더 선택을 사용해 주세요.'
 NOSPACE='복사할 공간이 부족합니다. 폴더 선택으로 원본을 여세요.'
-ALLOWED=projects.VIDEO | {'.md','.yaml','.json','.png','.jpg','.jpeg','.webp'}
+ALLOWED=projects.VIDEO | {'.'+ext for ext in analysis_store.TYPES} | {'.md','.yaml','.json','.png','.jpg','.jpeg','.webp'}
 
 
 def component(name):
@@ -34,7 +35,7 @@ def receive(stream, size, header_size):
     paths=[]
     for relative,n in entries:
         parts=relative.split('/')
-        if len(parts)>6 or type(n)!=int or n<0:
+        if len(parts)>12 or type(n)!=int or n<0:
             raise ValueError(INVALID)
         path=Path(*(component(part) for part in parts))
         if path.suffix.lower() not in ALLOWED:

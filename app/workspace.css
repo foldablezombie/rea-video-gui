@@ -1,0 +1,417 @@
+/* 0.4 desktop shell. The two timeline densities share a single stage. */
+:root{--panel:#202125;--bg:#141519;--edge:#37383e;--muted:#acafb9;--sheet:#2a2b31;--mint:#8bded2;--accent:#a69aff;--highlight:#383456;--side:clamp(235px,19vw,320px);--props:clamp(262px,21vw,340px)}
+body.withWorkflow.rmFocus{grid-template-rows:48px 32px minmax(0,1fr) 0 124px}
+body.withWorkflow:not(.rmFocus){grid-template-rows:48px 32px minmax(0,1fr) 6px min(var(--tl),42vh)}
+body main,body.rmFocus main{grid-template-columns:var(--side) minmax(0,1fr) var(--props);gap:1px;background:var(--edge)}
+body.noNavigator main{grid-template-columns:minmax(0,1fr) var(--props)}
+body.noNavigator #navigator{display:none}
+#navigator,#rvSide{display:flex}
+#navigator,#panel{background:var(--panel)}
+body header{background:#1d1e22;gap:6px;padding:0 12px;min-width:0;border-bottom:1px solid var(--edge)}
+header button,#historyTools button{background:transparent;color:#d1d4db}
+header button:hover,#historyTools button:hover{background:#38393e}
+header .brand{margin-inline:6px 10px;flex:none}
+header .brand>svg{width:26px;height:26px}
+header .brand h1,header .brand h1 small{font-size:10px;color:var(--muted);font-weight:500;letter-spacing:0}
+header #projectName{font-size:13px;color:#edeff6;font-weight:600}
+header #showLayers,header #projectMenu{font-size:17px;width:30px;padding:5px}
+#historyTools{display:flex;border-left:1px solid var(--edge);padding-left:8px}
+#historyTools button{padding:6px}
+header #rmDelivery{max-width:15vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+header #status{display:block;white-space:nowrap}
+header #save{background:#313237;color:#e9eaf1;padding:7px 10px}
+header .rmCopyButtons{display:flex;gap:1px;flex:none}
+header .rmCopyButtons button{height:32px;background:var(--accent);color:#201936;font-weight:650}
+header #rmSelected{border-radius:7px 2px 2px 7px}
+header #rmMore{border-radius:2px 7px 7px 2px;padding-inline:7px}
+header .rmCopyButtons button:hover{background:#c6bdff}
+header .rmCopyButtons button:disabled{background:#39374b;color:#c0bcdf;opacity:1}
+header #projectCommands{position:fixed;top:43px;left:10px;width:245px;z-index:110;box-shadow:0 10px 32px #0008;padding:6px;background:#28292f;border:1px solid #43454f;border-radius:11px;display:grid;gap:4px;grid-template-columns:1fr auto}
+#projectCommands nav,#projectCommands #fileOptions{grid-column:1/-1;border-top:1px solid var(--edge);padding-block:5px}
+#projectCommands nav{display:grid;gap:1px}
+#projectCommands nav button,#projectCommands #openFolder{justify-content:start;text-align:left;padding:8px 11px}
+#fileOptions{display:flex;align-items:center;gap:3px}
+#fileOptions :is(.quit,#help){display:inline-flex}
+#fileOptions [data-language]{max-width:none;flex:1}
+body #wfBar{background:#202125;padding:0 10px;border:0;border-bottom:1px solid var(--edge);gap:4px}
+#wfBar button{font-size:11px;height:24px;padding:3px 8px;border-radius:5px}
+#wfSteps{gap:1px}
+#wfSteps button b{font-size:10px}
+#wfSteps button[aria-current]{color:#d3ccff;background:var(--highlight)}
+#wfBar #wfNext{background:transparent;color:#d3ccff}
+#wfBar #wfNext:hover{background:var(--highlight)}
+#wfHint{font-size:11px}
+#layerBar,#panel>.bar{min-height:40px;border-bottom:1px solid var(--edge);padding:0 12px;gap:6px}
+#layerBar b{order:-1}
+#layerBar #storyOpen{flex:none}
+#storyOpen span,#assetHead .bar b{display:none}
+#layerBar button{font-size:11px}
+#layers{display:flex;flex-direction:column;flex:0 1 auto;min-height:75px;max-height:55%;overflow:auto;padding:6px 7px 10px}
+#layers #rmItems>.row{min-height:30px;gap:3px;padding:0 2px}
+#layers #rmItems>.row b{color:var(--muted);font-size:11px}
+#layers #rmNew{width:auto;max-width:45%;font-size:11px;padding:3px}
+#layers #rmGate{display:block;font-size:11px;line-height:1.45;color:#d9bf93;padding:3px}
+#layers #rmList{margin-top:4px;max-height:29vh;padding:0;min-height:26px}
+#layers #rmList .rmRow{border-left-width:2px;min-height:42px;padding:3px;gap:2px;position:relative;border-radius:5px;box-shadow:none;background:#26272c}
+#layers #rmList .rmRow.on{background:var(--highlight);box-shadow:inset 0 0 0 1px #a99dff72}
+#layers #rmList .rmRow.rmHot{box-shadow:inset 0 0 0 1px var(--mint)}
+#layers #rmList .rmRow button{padding:3px;min-width:0;flex:none}
+#layers #rmList .rmRow button.grow{flex:1;min-height:34px;gap:5px}
+#layers #rmList .rmRow .rmLabel{font-size:12px}
+#layers #rmList .rmRow small{font:10px/1.3 -apple-system,sans-serif;overflow:hidden}
+#layers #rmList :is(img,canvas){width:39px;height:28px;object-fit:contain}
+#layers #rmList .rmRow .rmPicture{padding:0}
+#layers #rmList .rmRow .rmTrash{color:#c7cad2;background:transparent}
+#layers #rmList .rmRow .rmTrash:hover{color:#ffb6aa;background:#552c33}
+#layers #rmList .rmRow button:not(.grow):not(.rmPicture){width:24px;height:28px}
+/* Reserve control widths so hover never moves a target under the pointer. */
+#layers #rmList .rmRow .rmToggle[aria-pressed=false]{color:var(--muted)}
+#layers #rmList .rmRow .rmPicture{width:36px}
+#layers #rmList .rmRow .rmPicture :is(img,canvas){width:100%}
+#layers #rmList .rmRow button.grow{padding-inline:1px;gap:3px}
+#layers #rmList .rmRow.on button.grow:focus-visible{outline:1px solid var(--accent)}
+#layers #rmList .rmRow .rmTrash{min-width:24px}
+#layerText{font-size:12px;color:#dfd7ff;background:#40395c}
+#layerBar #storyOpen{min-width:32px}
+#navigator #layerBar #storyOpen span{display:none}
+#layers #rmList .rmRow input[type=checkbox]{width:15px;height:15px}
+#layers #rmList .rmRow button.rmToggle{width:21px}
+#projectCommands #startOptions{margin:0}
+.empty :is(#showLayers,#historyTools,.rmCopyButtons,#rmDelivery){display:none}
+#rmManage #skApply{background:var(--highlight);color:#ede9ff}
+#rmManage #skApply:disabled{display:none}
+#panel #partial>.row:empty{display:none}
+.drawing #rmPins:has(button) button{touch-action:none}
+#stage.resizeShape #rmPins{pointer-events:none}
+#stage.resizeShape #rmPins button{pointer-events:none;opacity:.2}
+#rmGate:not([hidden]){overflow-wrap:anywhere}
+#rmList .rmRow button.grow>span{pointer-events:none}
+#rmProps #rmEditTitle{min-width:55px}
+#rmProps #skUp,#rmProps #skDown{padding:4px}
+#panel #layerNotice:disabled{opacity:1}
+#panel #rmProps{margin-top:0;border-top:0}
+#inspectorTitle{flex:none}
+@media(max-width:1250px){#navigator #layerBar #storyOpen span{display:none}}
+#layers #rmList .rmCarry{display:flex;align-items:center;gap:6px}
+#layers #rmList input[type=checkbox]{accent-color:var(--accent)}
+#outline{display:grid;gap:3px;padding:6px 0;border-top:1px solid var(--edge)}
+#outline button{background:none;justify-content:flex-start;text-align:left;padding:6px 4px}
+#outline button:is(.on,:hover){background:#373742}
+#outline button span{overflow:hidden;text-overflow:ellipsis}
+#outline time{font-size:10px;color:var(--muted)}
+#assetHead{border-top:1px solid var(--edge);position:relative;flex:none}
+#assetHead .bar{position:absolute;right:4px;top:2px;min-height:29px;padding:0}
+#assetHead #counter{display:none}
+#assetHead #bins{padding:0 32px 0 5px;min-height:34px;border-bottom:0}
+#assetHead #bins button{font-size:11px;padding:6px 3px}
+#assetHead .search{padding:3px 9px}
+#navigator #library{min-height:44px;overflow:auto}
+#navigator #library button.active{background:#363250;border-color:#8c7cf099}
+#navigator #library button{min-height:42px;font-size:12px}
+#navigator #foot{font-size:10px}
+#contextBar{padding:9px 11px 4px}
+#contextChoice{background:#303137;border-color:transparent;font-size:12px}
+#toLayer{color:var(--accent)}
+#panel #inspect{min-height:0;overflow:auto;padding:12px}
+#panel #inspect #skInspector{gap:9px}
+#panel #inspect #skInstruction,#rmFirstText{min-height:86px;font-size:13px;line-height:1.55}
+#panel :is(input,select,textarea):not([type=checkbox],[type=range],[type=color]){background:#2a2b30;border:1px solid #3a3b42;border-radius:6px}
+#panel #inspect :is(#rmMissing,#rmWarnings):empty{display:none}
+body:not(.drawing) :is(#rmMissing,#rmWarnings){display:none}
+#panel #rmDrop{border:1px dashed #545563;background:#25262a}
+#panel #rmStart button{padding:9px}
+#textRequest{background:#413863;color:#ece8ff}
+#panel #layerNotice{background:#47392d;color:#ffda9a;white-space:normal;text-align:left;font-size:11px;margin:4px 12px}
+#panel #rmEditTitle{min-width:0}
+#panel #rmProps{flex-wrap:wrap}
+#panel #rmProps:not([hidden]){display:grid;grid-template-columns:auto repeat(6,minmax(0,1fr));gap:4px}
+#panel #rmProps #rmNumber{grid-row:1;grid-column:1;font-weight:600}
+#panel #rmProps #rmEditTitle{grid-row:1;grid-column:2/-1;width:100%;min-width:0;padding:7px 9px}
+#panel #rmProps #rmUndoItem{grid-column:2}
+#panel #rmProps button{min-width:0;padding:3px}
+#panel #rmProps button{height:26px;border:0;margin:0;background:#303138}
+#panel #rmProps button:enabled:hover{background:#464750}
+#panel #rmProps #rmUndoItem,#panel #rmProps #rmRedoItem{color:#d3caff}
+#scopeSummary{white-space:nowrap;color:#c8c1fa;font-size:11px;padding:0 5px}
+#castTree{font-size:12px;border-top:1px solid #33343a;margin-top:6px;padding:5px 3px 0}
+#castTree summary{color:#c6cad4;cursor:pointer;padding:3px 1px}
+#castList{display:grid;gap:2px}
+#castList button{justify-content:flex-start;text-align:left;padding:4px;gap:7px;background:none;min-width:0}
+#castList button:hover{background:var(--highlight)}
+#castList span{overflow:hidden;text-overflow:ellipsis}
+#castList img{width:27px;height:27px;object-fit:contain}
+@media(max-width:1080px){#scopeSummary{display:none}}
+#panel #reviewOpen{font-size:11px}
+#panel .chip{font-size:10px}
+#panel #skKind{max-width:94px}
+#panel #rmWriting button{font-size:12px}
+#panel details{font-size:12px}
+#panel details summary{padding-block:4px}
+/* A dedicated floating tool strip below the image preserves edge pixels. */
+body main #monitor,body main #monitor:has(#rmExtra:not([hidden])){
+ display:grid;position:relative;grid-template-columns:minmax(0,1fr) auto;
+ grid-template-rows:36px 36px minmax(0,1fr) 54px 40px;
+ grid-template-areas:'header header' 'tools tools' 'paper paper' 'rail rail' 'player range';
+ background:#15161b;overflow:visible}
+#monitor #skHeader,#monitor #canvasTools,#monitor .skView,#monitor #rmOptions{background:#202125;min-height:0}
+#monitor #skHeader{gap:5px;border-bottom:1px solid #303136}
+#monitor #skHeader button{font-size:11px}
+#monitor #skHeader :is(#skUndo,#skRedo){display:none}
+#monitor #skHeader #skSaved{display:none}
+#monitor #skHeader #skApply{background:#344041;color:#9ee6db}
+#monitor #skHeader #skApply:disabled{display:none}
+#monitor #canvasTools{border-bottom:1px solid var(--edge)}
+#monitor #canvasTools #rmOptions{min-width:185px}
+#monitor #canvasTools #rmTool{min-width:68px;max-width:130px;font-size:11px}
+#monitor #canvasTools #skBrush label{font-size:0}
+#monitor #skNib,#monitor #skBrush{min-width:48px}
+#monitor #skNib input[type=range],#monitor #skBrush input{min-width:28px}
+#monitor #rmRail,#monitor #rmRail:has(#rmExtra:not([hidden])){
+ grid-area:rail;position:relative;place-self:center;display:flex;align-items:center;justify-content:center;gap:4px;
+ flex-direction:row;overflow:visible;height:42px;width:max-content;max-width:100%;padding:4px 5px;
+ background:#2b2c32;border-radius:12px;box-shadow:0 3px 9px #0005,0 0 0 1px #ffffff21;z-index:14}
+#monitor #rmRail #rmDrawing,#monitor #rmRail #rmGestures{display:flex;flex-direction:row;gap:2px;border:0;align-items:center;align-self:center;padding:0;overflow:visible;max-height:none}
+#monitor #rmRail #rmGestures{border-inline-end:1px solid #494b55;padding-right:4px}
+#monitor #rmRail :is(#rmDrawing,#rmGestures) button,#monitor #rmRail #rmAdvanced{width:34px;height:34px;min-height:0;display:flex;flex:none;align-items:center;justify-content:center;border-radius:8px;gap:0;padding:0;margin:0;background:none;color:#e1e4ee;box-shadow:none}
+#monitor #rmRail :is(#rmDrawing,#rmGestures) button span,#monitor #rmRail #rmAdvanced span{display:none}
+#monitor #rmRail :is(#rmDrawing,#rmGestures) svg{stroke:currentColor;fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.65;width:19px;height:19px}
+#monitor #rmRail button:hover{background:#42444c}
+#monitor #rmRail :is(#rmDrawing,#rmGestures) button.on,#monitor #rmRail #rmAdvanced.on{color:#f5f1ff;background:#6450ba}
+#monitor #skBottom #skHint:not(:empty){bottom:100px}
+#monitor .transport{background:#191a1e}
+#rmManage{min-width:162px}
+#rmManage button{justify-content:start;padding:8px}
+body .toolbar{background:#202125}
+.toolbar #undo,.toolbar #redo{display:none}
+#timeline .toolbar{gap:6px}
+#timeline .toolbar button{font-size:11px}
+body.rmFocus #timeline{grid-template-rows:34px minmax(0,1fr)}
+#timeline .laneHead{background:#222328}
+button:focus-visible{outline-offset:-2px}
+@media(max-width:1200px){
+ #monitor #skHeader :is(#resolution,#skSaved,#rmBrowse span),#monitor #duration,#monitor #skBottom b,#monitor #skPlay span,header #rmDelivery{display:none}
+ #monitor #canvasTools .skView{gap:2px;padding-inline:2px}
+ #monitor #skBottom input{width:58px}
+ #monitor .transport button{padding:4px}
+ #wfSteps button:not([aria-current]) span{display:none}
+}
+@media(max-width:1050px){
+ body main,body.rmFocus main{grid-template-columns:minmax(0,1fr) var(--props)}
+ body #navigator{position:fixed;left:0;top:80px;bottom:0;width:275px;z-index:35;box-shadow:5px 0 30px #0008;border-right:1px solid var(--edge)}
+ body header #status,header #agentToggle span{display:none}
+ #monitor #duration,#monitor #canvasTools #skFlowValue{display:none}
+}
+@media(max-height:730px){
+ body.withWorkflow:not(.rmFocus){grid-template-rows:46px 30px minmax(0,1fr) 5px min(var(--tl),32vh)}
+ #monitor #rmRail,#monitor #rmRail:has(#rmExtra:not([hidden])){transform:scale(.93)}
+ #panel #inspect{padding:7px}
+ #layers{max-height:43%}
+}
+#findAction{border:1px solid var(--edge);color:var(--muted);min-width:64px;max-width:15vw;overflow:hidden}
+#quickActions{width:min(460px,90vw);margin:12vh auto auto;padding:12px}
+#quickActions>.row{margin-bottom:8px}
+#quickActions>.row+div{display:grid;max-height:56vh;overflow:auto;gap:2px}
+#quickActions>.row+div button{justify-content:flex-start;padding:9px 11px}
+#quickActions button.on{background:var(--highlight);color:#dedaff}
+body.empty #findAction{display:none}
+@media(max-width:1100px){#findAction{display:none}}
+@media(max-width:900px){header .brand h1{display:none}header #projectName{max-width:82px}body header{padding:0 6px;gap:3px}}
+
+/* Layer properties, time and actions keep their own hit targets. */
+:root{--side:clamp(255px,20.6vw,330px);--props:clamp(267px,21.7vw,350px)}
+#navigator #layerBar{gap:4px;padding-inline:9px}
+#navigator #layerBar button{padding:5px 7px}
+#layers #rmList .rmRow{display:grid;grid-template-columns:21px 36px minmax(0,1fr) 24px 24px;gap:2px;align-items:center;padding:4px;min-height:52px}
+#layers #rmList .rmRow .grow{min-width:0}
+#layers #rmList .rmRow button.grow{grid-column:3;display:flex;align-items:center;text-align:left;gap:3px}
+#layers #rmList .rmRow:not(:has(.rmPicture)) button.grow{grid-column:2/4}
+#layers #rmList .rmRow button.grow img{width:36px;flex:none}
+#layers #rmList .rmRow .rmLabel{font-size:12px;text-overflow:ellipsis;white-space:normal;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+#layers #rmList .rmRow small{white-space:normal;line-height:1.35;overflow:visible;font-variant-numeric:tabular-nums}
+#layers #rmList button.layerMenu{font-size:10px;color:#c4c5d0;background:transparent}
+#layers #rmList button.layerMenu:hover{background:#555367}
+#layers #rmList .rmRow .rmTrash{grid-column:5}
+#layers #rmList .rmRow .rmAction{grid-column:4}
+#layers #rmList .rmRow button.grow>b{position:absolute;top:5px;left:25px;background:#18171ded;border-radius:4px;padding:1px 3px;font-size:10px}
+#layers #rmList .rmRow .rmPicture{border-radius:4px}
+#layers #rmList .rmCarry{display:grid;grid-template-columns:21px minmax(0,1fr);padding:4px;gap:3px;border-radius:5px;background:#282930;margin:3px 0}
+#layers #rmList .rmCarry input{width:15px;height:15px;margin:0 3px}
+.carryOpen{display:block;background:none;padding:4px;text-align:left;font-size:12px;min-width:0}
+.carryOpen strong,.carryOpen small{display:block;overflow-wrap:anywhere}
+.carryOpen small{font-size:10px;font-variant-numeric:tabular-nums;margin-top:2px}
+#layers .basisDetails{grid-column:2/-1;color:#efbb80;white-space:normal;overflow-wrap:anywhere;font-size:11px}
+.basisDetails summary{cursor:pointer;padding:4px 0}
+.basisDetails button{width:auto!important;padding:4px 8px!important;font-size:11px}
+#rmExcluded{background:#45382b;padding:6px;color:#ffda9d;line-height:1.45;font-size:11px;border-radius:6px}
+#rmLocalAll,.textDraft{width:100%;background:none;font-size:11px;padding:5px 2px;text-align:left;justify-content:flex-start;color:var(--mint)}
+#rmLocalAll:hover,.textDraft:hover{background:#35363d}
+#panel #rmExtra{position:relative;flex:none;overflow:visible;max-height:none;min-width:0;padding:0 6px 5px;background:#26272e;border:1px solid #464452;border-radius:8px;margin:0}
+#panel #rmExtra>.row:first-child{position:sticky;top:0;background:#26272e;z-index:2;padding-block:6px;gap:3px;font-size:11px}
+#panel #rmExtra #skTools{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px;max-height:none;overflow:visible}
+#panel #rmExtra #skTools button{display:flex;flex-direction:column;gap:2px;min-height:34px;font-size:10px;padding:3px 1px;line-height:1.2;white-space:normal}
+#panel #rmExtra #skTools button.on{background:#544695;color:white}
+#panel #rmExtra #skTools button span{display:block;white-space:normal;overflow-wrap:anywhere}
+#panel #rmExtra #skTools button{font-size:14px}
+#panel #rmExtra #skTools button span{font-size:10px}
+#panel #rmExtra #rmOnion{flex-wrap:wrap;font-size:11px}
+#panel #rmExtra #rmOnion input{max-width:52px}
+#panel #rmExtra .rmPinPref{font-size:10px;white-space:normal}
+#panel #rmExtra details{font-size:11px}
+#panel #rmExtra #skTools button[title]{min-width:0}
+#checkScope{display:flex;align-items:center;flex-wrap:wrap;gap:3px}
+#requestChecks{font-size:11px;color:#c8c4d8;flex:1;min-width:60px;line-height:1.35;font-variant-numeric:tabular-nums}
+#layers #checkScope button{background:#31323b;color:#dad6f8;font-size:11px;border-radius:5px;min-height:26px;width:auto;padding:4px 6px;white-space:normal;overflow-wrap:anywhere}
+#layers #checkScope button:hover{background:#494360}
+#checkScope:has(#rmAll:disabled){display:none}
+#layers #rmList .rmRow:has(input:checked),#layers #rmList .rmCarry:has(input:checked){border-inline-start:3px solid #80e1ce;padding-inline-start:2px}
+#layers #rmList input[type=checkbox]{accent-color:#80e1ce}
+#rvList [data-job]{border-inline-start:3px solid #8f83d3}
+#rvBody h3{overflow-wrap:anywhere}
+#rvTabs[hidden],#fnNav[hidden]{display:none!important}
+#panel #rmExtra #rmOnion{display:flex;gap:5px}
+#panel #rmExtra #rmOnion label{font-size:11px}
+#contextBar{padding:6px 9px;gap:3px;flex-wrap:wrap}
+#contextBar button[data-view]{font-size:11px;min-width:0;flex:1;padding:6px 3px;background:transparent;color:#b8bac6;overflow-wrap:anywhere}
+#contextBar button[data-view].on{color:#eeeaff;background:#423a63}
+#contextBar #toLayer{display:none}
+#contextBar #contextChoice{width:100%;flex:1 0 100%;padding:5px 7px}
+#monitor #skHeader #finishSketch{flex:none;padding:5px 7px;color:#dcfff9;background:#234340}
+#monitor #skHeader #finishSketch:disabled{opacity:.55}
+#rmRail #rmGestures button.on{background:#6253ac}
+@media(max-width:1150px){#monitor #skHeader #rmStatus{display:none}#monitor .transport{gap:1px}#monitor #skHeader{gap:2px}}
+#panel #contextBar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr)) minmax(0,1.1fr) minmax(0,1.23fr);padding:7px;align-items:stretch}
+#panel #contextBar button[data-view]{font-size:11px;line-height:1.25}
+#panel #contextBar #contextChoice{font-size:11px;padding-inline:3px;min-width:0}
+#panel:not([data-context=partial],[data-context=edit],[data-context=key]) #contextChoice{grid-column:1/-1;background:#423a63}
+#monitor #rmRail #rmAdvanced.dockActive{box-shadow:inset 0 0 0 1px var(--mint);color:var(--mint)}
+#panel #layerHistory{display:block}
+#rmExcluded,#status{overflow-wrap:anywhere}
+#layers #rmList .rmRow button.grow .rmLabel{line-height:1.35}
+header #status{max-width:14vw;overflow:hidden;text-overflow:ellipsis}
+#navigator #layerBar{min-height:40px;flex-shrink:0}
+
+#rvMain:has(#rvTabs[hidden]){grid-template-rows:minmax(0,1fr) auto}
+#rvMain:has(#rvTabs[hidden]) #rvBody{display:flex;flex-direction:column;align-items:flex-start;gap:12px;padding:20px}
+#rvMain:has(#rvTabs[hidden]) #rvBody :is(h3,p){margin:0;overflow-wrap:anywhere}
+#rvBody .jobInstructions{white-space:pre-wrap;line-height:1.6;border-inline-start:3px solid #8f83d3;padding:10px 14px;background:#292932;width:100%}
+#panel #rmExtra details[open] #rmOnion{margin:5px 0}
+#panel #rmExtra details summary{cursor:pointer}
+
+/* Pinned tools share the inspector's scroll area. Tooltips and accessible names stay intact. */
+#panel #rmExtra:has(#rmPinTools:checked) #skTools{grid-template-columns:repeat(7,minmax(0,1fr))}
+#panel #rmExtra:has(#rmPinTools:checked) #skTools button{min-height:29px;padding:3px 1px}
+#panel #rmExtra:has(#rmPinTools:checked) #skTools button span{display:none}
+#panel #rmExtra #skTools button b{font-size:16px;line-height:1.12}
+#panel #rmExtra:has(#rmPinTools:checked) #skTools button b{font-size:17px}
+
+/* Keep editing controls readable at compact widths. */
+#panel #inspect #skInspector{gap:6px}
+#panel #inspect #skInstruction{min-height:66px}
+#panel #rmExtra>.row:first-child b.grow{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#panel #rmExtra #skTools button:focus-visible{outline:2px solid var(--mint);outline-offset:-2px}
+#panel #rmProps :is(#rmUndoItem,#rmRedoItem){background:#3c3658;border:1px solid #63588f;font-size:14px}
+#panel #rmProps #rmUndoItem{border-radius:6px 0 0 6px}
+#panel #rmProps #rmRedoItem{border-radius:0 6px 6px 0}
+#layers #checkScope button{flex:1 1 65px;line-height:1.25}
+#itemFlags label{display:flex;align-items:center;gap:8px;cursor:pointer;white-space:normal;overflow-wrap:anywhere;margin-top:6px}
+#itemFlags .basisOptIn{flex:none;width:17px;height:17px;accent-color:var(--mint)}
+#rmManage #skApply{white-space:normal;overflow-wrap:anywhere}
+
+#layers #basisCount:not([hidden]){display:block;color:#ffda9a;font-size:11px;line-height:1.4;padding:2px 4px;overflow-wrap:anywhere}
+#panel #inspect #skInstruction{scroll-margin-block:8px;resize:vertical}
+#panel #inspect #skInstruction:focus{min-height:80px}
+#panel #rmExtra details,#partial #skPreserve{margin-block:2px}
+
+/* Keep the active instruction above the scrollable properties. */
+#panel>#rmDock{display:none}
+body.drawing #panel[data-context="partial"]>#rmDock:has(> #skInstruction){display:flex;flex-direction:column;flex:none;gap:3px;padding:4px 10px 7px;border-bottom:1px solid var(--edge)}
+#panel>#rmDock>#skInstruction{width:100%;min-width:0;box-sizing:border-box;height:clamp(50px,8vh,74px);max-height:18vh;font-size:13px;padding:6px;resize:vertical}
+#panel #inspect #skInspector,#panel #rmFields{gap:4px}
+#panel #inspect:has(#partial:not([hidden])){padding-block:5px}
+#rmPreviewRows p.reviewLayer{display:flex;gap:12px;align-items:center;padding:6px;margin:0}
+#rmPreviewRows .reviewLayer>:is(img,canvas){width:min(35%,192px);height:auto;aspect-ratio:16/9;flex:none;object-fit:contain;background-size:contain;background-repeat:no-repeat;background-position:center;border-radius:5px}
+#rmPreviewRows .reviewLayer>span{min-width:0;overflow-wrap:anywhere}
+#rmPreviewRows .reviewLayer small{display:block;color:var(--mint)}
+#rmPreview :focus-visible{outline:2px solid var(--mint);outline-offset:-2px}
+
+/* Selection for editing and inclusion in the outgoing request are independent. */
+#requestNote{font-size:11px;line-height:1.35;color:#ffcf89;overflow-wrap:anywhere}
+#requestNote.included{color:var(--mint)}
+#layers #rmList .rmRow input[type=checkbox]{accent-color:var(--mint)}
+#layers #rmList .rmRow:has(input:checked){border-right:3px solid var(--mint)}
+#layers #rmList .rmRow.on{outline:1px solid #beaaff;outline-offset:-1px}
+#panel #rmProps #rmNumber{white-space:nowrap}
+#panel #rmProps #rmEditTitle{padding:4px 6px;font-size:12px}
+#panel #rmFields .row{gap:4px}
+#panel #rmFields .row>*{min-width:0;margin:0}
+#panel #rmFields #skKind{flex:0 1 36%;max-width:42%}
+#panel #rmFields #skName{flex:1}
+#panel #rmExtra{padding:0 4px 3px}
+#panel #rmExtra>.row:first-child{padding-block:2px;position:static}
+#panel #rmExtra #skTools{margin:1px 0;gap:2px}
+#panel #rmExtra:has(#rmPinTools:checked) #skTools button{min-height:25px;padding:2px}
+#panel #rmExtra details{padding-top:2px}
+#panel #rmExtra #skTools button{min-height:30px;padding:2px}
+#rmProblem{color:#ffd49e;white-space:pre-wrap;overflow-wrap:anywhere;max-height:18vh;overflow:auto}
+#rmPreviewRows .reviewLayer strong{display:block;font-size:13px}
+#rmPreviewRows .reviewLayer>span>span{display:block;margin-top:3px}
+#rmPreviewRows p.reviewLayer{border-top:0;border-bottom:1px solid var(--edge)}
+#rmPreviewRows .rvWarning{font-size:12px}
+header #rmMore{min-width:34px;font-weight:700}
+
+/* With the palette visible the current tool is a label. Tab still reaches the picker. */
+#rmToolLabel{display:none}
+body.drawing:has(#panel[data-context=partial] #rmExtra:not([hidden])) #monitor #canvasTools #rmTool:not(:focus):not(.pickerFocus){
+ position:absolute;clip-path:inset(50%);width:1px;min-width:1px;height:1px;overflow:hidden;pointer-events:none}
+body.drawing:has(#panel[data-context=partial] #rmExtra:not([hidden])) #rmTool:not(:focus):not(.pickerFocus)+#rmToolLabel{
+ display:block;font-size:12px;max-width:105px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding-inline:4px}
+#panel #rmExtra #skTools button svg{display:block;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;width:18px;height:18px}
+#panel #rmExtra #skTools button{color:#e1e5ef}
+#panel #rmExtra #skTools button:hover{background:#414350}
+#panel #rmExtra #skTools button.on{background:#584c9e;color:white}
+#monitor #canvasTools #rmOptions{min-width:145px}
+header #rmMore{display:inline-flex;align-items:center;justify-content:center;gap:3px}
+header #rmMore[hidden]{display:none}
+header #rmMore svg{width:15px;height:15px}
+#panel #inspect #skInspector{gap:3px}
+#panel #rmProps #rmEditTitle{padding-block:3px}
+#panel #rmProps:not([hidden]){gap:2px}
+#panel #rmFields :is(input,select){padding-block:4px;margin:0}
+#panel #inspect #rmScopeBar{margin:0}
+#panel #inspect #rmMissing:not([hidden]){padding:3px 6px;margin:0}
+#panel #inspect :is(#rmTrack,#rmLive,#skPreserve,#rmDetails)>summary{padding-block:5px}
+#rmBubble #requestNote{display:block;padding:5px 0}
+#rmBubble #requestNote[hidden]{display:none}
+#rmPreview{width:min(650px,92vw)}
+#rmPreviewRows p.reviewLayer{padding:10px 4px}
+#rmPreviewRows .reviewLayer>:is(canvas,img){background-color:#14161b;border:1px solid #666879;box-sizing:border-box}
+#rmPreviewRows .reviewLayer small{margin-block:3px;line-height:1.4}
+#rmBrief .coverageNote,#rmPreviewRows .coverageNote,#panel #rmMissing summary{display:block;color:#a8d8fc;font-size:12px;line-height:1.45}
+#panel #rmMissing summary{display:list-item}
+#rmProblem:not([hidden]){border-left:3px solid #ff8c84;background:#45292e;color:#ffddd8;padding:8px;margin-block:6px}
+#rmPreviewRows .rvWarning{color:#ffd49e}
+
+/* 0.4.8 · The time being viewed can differ from the layer's edit anchor. */
+#skPaper #rmPeek:not([hidden]){
+ position:absolute;inset:8px 8px auto;z-index:12;max-width:fit-content;margin:auto;
+ display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:5px;
+ padding:5px 7px;background:#24222bf5;border:1px solid #877655;border-radius:9px;
+ color:#ffe1a4;font-size:12px;font-variant-numeric:tabular-nums;text-align:center;
+ box-shadow:0 2px 8px #0005;cursor:default
+}
+#rmPeek button{font-size:12px;min-height:28px;padding:4px 8px;white-space:normal}
+#rmPeek #rmBack{background:var(--mint);color:#102f29}
+#rmPeek #rmReturn:disabled{opacity:.55}
+#skPaper:has(#rmPeek:not([hidden])) #skCanvas{cursor:default!important}
+body:has(#rmPeek:not([hidden])) :is(#rmRail,#rmFields,#rmProps,#rmScopeBar,#rmExtra,#rmDrop,#rmOptions,#rmNew,#skCopy,#skBase){opacity:.55}
+#rmToolHelp:not([hidden]){display:block;color:#c8cbd8;padding:1px 4px 2px;line-height:1.3;font-size:11px}
+#panel #inspect #skInspector #rmLive{padding:0 6px;margin:0}
+#panel #inspect #skInspector :is(#skPreserve,#rmDetails,#rmTrack,#rmLive){margin-block:0;padding-block:0}
+#panel #inspect #skInspector :is(#skPreserve,#rmDetails,#rmTrack,#rmLive)>summary{padding:4px 6px;min-height:22px;box-sizing:border-box}
+#panel #inspect #skInspector #rmDrop{margin:0;padding:1px 4px}
+#panel #inspect #skInspector #rmDrop button{min-height:24px;padding-block:3px}
+#panel #rmProps:not([hidden]){padding-block:0}
+#panel #rmProps #rmNumber{color:#d2c6ff}
+#layers #rmList .rmRow.on .rmLabel{color:#ebe7ff}
+#layers #rmList .rmRow input[type=checkbox]:checked{outline:1px solid var(--mint);outline-offset:1px;border-radius:3px}
+#layers #rmList[inert]{opacity:.75}

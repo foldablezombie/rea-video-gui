@@ -2,7 +2,7 @@
 import argparse, hashlib, json, os, plistlib, shutil, stat, subprocess, sys, tarfile, zipfile
 from pathlib import Path
 from fetch import ROOT,download,lock,path
-VERSION='0.2'
+VERSION='0.4.8'
 OUT=ROOT/'builds'
 PRODUCT='rea-video-gui'
 
@@ -37,7 +37,7 @@ def prepare_launcher(target,runtime):
         (runtime.parent/'MacOS').mkdir(exist_ok=True)
         with (runtime.parent/'Info.plist').open('wb') as f:
             plistlib.dump(dict(CFBundleName=PRODUCT,CFBundleExecutable=PRODUCT,CFBundleDisplayName=PRODUCT,
-                CFBundleIdentifier='local.rea-video-gui.tauri',CFBundleVersion='0.2.0',
+                CFBundleIdentifier='local.rea-video-gui.tauri',CFBundleVersion='0.4.8',
                 CFBundleIconFile='rea.icns',NSHighResolutionCapable=True,
                 NSAppTransportSecurity=dict(NSAllowsLocalNetworking=True),
                 CFBundleShortVersionString=VERSION,CFBundlePackageType='APPL',LSMinimumSystemVersion='11.0',
@@ -97,8 +97,9 @@ def sync(target):
     prepare_launcher(target,payload)
     (payload/'runtime/REA_READY').write_text(VERSION)
     shutil.copytree(ROOT/'app',payload/'app',dirs_exist_ok=True,ignore=shutil.ignore_patterns('__pycache__','*.pyc','.DS_Store'))
+    shutil.copy2(ROOT/'i18n/assets/sample/Sail-edit.mp4',payload/'app/Sail-edit.mp4')
     shutil.copytree(ROOT/'i18n',base/'i18n',dirs_exist_ok=True)
-    for name in ('README.md','THIRD_PARTY.md'):
+    for name in ('README.md','ROADMAP.md','DESIGN.md','AGENTS.md','THIRD_PARTY.md'):
         if (ROOT/name).is_file():shutil.copy2(ROOT/name,base/name)
     shutil.copytree(ROOT/'packaging/licenses',base/'licenses',dirs_exist_ok=True)
     shutil.copy2(ROOT/'packaging/dependencies.json',base/'dependencies.json')

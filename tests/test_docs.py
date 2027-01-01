@@ -25,4 +25,8 @@ class Manuals(unittest.TestCase):
                 self.assertIn(runtime.translate('열기',code),text)
                 self.assertNotRegex(text,r'@[0-9]+')
                 for ref in re.findall(r'\]\(([^)]+)\)',text):
-                    if '://' not in ref:self.assertTrue((p.parent/ref).is_file(),ref)
+                    if '://' in ref:continue
+                    file,sep,anchor=ref.partition('#')
+                    target=p.parent/file
+                    self.assertTrue(target.is_file(),ref)
+                    if sep:self.assertIn(f'id="{anchor}"',target.read_text(encoding='utf8'),ref)

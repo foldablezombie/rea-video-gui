@@ -1,0 +1,63 @@
+/* Keep comparison and recipe controls in separate, opaque layout rows. */
+#pages:has(#production:not([hidden]) #recipesPage:not([hidden])){width:min(1120px,96vw);padding-block:0 14px}
+#pages:has(#production:not([hidden]) #recipesPage:not([hidden])) .modalbar{top:0;padding-top:12px}
+#recipeActions{position:static;bottom:auto;padding:12px;border-radius:8px}
+#recipeShelf .cutMatches{max-height:min(58vh,600px)}
+#recipeShelf #recipeDiff .cutMatches{max-height:min(58vh,600px)}
+#edLaunch{gap:6px;border-bottom:1px solid var(--edge);padding-bottom:10px}
+#edDesk{padding:0;width:min(1460px,96vw);height:min(1000px,94vh);max-height:100dvh;max-width:100vw;overflow:hidden}
+#edDesk.edWide,#edWindow:fullscreen{width:100vw;height:100dvh;border-radius:0;border:none}
+#edWindow{display:grid;grid-template-rows:auto minmax(0,1fr) auto;height:100%;background:#191d23;color:#edf4f7}
+#edWindow *{min-width:0}
+#edWindow .row{gap:7px;flex-wrap:wrap}
+#edWindow .edHead{border-bottom:1px solid #363b42;padding:12px 16px;background:#1d2229;flex-wrap:nowrap}
+#edWindow button.on{background:#244940;color:var(--mint)}
+#edTabs button{padding:9px 14px}
+#edMain{overflow:auto;padding:16px;overscroll-behavior:contain;display:flex;flex-direction:column;gap:14px}
+#edStatus{padding:0 18px;overflow-wrap:anywhere;max-height:65px;overflow:auto;color:#efc17a}
+#edStatus:not(:empty){padding-block:7px}
+#edWindow small{line-height:1.5;color:#aab9c4}
+#edWindow select{max-width:100%;text-overflow:ellipsis}
+.edVersions,.edCard,.edPlayerBody,.edRail,.edReport,.edReturn,.edAssets{display:flex;flex-direction:column;gap:10px}
+.edVersions .row select,.edAssets .row select{max-width:55%}
+.edPair{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:10px;align-items:end}
+.edSelect{display:grid;gap:4px}
+.edSelect select{width:100%;height:34px}
+.edTrace{overflow-wrap:anywhere}
+.edBadge{display:inline-block;font-size:11px;line-height:1.7;padding:1px 7px;border-radius:5px;color:#bcc5cd;background:#333a42}
+.edBadge.src{color:#b9d9ff;background:#293d57}
+.edBadge.ok{color:var(--mint);background:#214039}
+.edBadge.plan{color:#ffcf90;background:#463725}
+.edGrid{display:grid;grid-template-columns:minmax(0,1fr) clamp(300px,31%,462px);gap:15px;flex:1 0 auto;min-height:350px}
+.edColumns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.edFrames video{width:100%;background:#06080b;object-fit:contain;aspect-ratio:16/9;max-height:42vh;border-radius:8px}
+.edCounter{font:12px var(--mono);flex:1}
+.edPlayerBody input[type=range]{margin:0;width:100%}
+.edText,.edCard,.edRule{border-radius:9px;background:#232931;padding:13px;overflow-wrap:anywhere;user-select:text}
+.edText p,.edText details{margin:6px 0 11px;white-space:pre-wrap;line-height:1.55}
+.edText .edPatched{color:var(--mint)}
+.edRail{position:sticky;align-self:start;top:0;max-height:max(315px,calc(86dvh - 240px));min-height:220px}
+.edList{position:relative;overflow:auto;overscroll-behavior:contain;display:grid;gap:5px;padding-right:4px}
+#edWindow .edShot{display:grid;grid-template-columns:20% 20% 1fr;white-space:normal;text-align:left;background:#222830;padding:7px;gap:5px;border:1px solid transparent}
+#edWindow .edShot.on{border-color:var(--mint);background:#233b37}
+.edShot img{width:100%;aspect-ratio:16/10;object-fit:contain;background:#11151b;border-radius:4px}
+.edCaption b,.edCaption small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.edCaption b{font:11px var(--mono)}
+.edCaption small{margin-top:5px}
+.edMoves select{max-width:48%}
+.edMoves:empty,.edReturn:empty,.edAssets:empty{display:none}
+.edCard{padding:18px;gap:14px}
+.edCard textarea,.edCard>input{width:100%}
+.edCard label{display:flex;align-items:center;gap:6px}
+.edCard details pre,.edText pre{white-space:pre-wrap;overflow-wrap:anywhere}
+.edReportLine{display:grid;grid-template-columns:180px 1fr 1fr;gap:12px;border-bottom:1px solid #333b46;padding:7px;align-items:start;overflow-wrap:anywhere}
+.edFields{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.edRule{background:#1c2229;padding:9px}
+.edRule textarea{margin-top:7px;min-height:70px}
+#edWindow button:focus-visible,#edWindow select:focus-visible{outline:2px solid var(--mint)}
+#edWindow button:disabled{opacity:.55}
+#edGuide{font-weight:700}
+@media(max-width:1230px){#wfSteps button{padding-inline:5px}#wfSteps :not([aria-current]) span{display:none}}
+@media(max-width:840px){.edGrid{grid-template-columns:1fr}.edRail{position:static}.edFields{grid-template-columns:1fr}
+#edWindow .edHead{padding:8px}#edTabs button{padding:6px}.edReportLine{grid-template-columns:1fr}.edPair{gap:5px}}
+

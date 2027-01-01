@@ -1,0 +1,17 @@
+#agentToggle{display:flex;gap:6px;flex:none;padding:6px 8px;font-size:11px;color:#b8c4d0;background:#242b32}
+#agentToggle i{width:8px;height:8px;border-radius:50%;background:currentColor}
+#agentToggle[data-state=active]{color:var(--mint);background:#253e3e}
+#agentToggle[data-state=paused]{color:#ffd08d;background:#483927}
+#agentToggle[data-state=paused] i{border-radius:0;background:linear-gradient(90deg,currentColor 32%,transparent 32% 68%,currentColor 68%)}
+.empty #agentToggle{display:none}
+#agentPanel{width:min(480px,94vw);line-height:1.55}
+#agentPanel .row{flex-wrap:wrap}
+#agentPanel p{margin:12px 0;color:#c3ced8}
+#agentPanel #agentScope{color:#e5ebef}
+#agentStatus{font-size:12px;color:var(--mint)}
+#agentDetails{margin-top:16px;border-top:1px solid var(--edge);padding-top:12px}
+#agentDetails .row{margin:9px 0}
+#agentSession,#agentLog{font:12px/1.7 var(--mono);user-select:text}
+#agentLog{list-style:none;border-radius:6px;max-height:160px;overflow:auto;padding:6px 10px;background:#131820}
+#agentLog:empty{display:none}
+@media(max-width:1260px){#agentToggle span{display:none}#agentToggle{padding:9px}}

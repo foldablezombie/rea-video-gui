@@ -1,54 +1,138 @@
 <!doctype html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>rea-video-gui 0.2</title>
-<link rel="stylesheet" href="studio.css"></head><body>
+<title>rea-video-gui 0.4.8</title>
+<link rel="stylesheet" href="studio.css"><link rel="stylesheet" href="sketch.css"><link rel="stylesheet" href="remix.css"><link rel="stylesheet" href="agent.css"><link rel="stylesheet" href="preferences.css"><link rel="stylesheet" href="review.css"><link rel="stylesheet" href="finishing.css"><link rel="stylesheet" href="workflow.css"><link rel="stylesheet" href="analysis.css"><link rel="stylesheet" href="editions.css"><link rel="stylesheet" href="workspace.css"></head><body>
 <header>
+<button id="projectMenu" aria-haspopup="true" aria-expanded="false" aria-controls="projectCommands" title="프로젝트">☰</button>
 <div class="brand"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#76ebcd"/><path d="M9 10H31M9 30H31M10 16H14M10 23H14M20 15L29 20L20 25Z" fill="#142824" stroke="#142824" stroke-width="2.6" stroke-linejoin="round"/></svg>
-<div><h1>rea-video-gui <small>0.2</small></h1><small id="projectName">로컬 프로젝트</small></div></div>
-<button id="openFolder"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 19V5h7l2 3h9v3H7l-4 8h16l3-8"/></svg>폴더 열기</button>
-<nav><button data-page="general">전체 설정</button><button data-page="cast">배역표</button><button data-page="files">저장 기록</button></nav>
-<span class="grow"></span><span id="status">불러오는 중</span>
-<select data-language aria-label="Language"></select><button class="quit" title="종료">⏻</button><button id="help" title="단축키 (?)" data-icon="keyboard"></button>
-<button class="primary" id="save" disabled data-icon="save">에이전트용 저장</button>
+<div><h1>rea-video-gui <small>0.4.8</small></h1><small id="projectName">로컬 프로젝트</small></div></div>
+<div id="projectCommands" hidden><button id="openFolder"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 19V5h7l2 3h9v3H7l-4 8h16l3-8"/></svg>폴더 열기</button>
+<button id="startOptions" hidden aria-haspopup="dialog">▾</button>
+<nav><button data-page="general">전체 설정</button><button data-page="cast">배역표</button><button data-page="production">제작</button><button data-page="files">저장 기록</button></nav><div id="fileOptions"></div></div>
+<div id="historyTools"><button id="backEdit" data-icon="undo" title="실행 취소"></button><button id="nextEdit" data-icon="redo" title="다시 실행"></button></div>
+<span class="grow"></span><button id="agentToggle" disabled title="로컬 제어" aria-label="로컬 제어" aria-haspopup="dialog"><i></i><span>로컬 제어</span></button><span id="status">불러오는 중</span>
+<select data-language aria-label="Language"></select><button class="quit" title="종료">⏻</button><button class="prefOpen" id="prefOpen" title="환경설정" aria-label="환경설정">⚙</button><button id="help" title="단축키 (?)" data-icon="keyboard"></button>
+<button class="primary" id="save" disabled data-icon="save">버전 저장</button>
 </header>
+<div id="wfBar" hidden><div id="wfSteps"></div><button id="edGuide" aria-label="사용 가이드">?</button><span id="wfHint" class="grow" role="status"></span><button id="wfNext" class="primary"></button><button id="wfJobs">☰</button></div>
+<dialog id="wfDialog"><div class="row between"><h2 id="wfTitle"></h2><button id="wfClose">×</button></div><div id="wfBody" class="stack"></div><p role="alert" id="wfError"></p></dialog>
 <main>
-<aside>
+<aside id="navigator">
+<div class="bar" id="layerBar"><b class="grow">레이어</b><button id="outlineToggle" title="전체 보기" aria-expanded="false">▤</button></div>
+<section id="layers"><div id="outline" hidden></div></section>
+<div id="assetHead">
 <div class="bar"><b>프로젝트</b><small class="grow" id="counter"></small><button data-icon="add" id="importMedia" title="영상, 음원, 이미지 가져오기"></button></div>
-<div class="tabs" id="bins"><button class="on" data-bin="shots">원본 컷</button><button data-bin="assets">미디어</button><button data-bin="edits">편집 목록</button></div>
+<div class="tabs" id="bins"><button class="on" data-bin="shots">원본 컷</button><button data-bin="assets">자료함</button><button data-bin="edits">편집 목록</button></div>
 <div class="search"><input id="search" type="search" placeholder="컷 이름 또는 번호 검색" aria-label="프로젝트 검색"></div>
-<div id="library"></div>
+</div><div id="library"></div>
 <small id="foot"></small>
 </aside>
 <section id="monitor">
-<div class="bar"><small id="resolution"></small><span class="grow"></span>
-<select id="base" aria-label="기준 영상"></select><button id="fullscreen" data-icon="expand" title="미리보기 확대"></button></div>
-<div id="stage" data-mode="pair">
-<div class="screen" id="left"><video id="source" muted playsinline preload="auto"></video><img id="fallback" hidden alt="원본 프레임"><span>원본</span></div>
+ <div id="skHeader" class="row skBar">
+  <button id="rmBrowse" title="기준 영상" aria-label="기준 영상" aria-haspopup="dialog">▦ <span>기준 영상</span></button><small id="resolution"></small><span class="chip" id="skUnit"></span>
+  <select id="base" aria-label="기준 영상"></select><select class="grow" id="skBase" aria-label="기준 영상"></select><button id="skImportClip" title="영상 가져오기">＋</button>
+  <small id="skSaved"></small><button id="fullscreen" data-icon="expand" title="미리보기 확대"></button>
+  <button id="skUndo" title="실행 취소 ⌘Z">↶</button><button id="skRedo" title="다시 실행 ⇧⌘Z">↷</button>
+  <button id="skCopy" title="다음 프레임에 복제" data-icon="copy"></button><button id="skManage" title="스케치 관리" aria-label="스케치 관리" aria-haspopup="true">•••</button><button id="skClose" title="현재 스케치 변경 취소">편집 취소</button>
+  <button id="skApply" class="primary">적용</button>
+ </div>
+ <div id="rmRail"><div id="rmGestures"></div><div id="rmDrawing"></div><button id="rmAdvanced" title="고급 도구" aria-label="고급 도구" aria-controls="rmExtra"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 5h4m4 0h8M2 15h9m4 0h3"/><circle cx="8" cy="5" r="2"/><circle cx="13" cy="15" r="2"/></svg><span>고급 도구</span></button><div id="rmExtra" hidden><div class="row"><b class="grow">고급 도구</b><button id="rmExtraClose" title="닫기">×</button></div>
+<label class="rmPinPref"><input id="rmInstant" type="checkbox">첫 획에 지시창 열기</label><label class="rmPinPref"><input id="rmPinTools" type="checkbox">펼침 유지</label>  <div id="rmOnion" class="row skBar"><label>기준 영상<input id="skOpacity" type="range" value="100"></label>
+  <label><input type="checkbox" id="skOnion">어니언 스킨</label>
+  <label>± <input id="skStep" type="number" min="1" max="300" value="1"> f</label>
+  <span class="grow"></span><button id="skTrack">추적</button></div><div id="skTools"></div></div></div>
+<div id="canvasTools">
+  <div id="rmOptions" class="row"><select id="rmTool" aria-label="도구"></select>  <div class="row" id="skNib"><input type="color" value="#53dcb2" id="skColor" aria-label="색감"><input type="range" id="skWidth" aria-label="펜 굵기" title="Alt + 휠 또는 [ ]" min="1" max="150" value="7"><output id="skPx"></output></div>
+  <div id="skBrush" class="stack"><label>브러시 농도<input type="range" id="skFlow" value="100" min="1" max="100"><output id="skFlowValue">100%</output></label></div>
+</div>
+  <div class="row skBar skView">
+   <button id="skMinus">−</button><button id="skFit" title="전체 보기">100%</button><button id="skPlus">＋</button>
+   <span class="grow"></span><select id="videoView" aria-label="비교"><option value="src">원본</option><option value="out" selected>편집본</option><option value="pair">좌우 비교</option><option value="wipe">와이프</option><option value="mix">겹치기</option><option value="ref">키프레임</option></select><input type="range" id="mix" hidden value="50" aria-label="비교 비율"><select id="rmView" aria-label="비교"><option value="edit">편집본</option><option value="pair">좌우 비교</option><option value="wipe">수정 전후 비교</option><option value="both">좌우 비교 + 와이프</option></select><button id="skPlay">▶ <span>동작</span></button>
+  </div>
+</div>
+<div id="stage" data-mode="out"><div id="skLayout" tabindex="-1">
+ <div id="skWorkspace">
+  <div id="rmScreens"><div id="rmSource" hidden><img id="rmOriginal" alt="원본"><small id="rmCaption"></small></div><div id="skPaper"><div id="rmPeek" hidden>
+ <span id="rmPeekInfo"></span>
+ <button id="rmBack" hidden title="편집 프레임으로 돌아가기">편집 프레임으로 돌아가기</button>
+ <button id="rmReturn" hidden>이 프레임에서 편집</button>
+</div><div id="mediaViewport"><div class="screen" id="left"><video id="source" muted playsinline preload="auto"></video><img id="fallback" hidden alt="원본 프레임"><span>원본</span></div>
 <div class="screen" id="right"><video id="video" muted playsinline preload="auto"></video><span id="videoLabel">편집본</span></div>
-<div class="screen" id="still" hidden><img id="refPic" alt="키프레임"><span>참조 이미지</span></div>
+<div class="screen" id="still" hidden><img id="refPic" alt="키프레임"><span>참조 이미지</span></div></div><canvas id="skCanvas" aria-label="스케치"></canvas><div id="rmPins"></div><div id="rmBrush" hidden></div></div></div>
+
+ </div>
+
+</div>
+
+
 </div>
 <audio id="audio" preload="auto"></audio>
-<div class="row center modes"><div id="modes" class="seg">
-<button data-mode="src">원본</button><button data-mode="out">편집본</button><button data-mode="pair" class="on">좌우 비교</button><button data-mode="wipe">와이프</button><button data-mode="mix">겹치기</button><button data-mode="ref">키프레임</button>
-</div><input type="range" id="mix" hidden value="50" aria-label="비교 비율"></div>
 <div class="transport"><time id="clock"></time><div class="row center">
 <button id="home" data-icon="first" title="처음으로"></button><button id="prev" data-icon="prev" title="이전 프레임 (←)"></button>
 <button id="play" data-icon="play" title="재생 / 정지 (Space)"></button>
 <button id="next" data-icon="next" title="다음 프레임 (→)"></button><button id="loop" data-icon="loop" title="구간 반복"></button>
-</div><div class="row end"><button id="mute" title="모니터 소리 켜기 / 끄기" data-icon="speaker"></button><time id="duration"></time></div></div>
+</div><div class="row end"><button id="mute" title="모니터 소리 켜기 / 끄기" data-icon="speaker"></button><time id="duration"></time></div></div> <div class="skBottom" id="skBottom">
+ <div class="row"><button id="rmPrev" title="이전 스케치">◆‹</button><button id="rmNext" title="다음 스케치">›◆</button>
+ <span class="grow"></span><button id="rmLock" title="구간 잠금"></button><b>작업 구간</b><label>In<input type="number" id="skIn" step=".001" min="0"></label><label>Out<input type="number" id="skOut" step=".001" min="0"></label></div>
+ <div id="skHint" role="status"></div></div>
 </section>
 <section id="panel">
-<div class="bar"><b>인스펙터</b><span class="grow"></span><span class="chip" id="shotid"></span></div>
-<div id="inspectTabs" class="tabs"><button class="on" data-tab="edit">장면</button><button data-tab="key">키프레임</button><button data-tab="ai">AI 지시</button><button data-tab="io">미디어</button><button data-tab="rea">REA</button></div>
+<div class="bar"><b id="inspectorTitle">부분수정</b><span class="grow"></span><button id="reviewOpen">요청과 결과</button><span class="chip" id="shotid"></span></div>
+<div id="contextBar" class="row"><select class="grow" aria-label="속성" id="contextChoice"></select><button id="toLayer" title="부분수정">↖</button></div><div id="inspectTabs" class="tabs" hidden><button class="on" data-tab="partial" aria-label="부분수정" title="부분수정">✎</button><button data-tab="edit">장면</button><button data-tab="key">키프레임</button><button data-tab="ai">AI 지시</button><button data-tab="io" title="영상·음원 교체">영상·음원 교체</button><button data-tab="rea">REA</button></div>
 <div id="inspect">
 <div class="row between"><h3 id="title">장면을 선택하세요</h3><small class="mono" id="length"></small></div>
 <div class="grid range"><label>시작 · 초<input type="number" step=".001" id="start"></label><label>종료 · 초<input type="number" step=".001" id="end"></label></div>
 <div class="row quick"><button id="inpoint">I 시작</button><button id="outpoint">O 종료</button></div>
-<div class="pane" id="edit"><div id="fields"></div></div>
+<div class="pane" id="partial">
+<div class="row"><button class="grow" id="storyOpen" title="스토리보드">▦ <span>스토리보드</span> <small id="storyCount"></small></button></div>
+
+ <div id="skInspector">
+  <div id="rmItems"><div class="row"><b class="grow">수정 사항</b><select id="rmNew" aria-label="수정 추가"></select><button id="rmPinsToggle" class="on" title="번호 표시">#</button></div>
+   <div id="rmExcluded" role="status" hidden></div><button id="rmLocalAll" hidden></button><div id="rmList"></div>
+   <small id="rmGate" role="status" hidden></small>
+   <small id="rmWarnings" role="status"></small>
+   <details id="rmMissing" hidden><summary></summary><div></div></details>
+  </div>
+  <div class="row" id="rmProps"><b class="grow" id="rmNumber"></b><button id="rmUndoItem" title="수정별 실행 취소">↶</button><button id="rmRedoItem" title="수정별 다시 실행">↷</button><button id="skDuplicate" title="수정 복제">⧉</button><button id="skUp" title="위로">↑</button><button id="skDown" title="아래로">↓</button><button id="rmRename" title="이름 변경" aria-label="이름 변경">✎</button><button id="skDrop" hidden title="수정 삭제">−</button></div>
+  <div id="rmStart"><textarea id="rmFirstText" aria-describedby="rmDrawNote" maxlength="2000" rows="2" placeholder="무엇을 바꿀까요?" aria-label="지시 작성"></textarea><button id="textRequest">글로 요청</button><button id="skOpen">＋ <span>스케치 추가</span></button><small id="rmDrawNote">저장하려면 영상에 표시를 그려 주세요.</small></div>
+  <div id="rmWriting" class="row"><button class="grow" id="rmWrite" aria-keyshortcuts="Enter"><span>지시 작성</span><kbd>Enter</kbd></button><button id="rmFloatButton" title="지시창 열기" aria-label="지시창 열기">↗</button></div>
+  <div id="rmDock"><div id="rmFields">
+    <div class="row"><select id="skKind" aria-label="수정 유형"></select><input id="skName" maxlength="150" placeholder="대상" aria-label="대상"></div>
+    <input id="skReplacement" maxlength="300" placeholder="교체 후" aria-label="교체 후" hidden>
+    <label id="skMeaningField" hidden><span>스케치 의미</span><select id="skMeaning" aria-label="스케치 의미"><option value="mask">칠한 영역만 수정</option><option value="pointer">대상 가리키기</option><option value="shape">새 모양 참고</option></select></label>
+    <textarea id="skInstruction" aria-label="이 레이어의 수정 지시" maxlength="2000" placeholder="무엇을 바꿀까요?" rows="2"></textarea>
+  </div></div>
+  <details id="rmLive"><summary>선택한 지시 미리보기</summary><pre id="rmText" tabindex="0"></pre></details>
+  <details id="rmTrack"><summary>수정 적용 구간</summary><div class="row"><label>In<input id="rmIn" type="number" min="0" step=".001"></label><label>Out<input id="rmOut" type="number" min="0" step=".001"></label></div></details>
+  <div id="rmDrop"><img id="rmThumb" hidden alt="참조 이미지"><button id="rmAttach" class="grow">참조 이미지 끌어놓기</button><button id="rmDetach" hidden title="삭제">×</button></div>
+  <div class="row between"><b id="skToolTitle">작업 이력</b><select id="skHistory" aria-label="작업 이력"></select></div>
+  <div id="skTransform" hidden class="stack">
+   <div class="row"><button id="skCut" title="선택 완료">✓</button><button id="skDeselect">×</button><small>이동</small><span class="grow"></span><button id="skCommit" class="primary">적용</button></div>
+   <label>↻ <input id="skAngle" type="range" min="-180" max="180" value="0"><output id="skDeg">0°</output></label>
+   <label>⤢ <input id="skScale" type="range" min="10" max="400" value="100"><output id="skPct">100%</output></label>
+  </div>
+  <div class="advancedOnly"><input id="skGroup" placeholder="그룹" maxlength="80" list="skGroups"><datalist id="skGroups"></datalist></div>
+  <label>레이어 불투명도<input type="range" id="skAlpha" aria-label="레이어 불투명도" value="100"></label>
+  <input id="skText" maxlength="512" placeholder="텍스트">
+  <div id="skMotion" class="skGrid">
+  <label>초<input type="number" id="skSeconds" min=".01" max="7200" step=".1" value="1"></label>
+  <label>반복<input type="number" id="skRepeat" min="1" max="99" value="1"></label>
+  <select id="skEase"><option value="linear">Linear</option><option value="in">Ease in</option><option value="out">Ease out</option><option value="in-out">Ease in/out</option><option value="hold">Hold</option></select>
+  <select id="skMovement"><option value="follow">경로</option><option value="clockwise">↻</option><option value="counterclockwise">↺</option><option value="ping-pong">↔</option><option value="zoom">Zoom</option><option value="pan">Pan</option><option value="fixed">고정</option></select></div>
+  <div id="skImage"><select id="skAsset"></select><button id="skImport">＋</button></div>
+  <details id="skPreserve"><summary>유지할 요소</summary><div class="row"><select aria-label="유지할 요소" id="rmPresets"></select><button id="rmDeletePreset" title="삭제">−</button></div><div class="row"><input maxlength="60" id="rmPresetName" placeholder="프리셋 이름"><button id="rmSavePreset">저장</button></div><div class="skGrid" id="skKeep"></div></details>
+  <label>연출<textarea id="skNote" rows="3" maxlength="4000"></textarea></label>
+  <select id="skSlot"><option value="guide">연출 지시</option><option value="ref">시작 프레임</option><option value="endRef">종료 프레임</option></select>
+ </div>
+<small id="drawTip">영상에서 대상을 표시하거나 글로 요청하세요.</small>
+</div>
+<div class="pane" id="edit" hidden><div id="fields"></div></div>
 <div class="pane" id="key" hidden><div class="row between"><b>참조 이미지</b><button id="selectRef">＋ 추가</button></div>
+<div id="keyPair" class="row"><button data-slot="ref" class="on">시작 프레임</button><button data-slot="endRef">종료 프레임</button></div>
 <div class="gallery" id="gallery"></div><div class="row"><button id="viewRef">크게 보기</button><button id="clearRef">선택 해제</button></div>
 <label>작업 상태<select id="phase"></select></label><label>이미지 프롬프트<textarea data-f="picture"></textarea></label></div>
 <div class="pane" id="ai" hidden>
+<button id="exportSelected">Gemini / Nano Banana</button><small id="exportPath"></small>
 <label>영상 프롬프트<textarea rows="4" data-f="prompt" placeholder="촬영 구도와 동작의 순서"></textarea></label>
 <div class="row between"><b>합친 프롬프트</b><button id="copy">복사</button></div><pre id="promptView"></pre></div>
 <div class="pane" id="io" hidden>
@@ -56,12 +140,13 @@
 <div class="row"><button id="clip">영상 교체</button><button id="deleteClip">기준 영상 복원</button></div><small id="clipNote"></small>
 <div class="row"><button id="music">음원 교체</button><button id="deleteMusic">기준 음원 복원</button></div><small id="musicNote"></small>
 <label>구간 음량 <b id="gainLabel"></b><input id="gain" type="range" min="0" max="200"></label>
-<button id="cut">구간 MP4 추출</button><button id="assemble">전체 조립 · 자동 검수</button><small id="renderStatus"></small>
+<button id="cut">구간 MP4 추출</button><button id="assemble">전체 조립 · 자동 검수</button><small id="renderStatus"></small><div id="qaDetail"></div>
 <small>실제 미디어만 조립합니다. 배역, 소품과 같은 글 지시는 저장 후 에이전트에게 전달하세요.</small>
 </div>
-<div class="pane" id="rea" hidden><div id="analysis"></div><div id="prior"></div>
+<div class="pane" id="rea" hidden><div id="analysis"></div><div id="unitDetail"></div><div id="reaDetail"></div><div id="prior"></div>
 <label>기존 장면<textarea data-f="source"></textarea></label><label>변경 이유<textarea data-f="why"></textarea></label></div>
 </div>
+   <div class="row rmCopyButtons"><small id="rmDelivery" role="status"></small><button id="rmAll">전체 선택</button><button id="rmSelected" class="primary grow">요청 검토</button><button id="rmMore" aria-expanded="false" aria-controls="rmCopyMenu" title="복사 옵션" aria-label="복사 옵션">⋯</button></div>
 </section></main>
 <div id="divider" title="드래그해서 타임라인 높이 조절"></div>
 <section id="timeline">
@@ -69,8 +154,8 @@
 <div class="row"><button data-icon="undo" id="undo" title="실행 취소 ⌘Z"></button><button data-icon="redo" id="redo" title="다시 실행 ⇧⌘Z"></button><i></i>
 <button id="split" data-icon="cut" title="분할 ⌘B">분할</button><button id="duplicate" data-icon="copy" title="복제 ⌘D">복제</button><button data-icon="trash" id="remove" title="삭제 Delete"></button><i></i>
 <button data-icon="magnet" id="snap" class="on" title="경계에 맞추기 (S)"></button><button id="rangePlay" title="구간만 재생 (/)">구간 재생</button>
-<button id="newRange" title="재생 헤드의 컷 선택">컷 선택</button></div>
-<small class="grow" id="focusText"></small>
+<button id="foldTracks" aria-pressed="false">빈 트랙 접기</button><button id="newRange" title="재생 헤드의 컷 선택">컷 선택</button></div>
+<div id="rmBar" class="row"><button id="rmLayout" aria-pressed="false">멀티트랙</button><button id="rmSnap" class="on" data-icon="magnet" title="경계에 맞추기 (S)"></button><small id="rmStatus"></small></div><small class="grow" id="focusText"></small>
 <div class="row"><button data-icon="minus" id="less" title="축소 (−)"></button><input type="range" id="scale" min="0" max="7" step=".05" aria-label="타임라인 배율"><button data-icon="add" id="more" title="확대 (+)"></button><button id="fit">전체 보기</button></div>
 </div>
 <div id="scroll"><div id="board"></div></div>
@@ -78,25 +163,100 @@
 </section>
 <div id="menu" hidden></div>
 <dialog id="pages"><div class="row between modalbar"><b>rea-video-gui</b><button id="closePages">닫기</button></div>
+<section id="production" class="workspace stack" hidden>
+<div class="row between"><h2>제작</h2><span id="planMeta" class="chip"></span></div>
+<div class="tabs" id="planTabs"><button data-plan="setup">리메이크 설정</button><button data-plan="recipes">레시피</button><button data-plan="check">Dry Run</button></div>
+<div id="setupPage" class="stack">
+<div id="planControls" class="card prodGrid"></div><div class="card stack" id="modelInfo"></div>
+<p class="hint">계획 변경 시 생성 단위를 다시 확인하세요.</p></div>
+<div id="recipesPage" hidden class="stack">
+<div class="card stack" id="recipeShelf">
+<div class="row" id="edLaunch"><button class="primary" id="edCompare">버전 비교</button><button id="edAnalysis">분석 · 번역</button><button id="edRules">승인 규칙</button></div>
+<div class="row" id="recipeGroups">
+<button data-shelf="project">현재 프로젝트</button><button data-shelf="analysis">원본 분석</button>
+<button data-shelf="mine">내 레시피</button><button data-shelf="builtin">Capsule Cinema</button>
+<button data-shelf="external" hidden>가져오기</button><button id="recipeRefresh" title="새로고침" aria-label="새로고침">↻</button>
+</div>
+<div class="row">
+<input id="recipeSearch" type="search" placeholder="검색" aria-label="검색" hidden>
+<select id="presetList" class="grow" aria-label="레시피"></select><button id="presetLoad" title="불러오면 현재 레시피 전체를 교체합니다." disabled>불러오기</button>
+</div>
+<small id="recipeOrigin" role="status"></small>
+<details id="recipeEvidence" hidden><summary></summary><pre></pre>
+<details id="recipeFrames" hidden><summary>프레임 상세</summary><pre></pre></details>
+</details>
+<details id="recipeCompare" hidden>
+<summary>원본과 제작본 비교</summary>
+<div class="recipePair" id="recipeSides">
+<label>원본 분석<select id="sourceChoice"></select><small id="sourceMovie"></small></label>
+<label>현재 프로젝트<select id="projectChoice"></select><small id="projectMovie"></small></label>
+</div>
+<div id="recipeDiff"></div>
+</details>
+<div id="recipeDialogue" hidden>
+<small id="dialogueState"></small>
+<details id="dialogueRequest"><summary>대사 확인 요청</summary>
+<textarea id="dialogueText" rows="6" aria-label="대사 확인 요청"></textarea>
+<div class="row between"><small>PC 에이전트에 붙여넣고 완료 후 새로고침하세요.</small><button id="dialogueCopy">요청문 복사</button></div>
+</details>
+</div>
+<small id="recipeWarnings" hidden></small>
+<details id="recipeOptions" hidden><summary>추천 레시피</summary><pre></pre></details>
+<div class="row between">
+<details class="grow"><summary>폴더 열기 · ZIP</summary>
+<div class="row"><input type="text" id="presetFolder" class="grow" placeholder=".capsule" aria-label=".capsule"><button id="presetScan">폴더 열기</button><button id="presetZip">ZIP</button></div></details>
+<button id="recipeExtract" disabled>레시피 추출 요청</button>
+</div>
+<div id="recipeBrief" class="stack" hidden>
+<textarea id="recipePrompt" rows="8" aria-label="레시피 추출 요청"></textarea>
+<div class="row between"><small>PC 에이전트에 붙여넣고 완료 후 새로고침하세요.</small><button class="primary" id="recipeCopy">요청문 복사</button></div>
+</div>
+</div>
+<div class="recipePair" id="recipeHeaders">
+<h3>현재 레시피</h3><div class="row between"><h3>미리보기</h3><button id="recipeAll">전체 선택</button></div>
+</div>
+<div id="presetFields"></div>
+<div class="row" id="recipeActions">
+<button id="presetClear">초기화</button><button id="presetSave">레시피 저장</button>
+<span class="grow"></span><button class="primary" id="recipeApply" disabled>선택 항목 적용</button>
+</div>
+<small>시리즈 공통 규칙만 입력하세요. 새 프리셋으로 저장됩니다.</small>
+</div>
+<div id="checkPage" hidden class="stack">
+<div class="row"><button id="checkPlan" class="primary">계획 검증</button><button id="exportAll">Gemini / Nano Banana</button><button id="exportEdits">변경 구간만</button></div>
+<small>로컬 계획 미리보기 · 업로드 및 모델 호출 없음</small>
+<button hidden id="capsuleCheck">Capsule Cinema · remake/jobs.json · --dry-run</button><pre hidden id="capsuleResult"></pre><div id="jobList" class="stack"></div>
+</div><div id="planStatus" role="status" hidden></div></section>
 <section id="general" class="workspace stack" hidden>
 <h2>전체 설정</h2><p class="hint">유지는 선택한 리메이크 기준입니다. 특정 구간에 입력한 내용이 전체 설정보다 우선합니다.</p>
 <div class="card" id="rules"></div><div class="card"><label class="field">공통 지시<textarea rows="3" id="memo" placeholder="모든 장면에서 지키고 싶은 사항"></textarea></label></div>
 </section>
 <section id="cast" class="workspace stack" hidden><h2>배역표</h2><p class="hint">기존 REA Video의 교체 설정입니다. 변경하면 다음 작업지시서에 반영됩니다. 배역표에서 삭제해도 영상 속 인물은 그대로 남습니다.</p><div id="actors" class="stack"></div><div><button id="addCast">＋ 교체 항목 추가</button></div></section>
 <section id="files" class="workspace stack" hidden>
-<h2>저장 기록</h2><div class="card stack"><h3>에이전트에게 전달하기</h3><p>상단의 에이전트용 저장을 누르면 아래 저장 위치에 작업지시서와 버전별 파일이 생깁니다. 기존 영상과 분석은 바뀌지 않습니다.</p>
+<h2>저장 기록</h2><div class="card stack"><h3>에이전트에게 전달하기</h3><p>상단의 버전 저장을 누르면 아래 저장 위치에 작업지시서와 버전별 파일이 생깁니다. 기존 영상과 분석은 바뀌지 않습니다.</p>
 <div class="notice" id="path">rea-video-gui/HANDOFF.md</div><div class="row"><button id="copyRequest">에이전트 요청문 복사</button></div><small>자동으로 대화를 보내거나 외부 서비스를 호출하지 않습니다. 영상 생성은 별도 작업입니다.</small></div>
+<div class="card stack"><h3>변경 내역</h3><div class="row"><select id="deltaVersion"></select><select id="deltaStage"></select></div><small id="deltaInfo"></small>
+<div id="requestEditor" class="stack" hidden>
+<label>맞춤 요청문<textarea id="requestText" rows="3" maxlength="4000"></textarea></label>
+<div class="row" id="requestTokens"><button class="mini">{project}</button><button class="mini">{stage}</button><button class="mini">{units}</button><button class="mini">{version}</button><button class="mini" id="requestReset">기본값 복원</button></div>
+<small>복사할 때 이 프로젝트와 단계에 문구를 기억합니다. 비우면 기본 요청만 복사합니다.</small>
+<details id="itemMenu" open><summary>수정 사항</summary><div id="itemRows"></div>
+<div class="row"><button id="itemSelected" class="primary">선택한 수정만 복사</button><button id="itemAll">전체 선택</button><small id="itemCount"></small></div></details>
+<label>복사 미리보기<textarea readonly id="requestPreview" rows="5"></textarea></label>
+<div class="row"><button id="deltaCopy">변경분 복사</button><small id="requestStatus" role="status"></small></div>
+</div></div>
 <div class="card stack"><h3>편집본 관리</h3><div class="row"><button id="download">현재 JSON 내려받기</button><button id="import">저장한 JSON 열기</button><button id="reset">처음 설정으로</button></div><small>다른 버전은 저장 위치 아래 exports의 날짜별 폴더에서 edit.json을 선택하세요. 직접 추가한 자료는 assets 폴더에 보관됩니다.</small>
 <div id="history" class="stack"></div></div><div class="card stack"><h3>최근에 저장한 작업지시서</h3><pre id="brief"></pre></div>
 </section>
 </dialog><dialog id="folders" aria-labelledby="folderTitle"><div class="stack">
-<div class="row between"><h2 id="folderTitle">작업 폴더 열기</h2><select data-language aria-label="Language"></select><button class="mini" id="closeFolders">닫기</button></div>
-<p class="hint">리메이크·REA 분석 폴더 또는 영상이 있는 폴더를 고르세요. 원본 파일은 그대로 유지됩니다.</p>
+<div class="row between"><h2 id="folderTitle">작업 폴더 열기</h2><select data-language aria-label="Language"></select><button class="prefOpen" title="환경설정" aria-label="환경설정">⚙</button><button class="mini" id="closeFolders">닫기</button></div>
+<div class="wfStart"><button id="wfVideo" class="primary"></button><button id="wfFolder"></button></div>
 <button type="button" id="folderDrop">
 <svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 26H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h8l3 4h11a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-6"/><path d="M16 16v12m-5-5 5 5 5-5"/></svg>
 <strong>여기에 작업 폴더를 놓으세요</strong>
 <small>드래그하면 필요한 파일을 이 컴퓨터에 복사합니다. 원본 경로로 열려면 클릭하세요.</small>
 </button>
+<div class="row"><button id="wfSample"></button><button id="wfSetup"></button></div><div id="wfRecent"></div>
 <div id="dropStatus" role="status" hidden></div>
 <div><label for="rootPath">작업 폴더</label>
 <div class="row"><input type="text" id="rootPath" placeholder="폴더 경로를 붙여 넣어도 됩니다" autocomplete="off"><button id="pickRoot">폴더 선택…</button></div></div>
@@ -110,5 +270,64 @@
 <dialog id="browser"><div class="stack"><div class="row between"><b>폴더 선택</b><button id="cancelBrowse">취소</button></div>
 <div class="row"><button id="up">↑</button><select id="roots"></select></div><div id="where"></div><div id="directories"></div><small id="browseError"></small><button class="primary" id="confirmBrowse">이 폴더 선택</button></div></dialog>
 <dialog id="dialog"><div class="row between" style="margin-bottom:12px"><b id="modalTitle"></b><button id="close" class="mini">닫기</button></div><div id="media"></div></dialog>
+<dialog id="storyDialog"><div class="row between"><h2>스토리보드</h2><button id="storyClose">닫기</button></div><div id="storyGrid"></div></dialog>
+<dialog id="rmCompare">
+ <div class="row"><b class="grow" id="rmCompareTitle"></b><button id="rmCompareClose">닫기</button></div>
+ <div id="rmPair"></div><p id="rmCompareNote"></p>
+ <div class="row" id="rmChoices"><button id="rmOld">이전 영상에서 편집</button><button id="rmCurrent" class="primary">현재 영상에 가져오기</button></div>
+</dialog>
+<div id="rmCopyMenu" hidden><button id="rmCopyAll">전체 요청 검토</button><button id="rmInlineCopy"><span>저장 후 바로 복사</span> · <span id="rmCount"></span></button></div>
+<dialog id="rmPreview" role="dialog" aria-modal="true" aria-labelledby="rmPreviewTitle" aria-describedby="rmPreviewRows">
+ <div class="row between"><b id="rmPreviewTitle">요청 검토</b><button id="rmPreviewClose">닫기</button></div>
+ <div id="rmPreviewRows" tabindex="0" role="list" aria-labelledby="rmPreviewTitle"></div>
+ <div id="rmProblem" role="alert" hidden></div>
+ <button class="primary" id="rmPrepare">수정 요청 준비</button>
+</dialog>
+<dialog id="itemReview"><div class="row between"><b>수정 사항</b><button id="itemClose">닫기</button></div>
+<div id="rmBrief" hidden></div><div id="itemContext" role="status" hidden></div><div id="itemFlags" role="status" hidden></div><div id="itemImages"></div><label>복사 미리보기<textarea rows="12" id="itemPrompt"></textarea></label>
+<div class="row between"><small id="itemMessage" role="status"></small><button id="itemDelta" hidden></button><button id="itemConfirm" class="primary">복사</button></div></dialog>
+<dialog id="agentPanel" aria-labelledby="agentTitle">
+ <div class="row"><h3 id="agentTitle" class="grow">로컬 제어</h3><button id="agentClose" title="닫기">×</button></div>
+ <p id="agentScope">이 컴퓨터의 에이전트가 현재 프로젝트의 프레임과 편집 상태를 읽고, 스케치를 수정하거나 저장할 수 있습니다.</p>
+ <p id="agentHelp">직접 조작하면 자동화가 일시정지됩니다. 프로젝트를 바꾸거나 15분 동안 요청이 없으면 연결이 종료됩니다.</p>
+ <div class="row"><b id="agentStatus" class="grow" role="status"></b><button id="agentEnable" class="primary">제어 켜기</button>
+ <button id="agentPause" hidden>일시정지</button><button id="agentDisable" hidden>제어 끄기</button></div>
+ <section id="agentDetails" hidden>
+  <div class="row"><code id="agentSession" class="grow"></code><button id="agentCopy">세션 ID 복사</button></div>
+  <div class="row"><b class="grow">작업 기록</b><button id="agentClear">기록 지우기</button></div>
+  <ol id="agentLog"></ol><small>저장과 복사는 재실행에서 제외됩니다.</small>
+  <div class="row end"><button id="agentExport">기록 복사</button><button id="agentReplay">기록 재실행</button></div>
+ </section>
+</dialog>
+<dialog id="rmSources" aria-labelledby="rmSourcesTitle">
+ <div class="row"><b id="rmSourcesTitle" class="grow">기준 영상</b><button id="rmSourcesClose" title="닫기">×</button></div>
+ <div id="rmSourceGrid"></div>
+</dialog>
+  <div id="rmBubble" hidden><div id="rmFloat"></div>
+   <div id="rmScopeBar" class="row"><select id="rmScope" aria-label="적용 범위"><option value="range">선택 구간</option><option value="frame">현재 프레임</option><option value="shot">현재 컷</option><option value="all">전체 영상</option><option value="custom" disabled>수정 적용 구간</option></select><button id="rmCancelText" hidden title="취소">취소</button><button id="rmOK" class="primary">확인</button></div>
+  </div>
+<div id="rmManage" hidden><button id="skRemove" data-icon="trash">스케치 전체 삭제</button></div>
+<div id="rmContext" hidden></div>
+<div id="rmUndoNotice" role="status" hidden><span></span><button id="rmRestore">실행 취소</button></div>
+<dialog id="rmNaming"><form method="dialog" class="stack"><label>이름 변경<input id="rmTitleInput" maxlength="80" placeholder="자동 제목"></label><div class="row end"><button type="button" id="rmNameCancel">취소</button><button class="primary">확인</button></div></form></dialog>
+<dialog id="preferences" aria-labelledby="prefTitle">
+<div class="row"><h2 id="prefTitle" class="grow">환경설정</h2><kbd>⌘,</kbd><button id="prefClose" aria-label="닫기">×</button></div>
+<div id="prefBody"><div id="prefNav"></div><section id="prefPanel"></section></div>
+<div class="row"><button id="prefReset">기본값 복원</button><small id="prefStatus" role="status" class="grow"></small><button id="prefCancel">취소</button><button id="prefApply" class="primary">적용</button></div>
+</dialog>
+<dialog id="reviewDesk" aria-labelledby="rvHeading">
+ <div class="row"><h2 id="rvHeading" class="grow">요청과 결과</h2><button id="rvImport">결과 폴더</button><button id="rvPlan">계획 불러오기</button><button id="rvClose">닫기</button></div>
+ <div id="rvGrid">
+  <aside id="rvSide"><button id="rvNew" class="primary">＋ 새 요청</button><div id="rvList"></div></aside>
+  <section id="rvMain">
+   <div class="row" id="rvTabs"><button data-rv="edit">수정 요청</button><button data-rv="compare">결과 비교</button><button data-rv="history">승인 기록</button></div>
+   <div id="rvBody"></div><div id="rvActions" class="row"></div>
+  </section>
+ </div>
+ <small role="status" id="rvMessage"></small>
+</dialog>
 <div id="alert" role="status" hidden></div>
-<script src="locale.js"></script><script src="i18n.js"></script><script src="studio.js"></script><script src="tools.js"></script><script src="drop.js"></script><script>init().catch(error)</script></body></html>
+<dialog id="edDesk"><div id="edWindow"><div class="row edHead">
+<div id="edTabs" class="row"></div><div class="grow"></div><button id="edExpand" title="전체 화면" aria-pressed="false" data-icon="expand"></button>
+<button id="edClose">닫기</button></div><div id="edMain"></div><small role="status" id="edStatus"></small></div></dialog>
+<script src="locale.js"></script><script src="i18n.js"></script><script src="studio.js"></script><script src="preferences.js"></script><script src="tools.js"></script><script src="drop.js"></script><script src="production.js"></script><script src="artboard.js"></script><script src="requests.js"></script><script src="editor.js"></script><script src="remix.js"></script><script src="sketch.js"></script><script src="finishing.js"></script><script src="review.js"></script><script src="agent.js"></script><script src="analysis.js"></script><script src="editions.js"></script><script src="workflow.js"></script><script src="workspace.js"></script><script>Workspace.mount();Prefs.mount();init().then(AgentControl.mount).then(Workflow.mount).catch(error)</script></body></html>

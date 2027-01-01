@@ -1,5 +1,7 @@
 #![cfg_attr(all(windows, not(debug_assertions)), windows_subsystem = "windows")]
 
+mod picker;
+
 use std::{
     env,
     error::Error,
@@ -50,7 +52,7 @@ fn worker(root: &Path) -> Command {
 fn editor_url(line: &str) -> Result<Url> {
     let value = line
         .trim()
-        .strip_prefix("rea-video-gui 0.2  ")
+        .strip_prefix(concat!("rea-video-gui ", env!("CARGO_PKG_VERSION"), "  "))
         .ok_or("no editor address")?;
     let url = Url::parse(value)?;
     let token = url.path().trim_matches('/');
@@ -83,15 +85,36 @@ fn allow_page(base: &Url, next: &Url) -> bool {
     }
 }
 
-// The only native data the page needs is a dropped directory. Keep it as
+// Pass dropped folders as paths. Keep them as
 // JSON data even when its name contains quotes, backslashes or newlines.
 fn drop_script(paths: &[PathBuf]) -> String {
     let args = match paths {
-        [p] if p.is_absolute() && p.is_dir() => serde_json::json!([p.to_str()]),
+        [p] if p.is_absolute() && (p.is_dir() || (p.is_file() &&
+            matches!(p.extension().and_then(|x| x.to_str()).unwrap_or("").to_ascii_lowercase().as_str(),
+                     "mp4" | "mov" | "m4v" | "webm" | "mkv"))) => serde_json::json!([p.to_str()]),
         [_] => serde_json::json!([null]),
         _ => serde_json::json!([]),
     };
     format!("window.reaDrag?.('drop', {args})")
+}
+
+// Only a real system drop can supply bytes. The page cannot request arbitrary paths.
+fn media_drop(paths: &[PathBuf]) -> String {
+    use base64::Engine;
+    use std::io::Read;
+    const LIMIT: u64 = 12 * 1024 * 1024;
+    if let [path] = paths {
+        let ext = path.extension().and_then(|x| x.to_str()).unwrap_or("").to_ascii_lowercase();
+        if path.is_absolute() && path.is_file() && matches!(ext.as_str(), "jpg" | "jpeg" | "png") {
+            let mut bytes = Vec::new();
+            let valid = std::fs::File::open(path)
+                .and_then(|f| f.take(LIMIT + 1).read_to_end(&mut bytes))
+                .is_ok() && bytes.len() as u64 <= LIMIT;
+            let data = if valid { base64::engine::general_purpose::STANDARD.encode(bytes) } else { String::new() };
+            return format!("window.reaImageDrop?.('{ext}','{data}')");
+        }
+    }
+    drop_script(paths)
 }
 
 fn run() -> Result<()> {
@@ -121,18 +144,30 @@ fn run() -> Result<()> {
     let loaded = Arc::new(AtomicBool::new(false));
     let ready = loaded.clone();
     let app = tauri::Builder::default()
+        .manage(picker::Session::new(url.clone()))
+        .invoke_handler(tauri::generate_handler![picker::pick_path])
         .setup(move |app| {
+            // Grant only the chooser command to this instance's loopback editor.
+            app.add_capability(tauri::ipc::CapabilityBuilder::new("native-picker")
+                .window("main").local(false)
+                .remote(format!("{}/*",url.origin().ascii_serialization()))
+                .permission("allow-pick-path"))?;
             let handle = app.handle().clone();
             thread::spawn(move || {
                 let success = child.wait().is_ok_and(|s| s.success());
                 handle.exit(if success { 0 } else { 1 });
             });
             let builder = WebviewWindowBuilder::new(app, "main", WebviewUrl::External(url))
-                .title("rea-video-gui 0.2")
+                .title(concat!("rea-video-gui ", env!("CARGO_PKG_VERSION")))
                 .inner_size(1320.0, 820.0)
                 .min_inner_size(900.0, 600.0)
                 .center()
                 .on_document_title_changed(|w, title| {
+                    #[cfg(feature = "smoke-test")]
+                    if title.starts_with("Test failure:") {
+                        eprintln!("{title}");
+                        w.app_handle().exit(1);
+                    }
                     if !title.is_empty() {
                         let _ = w.set_title(&title);
                     }
@@ -147,16 +182,23 @@ fn run() -> Result<()> {
                         Ordering::Release,
                     );
                 });
+            // The local control client often covers the editor during replay.
+            // Keep WebKit servicing the existing command queue in that case.
+            #[cfg(target_os = "macos")]
+            let builder = builder.background_throttling(
+                tauri::utils::config::BackgroundThrottlingPolicy::Disabled,
+            );
             #[cfg(feature = "smoke-test")]
             let builder = {
                 let root = PathBuf::from(env::var_os("REA_SMOKE_ROOT").expect("test workspace"));
                 let single = root.join("Maru's & 원본");
                 let many = root.join("many");
                 let setup = format!(
-                    "window.smokePath={};window.smokeOne=()=>{};window.smokeMany=()=>{};",
+                    "window.smokePath={};window.smokeOne=()=>{};window.smokeMany=()=>{};window.smokeMovie=()=>{};",
                     serde_json::json!(single),
-                    drop_script(&[single]),
-                    drop_script(&[many])
+                    drop_script(&[single.clone()]),
+                    drop_script(&[many]),
+                    drop_script(&[single.join("raw.mp4")])
                 );
                 builder
                     .initialization_script(setup)
@@ -169,7 +211,7 @@ fn run() -> Result<()> {
                     let script = match evt {
                         DragDropEvent::Enter { .. } => "window.reaDrag?.('enter')".to_string(),
                         DragDropEvent::Leave => "window.reaDrag?.('leave')".to_string(),
-                        DragDropEvent::Drop { paths, .. } => drop_script(paths),
+                        DragDropEvent::Drop { paths, .. } => media_drop(paths),
                         _ => return,
                     };
                     let _ = web.eval(&script);
@@ -219,7 +261,11 @@ mod tests {
     use super::*;
     #[test]
     fn navigation_stays_with_editor() {
-        let line = "rea-video-gui 0.2  http://127.0.0.1:54219/012345678901234567890123456789012345/?lang=ko";
+        let line = concat!(
+            "rea-video-gui ",
+            env!("CARGO_PKG_VERSION"),
+            "  http://127.0.0.1:54219/012345678901234567890123456789012345/?lang=ko"
+        );
         let url = editor_url(line).unwrap();
         assert!(allow_page(&url, &url));
         assert!(allow_page(

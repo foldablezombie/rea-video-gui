@@ -1,0 +1,26 @@
+#reviewDesk{width:min(1200px,97vw);height:min(900px,95dvh)}
+#rvSide #fnNav{display:grid;gap:6px;flex:none;max-height:132px;overflow:auto}
+#fnNav .fnRow{flex-wrap:nowrap}
+#fnFilter{flex:1;width:0;min-width:0}
+.fnRow{display:flex;flex-wrap:wrap;align-items:center;gap:7px;min-width:0}
+.fnRow label{display:flex;align-items:center;gap:6px}
+.fnRow select,.fnRow input,#rvBody select{max-width:100%;min-width:0}
+.fnRow input[type=range]:not(.grow){width:88px}
+.fnBox,.fnResults{display:grid;gap:9px;padding:10px;background:#1b1f24;border:1px solid var(--edge);border-radius:8px}
+.fnBox summary{cursor:pointer;color:var(--mint)}
+.fnBox[open]>*{margin-top:7px}
+.fnResults:empty{display:none}
+.fnResults .rvPlanRow{display:grid;gap:5px}
+.fnPlayer video{width:100%;max-height:42vh;background:#090c10}
+.fnPlayer a{color:var(--mint);word-break:break-all}
+.fnCanvas{height:clamp(240px,42vh,560px);overflow:auto;background:#0b0e12;border-radius:7px}
+#fnCanvas{display:block;width:100%;height:auto;touch-action:none;cursor:crosshair}
+.fnCanvas:has(#fnCanvas:not([style*="width"])) #fnCanvas{width:auto;max-width:100%;max-height:100%;margin:auto}
+#reviewDesk .fnRow button{white-space:normal}
+#reviewDesk #rvBody audio{width:100%}
+#rvList .fnWarn{color:#ffbd80}
+.fnTimeline:not([hidden]){display:inline-flex;gap:2px;align-items:center}
+.fnTimeline select{max-width:110px;font-size:11px;padding:4px}
+.fnTimeline button{padding:4px 6px}
+.drawing .fnTimeline{display:none}
+@media(max-width:1050px){.fnTimeline select{max-width:76px}.toolbar>.row{flex-wrap:wrap}}

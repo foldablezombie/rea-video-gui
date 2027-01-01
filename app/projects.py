@@ -9,8 +9,9 @@ import re
 import subprocess
 import yaml
 import runtime
+import planning
 
-VIDEO = {'.mp4','.mov','.m4v','.webm'}
+VIDEO = {'.mp4','.mov','.m4v','.webm','.mkv'}
 def browse(name):
     import os,sys
     path=directory(name) if name else Path.home()
@@ -24,7 +25,7 @@ def browse(name):
     except PermissionError as e:
         raise ValueError('폴더 접근 권한이 없습니다.') from e
     return dict(path=str(path),parent=str(path.parent),roots=[str(p) for p in roots],
-                folders=[p.name for p in folders],sep=os.sep)
+                folders=[p.name for p in folders],videos=[p.name for p in files(path)],sep=os.sep)
 
 def directory(name):
     if not name.strip(): raise ValueError('폴더를 선택하세요.')
@@ -62,6 +63,10 @@ def candidates(root):
     return result
 
 def list_options(path):
+    source=Path(path.strip().strip('"')).expanduser()
+    if source.is_absolute() and source.is_file() and source.suffix.lower() in VIDEO:
+        source=source.resolve()
+        return [(source.name,(source.parent,None,source))]
     root=directory(path)
     def label(p,pkg,movie):
         prefix=p.name if not p.is_relative_to(root) or p==root else str(p.relative_to(root))
@@ -196,6 +201,15 @@ def initialize(self,selection,home,rules,save_root=None):
             seen=desc[1] if desc else shot.get('seen','')
             label=shot.get('title') or seen[:34] or f'#{i:02}'
             self.SHOTS.append(dict(id=i,title=label,start=a,end=b,camera=shot.get('camera',''),seen=seen))
+            detail=dict(shot)
+            if text:
+                try:
+                    meta_shot=read_yaml(md)
+                    if isinstance(meta_shot,dict):detail={**meta_shot,**detail}
+                except (IndexError,yaml.YAMLError):pass
+            # Normalize dates and YAML scalars before crossing the JSON boundary.
+            self.SHOTS[-1]['detail']=json.loads(json.dumps(detail,default=str))
+            self.SHOTS[-1]['description']=text.split('---',2)[-1].strip()[:16000]
             thumb=require_local(root,pkg/f'shots/shot_{i:03}_first.jpg')
             if thumb.is_file(): self.FILES[f's{i}']=thumb
     else:
@@ -233,5 +247,8 @@ def initialize(self,selection,home,rules,save_root=None):
                     self.REFS[ref]=x.get('to') or candidate.stem
                     break
         swaps.append({'from':x.get('from',''),'to':x.get('to',''),'ref':ref})
-    self.INITIAL=dict(schema='rea-video-gui/0.1',source=self.HASH,base=next(iter(self.BASES)),swaps=swaps,
+    import workflow
+    workflow.load_analysis(self)
+    planning.load(self)
+    self.INITIAL=dict(production=self.settings.copy(),schema='rea-video-gui/0.1',source=self.HASH,base=next(iter(self.BASES)),swaps=swaps,
                       rules={k:{'mode':'유지','text':''} for k in rules},memo='',cuts=[])

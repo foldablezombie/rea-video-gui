@@ -1,0 +1,17 @@
+{
+  "schema": "rea.plan/1",
+  "requests": [
+    {
+      "title": "Night sky",
+      "text": "Change the sky to a deep blue twilight. Keep the boat and its reflection intact.",
+      "start": 2,
+      "end": 4
+    },
+    {
+      "title": "Lantern",
+      "text": "Add one warm lantern on the deck. Keep the existing camera movement and audio.",
+      "start": 2.5,
+      "end": 3.5
+    }
+  ]
+}

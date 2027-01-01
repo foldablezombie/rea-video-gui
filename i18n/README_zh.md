@@ -1,8 +1,22 @@
-# <img src="assets/mark.svg" width="34" height="34" alt=""> rea-video-gui 0.2
+# <img src="assets/mark.svg" width="34" height="34" alt=""> rea-video-gui 0.4.8
 
 [English](../README.md) · **简体中文** · [Русский](README_ru.md) · [日本語](README_ja.md) · [한국어](README_ko.md) · [Español](README_es.md) · [Português](README_pt.md) · [Français](README_fr.md) · [Deutsch](README_de.md) · [Tiếng Việt](README_vi.md) · [বাংলা](README_bn.md) · [Türkçe](README_tr.md)
 
+### 0.4.8 · 快捷操作 `⌘K / Ctrl+K`
+
+从 **☰** 打开设置、角色表、高级制作和历史记录。在左侧选择图层，用视频下方的工具标记，在右侧属性中填写指令。通过 **•••** 应用或取消编辑。
+
+**保存版本** `⌘S / Ctrl+S` · ☑ **智能体请求** → `request.json` · **请求与结果**
+
+**全选区间** · 批量选择只添加与当前视频匹配的图层。其他视频的标记需单独勾选，并在复制前确认。重新打开同一请求即可比较返回的候选结果。
+
 ## 只改选中的镜头，保留前后的节奏。
+
+桌面版在启动或打开文件夹时使用系统选择窗口。Mac 可在同一窗口中选择视频或文件夹。启动时取消选择或点击 **▾**，即可选择视频、打开最近的项目、拖放文件夹或设置保存位置。
+
+默认由智能体自行选择技能和方法，也可在偏好设置中为各阶段指定技能。局部修改和制作请求只复制简短指令及一个 `request.json` 路径。文件中包含范围、参考资料和审批要求。
+
+在桌面客户端运行复制的请求。`$rea-video` 负责完整分析与复核，`$capsule-cinema` 复用分析结果进行制作。收到 `complete.json` 后，在分析面板中检查报告、缺失文件并导出分析 ZIP。
 
 打开普通视频或 REA Video 分析结果，在时间线上选中片段。你可以为 AI 智能体写下分镜指令，也可以直接用手头的视频和音频剪辑。离线编辑无需账号或 API 密钥。
 
@@ -12,13 +26,26 @@
 
 *左边是原片，右边是剪辑版。六秒的航行画面中，只有第 2 到第 4 秒换成了夜景。*
 
+**⚙ 偏好设置** · macOS `⌘,` · Windows / Linux `Ctrl+,` · 常规 · 显示语言 · 快捷键 · 草图 · 时间线 · 智能体指令
+
+**0.4.8** · 项目直接在同一张草图画布上打开。拖动胶片条选择区间。**D** 选择画笔，**Esc** 退出当前工具并保留笔迹。点击卡片可继续编辑对应图层。应用或复制所选修改后仍可继续绘制。取消只丢弃上次应用后的改动。
+
+在 G 轨选择生成单元，查看 REA 分析。在制作中选择模型与配方，再用 Dry Run 检查修改。可分别设置首帧和尾帧。
+
+`plan.json` · `gemini/index.html` · `.video-capsule.zip`
+
+**[本地控制](../AGENTS.md)** · 启用控制 → 复制会话 ID  
+这台电脑上的智能体可以读取当前项目的画面和编辑状态、修改草图并保存更改。 手动操作会暂停自动化。切换项目或连续 15 分钟没有请求会结束会话。
+
+**0.4.8** · 在**请求与结果**中组合多个帧的图层或只写文字。选择性导入计划，对比原片、当前版本和候选结果，批准或驳回后可从记录中恢复。 [rea.plan/1 · JSON](assets/sample/review-plan.json)
+
 ## 安装与启动
 
-从 [GitHub Releases](https://github.com/foldablezombie/rea-video-gui/releases/tag/v0.2) 下载适合你系统的压缩包，完整解压并将启动程序和附带的文件夹放在一起。请安装 [FFmpeg](https://ffmpeg.org/download.html)，确保在 PATH 中可以找到 ffmpeg 和 ffprobe。
+从 [GitHub Releases](https://github.com/foldablezombie/rea-video-gui/releases) 下载适合你系统的压缩包，完整解压并将启动程序和附带的文件夹放在一起。请安装 [FFmpeg](https://ffmpeg.org/download.html)，确保在 PATH 中可以找到 ffmpeg 和 ffprobe。
 
-- **macOS · Apple Silicon**　`rea-video-gui-0.2-macos-arm64.zip` → `rea-video-gui.app`
-- **Windows x64 · WebView2**　`rea-video-gui-0.2-windows-x64.zip` → `rea-video-gui.exe`
-- **Linux x64 · glibc · WebKitGTK 4.1 · GStreamer**　`rea-video-gui-0.2-linux-x64.tar.gz` → `./rea-video-gui`
+- **macOS · Apple Silicon**　`rea-video-gui-0.4.8-macos-arm64.zip` → `rea-video-gui.app`
+- **Windows x64 · WebView2**　`rea-video-gui-0.4.8-windows-x64.zip` → `rea-video-gui.exe`
+- **Linux x64 · glibc · WebKitGTK 4.1 · GStreamer**　`rea-video-gui-0.4.8-linux-x64.tar.gz` → `./rea-video-gui`
 
 ## 快速上手 · 把第二个镜头换成夜景
 
@@ -26,8 +53,8 @@
 2. 在左侧选中 **02 Open water**，在`场景`的`道具`和`动作`栏填入下方示例。
    - **P1** · 弯月和星星
    - **M1** · 保持帆船的航向，只把中间的镜头换成夜景。
-3. 选择`媒体` → `替换视频`，载入压缩包里的 `Night.mp4`。用`对比`检查两侧帆船的位置是否一致。
-4. 点击`保存交接文件`保存制作指令。要输出 MP4，请选择`媒体` → `合成并检查`。
+3. 选择`替换音视频` → `替换视频`，载入压缩包里的 `Night.mp4`。用`对比`检查两侧帆船的位置是否一致。
+4. 点击`保存版本`保存制作指令。要输出 MP4，请选择`替换音视频` → `合成并检查`。
 
 ![编辑器并排显示原片与替换片段，下方的道具和动作轨覆盖第 2 至第 4 秒](assets/editor-zh.png)
 
@@ -41,7 +68,7 @@
 | --- | --- |
 | 更换全片主角 | 在`角色`中填写原角色和新角色的名字，附上参考图作为替换指令。 |
 | 调整局部动作 | 在 P1 写道具，在 M1 写动作，在 K1 审核关键帧。 |
-| 只换声音 | 在`媒体`中加入音频，在 A1 调整所选片段的音量。 |
+| 只换声音 | 在`替换音视频`中加入音频，在 A1 调整所选片段的音量。 |
 
 ## 交给 AI 智能体
 
@@ -56,6 +83,25 @@
 
 > 请阅读 HANDOFF.md 和同一版本的 edit.json，总结第二个镜头的改动。保留原片，先让我检查前后衔接和未审核的关键帧。上传文件或付费生成前请等我批准。
 
+### 仅提交草图变更
+
+**保存历史 → 变更记录 → 版本 → 草图 → 自定义请求**
+
+编辑**自定义请求**，查看**复制预览**后点击**复制变更请求**。默认请求、自定义文本和文件路径会一起复制。应用会在本机按项目和阶段记住文本。
+
+```text
+{project} · {stage} · {units}
+只修改草图有变动的区间。保持画风和角色不变，先展示修改后的关键帧。经我确认后再上传到 Google Flow 并生成视频。
+```
+
+### 不用草图，直接用文字说明
+
+提供代理可以访问的项目路径，并说明时间范围、动作、保留内容和希望先看到的结果。
+
+```text
+请把 Remake257 第 20 至 29 秒的饼干换成洗发水泡沫。小狗搓出泡沫，玛露羊给小猫按摩头皮。保留画风、角色、构图和其他片段。先给我看关键帧，经我确认后再上传并生成视频。
+```
+
 **输出示例**　[HANDOFF.md](assets/sample/zh/HANDOFF.md) · [edit.json](assets/sample/zh/edit.json) · [remake/intent.yaml](assets/sample/zh/remake/intent.yaml)
 
 示例路径已简化。实际制作时请使用自己保存的文件。
@@ -68,7 +114,7 @@
 
 ### 拖入文件夹会产生副本吗？
 
-0.2 桌面版直接打开原件。浏览器模式会将拖入的文件复制到 `imports/`。需要打开原件时请用`浏览…`。
+0.4.8 桌面版直接打开原件。浏览器模式会将拖入的文件复制到 `imports/`。需要打开原件时请用`浏览…`。
 
 ### 如何继续之前的编辑？
 
@@ -86,4 +132,4 @@
 
 **[快捷键、存储与构建](guides/zh.md)** · [第三方组件](../THIRD_PARTY.md)
 
-`保存交接文件`　`Ctrl+S` / `⌘S`　 ·　 CLI　`--lang zh` · `--project` · `--self-test` · `--no-browser`
+`保存版本`　`Ctrl+S` / `⌘S`　 ·　 CLI　`--lang zh` · `--project` · `--self-test` · `--no-browser`

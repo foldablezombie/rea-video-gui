@@ -1,0 +1,4 @@
+[[permission]]
+identifier = "allow-pick-path"
+description = "Let the local editor request a single path chosen by the user."
+commands.allow = ["pick_path"]

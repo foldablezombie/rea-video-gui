@@ -4,7 +4,7 @@
  const invalid='폴더를 읽지 못했습니다. 폴더 선택을 사용해 주세요.';
  const one='작업 폴더 한 개만 놓으세요.';
  const empty='이 폴더에서 VIDEO.md 또는 동영상을 찾지 못했습니다. 영상이 들어 있는 폴더를 선택하세요.';
- const video=/\.(mp4|mov|m4v|webm)$/i,image=/\.(png|jpe?g|webp)$/i;
+ const video=/\.(mp4|mov|m4v|webm|mkv)$/i,image=/\.(png|jpe?g|webp)$/i;
  const show=text=>{status.textContent=text;status.hidden=false};
  const filesOf=entry=>new Promise((resolve,reject)=>entry.file(resolve,reject));
  async function children(directory){
@@ -15,7 +15,7 @@
    out.push(...batch.filter(item=>!item.name.startsWith('.')))
   }
  }
- // Enumerate the same project layouts as projects.py. Never recursively copy a folder.
+ // Limit traversal to recognized REA package directories and media types.
  async function collect(root){
   const found=new Map(),listing=new Map();
   const read=dir=>{
@@ -39,8 +39,19 @@
    const pkg=has(await at(dir,'package'),'VIDEO.md')?'package':has(await read(dir),'VIDEO.md')?'':null;
    if(pkg!==null){
     const base=path=>[pkg,path].filter(Boolean).join('/');
-    await include(dir,prefix,pkg,n=>n==='VIDEO.md'||video.test(n)||image.test(n));
+    await include(dir,prefix,pkg,n=>n==='VIDEO.md'||n==='breakdown.json'||video.test(n)||image.test(n)||
+      /^(?:report(?:_[a-z-]+)?\.(?:html|md|pdf)|(?:review_answers|review_tasks|progress|completion)\.json|(?:metadata|analysis|timeline|storyboard|manifest|survey|summary|intent|remake_brief|recipe_options)\.(?:json|md)|README\.md|transcript\.(?:vtt|srt|txt))$/i.test(n));
+    async function artifacts(rel,depth=1){
+     for(const e of await at(dir,rel)){
+      if(e.isDirectory&&depth<9)await artifacts(rel+'/'+e.name,depth+1);
+      if(e.isFile&&/\.(?:md|json|yaml|yml|vtt|srt|log|txt|csv|jsonl|png|jpe?g|webp|gif|mp3|wav|m4a|aac|flac|ogg|opus|mp4|mov|m4v|webm|html|pdf)$/i.test(e.name)){
+       found.set([prefix,rel,e.name].filter(Boolean).join('/'),e)
+      }
+     }
+    }
+    for(const path of ['video','shots','frames','survey','review','stems','sfx','moments','packaging','remake','audio','subtitles','transcript','materials','storyboard','captions','keyframes','assets'])await artifacts(base(path));
     for(const path of ['keyframes','in',base('remake/refs')])await include(dir,prefix,path,n=>image.test(n));
+    await include(dir,prefix,base('video'),n=>/^(content|cast|rhythm|sound|packaging|remake|moments)\.md$/.test(n));
     await include(dir,prefix,base('video/shots'),n=>/^\d+\.md$/.test(n));
     await include(dir,prefix,base('shots'),n=>/^shot_\d+_first\.jpg$/.test(n));
     await include(dir,prefix,base('remake'),n=>n==='intent.yaml');
@@ -69,7 +80,7 @@
   resetOptions();setRoot('');
   show(tr('폴더 확인 중…')+' '+directory.name);
   try{
-   const files=await collect(directory);
+   const files=directory.isFile?[[directory.name,await filesOf(directory)]]:await collect(directory);
    const header=new Blob([JSON.stringify({name:directory.name,files:files.map(([path,f])=>[path,f.size])})]);
    const payload=new Blob([header,...files.map(([,f])=>f)],{type:'application/octet-stream'});
    const result=await new Promise((resolve,reject)=>{
@@ -99,9 +110,10 @@
   zone.onclick=()=>$('pickRoot').click();
   for(const type of ['dragover','drop'])document.addEventListener(type,e=>e.preventDefault());
   window.reaDrag=(state,paths=[])=>{
+    if(state==='drop')AgentControl.pause();
    modal.classList.toggle('receiving',state==='enter'&&active()&&!busy);
-   if(state!=='drop'||!active()||busy)return;
-   if(!modal.open)$('openFolder').click();
+   if(state!=='drop'||!active()||busy||pickingPath)return;
+   if(!modal.open)showFolderOptions();
    resetOptions();setRoot('');
    if(paths.length!==1){folderMessage(tr(one));return}
    if(!paths[0]){folderMessage(tr(invalid));return}
@@ -136,7 +148,7 @@
   if(items.length!==1){folderMessage(tr(one));return}
   const entry=items[0].webkitGetAsEntry?.();
   if(!entry){folderMessage(tr(invalid));return}
-  if(!entry.isDirectory){folderMessage(tr(one));return}
+  if(!entry.isDirectory&&!(entry.isFile&&video.test(entry.name))){folderMessage(tr(one));return}
   folderAction(()=>importDirectory(entry))
  })
 })();

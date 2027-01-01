@@ -1,24 +1,106 @@
-# <img src="i18n/assets/mark.svg" width="34" height="34" alt=""> rea-video-gui 0.2
+# <img src="i18n/assets/mark.svg" width="34" height="34" alt=""> rea-video-gui 0.4.8
 
 **English** · [简体中文](i18n/README_zh.md) · [Русский](i18n/README_ru.md) · [日本語](i18n/README_ja.md) · [한국어](i18n/README_ko.md) · [Español](i18n/README_es.md) · [Português](i18n/README_pt.md) · [Français](i18n/README_fr.md) · [Deutsch](i18n/README_de.md) · [Tiếng Việt](i18n/README_vi.md) · [বাংলা](i18n/README_bn.md) · [Türkçe](i18n/README_tr.md)
+
+### 0.4.8 · Quick actions `⌘K / Ctrl+K`
+
+Open **☰** for settings, cast, advanced production and history. Choose a layer on the left, mark the video with the tools below it and write instructions in Properties on the right. Use **Text request** for changes that need no drawing. Use **Done** to apply and leave the sketch. **••• → Discard changes** reverts edits since the last apply. [Design notes in Korean](DESIGN.md)
+
+**Save version** `⌘S / Ctrl+S` · ☑ **Agent request** → `request.json` · **Requests & results**
+
+**Select range** · Bulk selection adds layers matching the current video. Check other sources individually and confirm them before copying. Reopen the same request to compare its returned candidate.
+
+New marks and edited layers are checked automatically. Layers you uncheck stay excluded. **Select this sketch** covers the open sketch. **Select range** covers matching sketches in the range. When starting a separate sketch, check any earlier layers you want to send again.
+
+## 0.4.8 · Remake with a desktop assistant
+
+### Editing a sketch
+
+**Click a card to edit it. Use checkboxes to choose what to copy.** Opening a card keeps the other checkmarks. The arrows beside its name undo and redo changes to that item. Only the instruction is shared with the agent. The title stays in the editor.
+
+1. Drag a range on the filmstrip. Point to the target, paint a mask or draw a motion arrow. Write the instruction on the right.
+2. Use ◫ on a card to compare the original and current frame. Use ◩ to check the mask. Switching a sketch to a different video keeps its coordinates. Check all marks before copying.
+3. Choose **Agent request** to check the range and instructions without saving. **Prepare edits** saves pending changes if needed and builds the request. Check the images. Expand the copy preview to edit the prompt, then copy and paste it into the desktop client. You can inspect other tabs and menus without applying the sketch or losing your notes and strokes. Choose **••• → Apply** to update the working copy without exporting a version. Open **▾ Copy options** beside **Agent request** to review all items or copy directly.
+
+- Press **V** and click a stroke. Drag it to move it, or press **Delete** or **Backspace** while the dashed outline is visible to remove that stroke. The trash icon removes the whole edit on its row. Choose Undo or press **⌘Z / Ctrl+Z** to restore it.
+- Press **B** for the pen or **E** for the eraser. Set the edit type on the right and press **Enter** to edit instructions in place. **↗** opens a floating editor. **◐** dims other edits.
+- Use **Advanced tools** below the canvas to open the right panel. Pinned tools use two rows of icons. Open **Tool settings** for tracking and onion skinning. Use **Layer settings** on the right for groups, direction and frame assignment. The top **•••** menu contains **Delete entire sketch**.
+
+### Compare versions and revise a shot
+
+Choose **Advanced → Recipes → Compare versions**. Place the source or previous edit on the left and the version to review on the right. Play both together, inspect differences in mid-shot frames, or pick **Sketch this shot**. **Transfer a copy** opens an existing drawing on the new base for alignment review while keeping the original.
+
+- In **Analysis & translation**, select shots, copy the request to a desktop assistant and refresh after the assistant writes the result. Cached shots are skipped by default.
+- In **Approved rules**, review observations separately from instructions. Approve only the fields needed for a series, episode or shot. Series references can be reused on this computer.
+- Select **?** for the six-step guide. The editor does not call external analysis or translation APIs.
+
+### Compare and apply selected regions
+
+Save a request, choose **Copy result template**, and send it to a desktop assistant. Open the returned [results.json folder](AGENTS.md#results) in **Review → Results folder**. Check the rows and import candidates without applying them. The original single-file workflow remains available.
+
+Compare three synchronized views, export a silent before/after MP4, or audition audio independently. In **Review masks**, mark the edit, save anchor frames, and optionally interpolate within a shot. Inspect the result before approving. Anchors guide position and shape. Occlusions and cuts need manual correction. The checker flags RGB changes above 18 levels, mask area jumps over 35%, and center shifts over 7% of a frame dimension. Compression can trigger warnings. Original protection masks always win. A missing mask blocks composition until corrected.
+
+Use the timeline filter to step through pending, rejected or flagged requests. To retry one element, select the unit, item and new sketches and enter a review note. Restore the previous version from approval history. Copying layers to a different shot creates a draft for manual placement.
+
+
+### From a sketch to a reviewed keyframe
+
+1. Mark the object with **Replace**. Enter “cracker” in **Replace what** and “shampoo foam” in **Replace with**. Add any constraints in the instruction field.
+2. Select the layers and click a preview to inspect the marks over the original frame. Missing details do not block copying. If the target or result is still unclear, the assistant asks one focused question and waits.
+3. Copy the selection prompt and send it to a desktop assistant with access to the local project. **Preferences → Agent instructions** lets you specify a preferred tool and Google AI plan. Uploads, generation and credit use still require separate approval.
+4. The app watches for one full-resolution still at `output/keyframe.png` beside the request. Compare the returned frame before approving or requesting another attempt. Video production is a separate step.
+
+Tracking starts on copy for the latest saved selection of up to 128 layers. Opening a preview or copying an older revision does not start a job. Copy your sketch again to upgrade an earlier request.
+
+**Desktop file picker** · On startup and via **Open folder**, use the system dialog. On macOS you can pick a project folder or a video together in one dialog. Windows and Linux default to folder selection. Choose **▾ → Start with video** for a video file. A specified project or successful automatic resume opens directly.
+
+Cancel at startup or use **▾** beside **Open folder** to reach recent projects, samples, drag and drop, manual paths and save location. Cancel while editing to return to the current project. The browser edition retains the built-in chooser.
+
+The agent chooses skills and methods by default. In **Preferences → Agent instructions**, you can assign skills per stage or add shared instructions. A selection or desktop job copies a short prompt and one local `request.json` path. This file describes references, scope, delivery and approval gates. Paste the prompt into a desktop assistant with access to that path. Copying starts no work.
+
+Open **Review analysis → Check files** to see review coverage and missing files. New jobs wait for `complete.json` after `VIDEO.md`. Review partial results before loading them or retry with a new job ID. Conditional files are shown separately.
+
+Use **Analysis → Explore analysis** to search reports, shots and media. HTML previews show text and tables. **Save analysis ZIP → Copy ZIP path** preserves original reports and supported files under `analysis-exports/`, excluding the source movie and executables. Each new job retains its own `workflow/jobs/<id>/package/`. Manually linked packages stay in place. Back them up before moving or deleting them.
+
+1. Choose **Start with video**, **Open project** or **Try sample**. Desktop drops reference the original. Browser drops create a local copy. **Desktop setup** checks the local Codex skills directory and FFmpeg.
+2. Prepare a source analysis. Copy the request, paste it into a desktop chat with access to both local paths and send it yourself. Return to this project or reopen it from **Recent projects**. Select **Review analysis** and then **Load analysis**. You can also link another analysis folder.
+3. In **Setup**, specify the goal, preservation rules and cast. Request a plan or go to production. Select a range and check the sketch marks to include, or describe a change in words.
+4. Prepare a keyframe request and repeat the clipboard handoff. Compare the result and approve the still before requesting the clip. **Jobs** lists earlier results and retries. A video approval replaces whole frames in the requested interval and preserves audio.
+5. **Export** renders and checks the current local edit. The app never sends a chat or calls a generation API. Check separate upload permissions and subscription costs in your desktop client.
+
+The app watches each request folder under `workflow/jobs/`. It detects files, not remote progress. See [Desktop return formats](AGENTS.md). Results are validated before use. Media candidates are limited to 150 MB. MKV sources stay in place and use a local MP4 preview.
+
 
 ## Change one shot and keep the rest of the cut intact.
 
 Open a video or a REA Video breakdown and mark a range on the timeline. Write shot directions for an AI agent or assemble footage and audio you already have. Local editing needs no account or API key.
 
-**[Download sample · ZIP](i18n/assets/sample/Sail.zip)**　·　[Watch the result · MP4](i18n/assets/sample/Sail-edit.mp4)　·　[User guide](i18n/guides/en.md)
+**[Download sample · ZIP](i18n/assets/sample/Sail.zip)**　·　[Watch the result · MP4](i18n/assets/sample/Sail-edit.mp4)　·　[User guide](i18n/guides/en.md)　·　[Roadmap (한국어)](ROADMAP.md)
 
 ![Original on the left, edit on the right. In this six-second clip, only the shot from 2 to 4 seconds changes to night.](i18n/assets/sail.gif)
 
 *Original on the left, edit on the right. In this six-second clip, only the shot from 2 to 4 seconds changes to night.*
 
+**⚙ Preferences** · macOS `⌘,` · Windows / Linux `Ctrl+,` · General · Display language · Keyboard shortcuts · Sketch · Timeline · Agent instructions
+
+**0.4.8** · The project opens on one sketch canvas. Drag a range on the filmstrip. **D** selects the pen and **Esc** releases the tool without losing strokes. Click a card to resume a layer. Apply or copy selected edits and keep drawing on that layer. **Discard changes** reverts only changes since the last Apply. Expand Multitrack for the full timeline.
+
+Select a generation unit on the G track to inspect the REA analysis. Choose a model and a recipe in Production, then review the edits in Dry Run. Set first and last images separately in Frames.
+
+`plan.json` · `gemini/index.html` · `.video-capsule.zip`
+
+**[Local control](AGENTS.md)** · Enable control → Copy session ID  
+An agent on this computer can read frames and edit status in this project, edit sketches and save changes. Manual input pauses automation. Switching projects or 15 minutes without requests ends the session.
+
+**0.4.8** · Open **Requests & results** to group layers from several frames or write a text-only request. Import selected plan items, compare a candidate with the source and current edit, then approve, reject or restore a decision. [rea.plan/1 · JSON](i18n/assets/sample/review-plan.json)
+
 ## Install and launch
 
-Download the archive for your system from [GitHub Releases](https://github.com/foldablezombie/rea-video-gui/releases/tag/v0.2). Extract it completely and keep the launcher with its folders. Install [FFmpeg](https://ffmpeg.org/download.html) with FFprobe and make both commands available on your PATH.
+Download the archive for your system from [GitHub Releases](https://github.com/foldablezombie/rea-video-gui/releases). Extract it completely and keep the launcher with its folders. Install [FFmpeg](https://ffmpeg.org/download.html) with FFprobe and make both commands available on your PATH.
 
-- **macOS · Apple Silicon**　`rea-video-gui-0.2-macos-arm64.zip` → `rea-video-gui.app`
-- **Windows x64 · WebView2**　`rea-video-gui-0.2-windows-x64.zip` → `rea-video-gui.exe`
-- **Linux x64 · glibc · WebKitGTK 4.1 · GStreamer**　`rea-video-gui-0.2-linux-x64.tar.gz` → `./rea-video-gui`
+- **macOS · Apple Silicon**　`rea-video-gui-0.4.8-macos-arm64.zip` → `rea-video-gui.app`
+- **Windows x64 · WebView2**　`rea-video-gui-0.4.8-windows-x64.zip` → `rea-video-gui.exe`
+- **Linux x64 · glibc · WebKitGTK 4.1 · GStreamer**　`rea-video-gui-0.4.8-linux-x64.tar.gz` → `./rea-video-gui`
 
 ## Quick start · Turn the second shot into a night scene
 
@@ -26,8 +108,8 @@ Download the archive for your system from [GitHub Releases](https://github.com/f
 2. Select **02 Open water** on the left. In `Scene`, fill in `Props` and `Action` as shown below.
    - **P1** · Crescent moon and stars
    - **M1** · Keep the boat on course. Change only the middle shot to night.
-3. Choose `Media` → `Replace video` and select `Night.mp4` from the ZIP. Use `Compare` to check that the boat stays in position across both views.
-4. Click `Save handoff` to save the directions. To make an MP4, choose `Media` → `Render & check`.
+3. Choose `Replace video/audio` → `Replace video` and select `Night.mp4` from the ZIP. Use `Compare` to check that the boat stays in position across both views.
+4. Click `Save version` to save the directions. To make an MP4, choose `Replace video/audio` → `Render & check`.
 
 ![Editor comparing the original and replacement above the prop and action tracks at 2–4 seconds](i18n/assets/editor-en.png)
 
@@ -41,7 +123,7 @@ The edit replaces frames 48–95 of 144. Both streams run for six seconds and de
 | --- | --- |
 | Recast the lead throughout | Add both names and a reference image in `Cast` to request the swap. |
 | Direct one action | Describe props on P1 and motion on M1. Review keyframes on K1. |
-| Replace audio only | Attach sound in `Media` and adjust the range volume on A1. |
+| Replace audio only | Attach sound in `Replace video/audio` and adjust the range volume on A1. |
 
 ## Hand off to an AI agent
 
@@ -56,6 +138,31 @@ After saving, choose `History` → `Copy agent request`. Send the copied path wi
 
 > Read HANDOFF.md and the matching edit.json. Summarize the changes to shot two. Preserve the original and show both joins and any unreviewed keyframes first. Wait for my approval before uploading files or starting paid generation.
 
+### Specify what a sketch means
+
+For a replacement, addition or removal, open the instruction editor. Under **Sketch meaning**, choose **Edit painted area only** for a mask, **Point to target** to identify a subject, or **Guide for new shape** for an outline. Earlier sketches retain their painted masks. Pointer and shape guides never become mask pixels.
+
+Check the copy preview for analysis coverage and missing directions. Within the selected range, an explicit change overrides conflicting general keep rules. Protection masks and approval gates still apply. New requests link matching shot notes, frame images, camera and action details, and timed dialogue when available.
+
+### Send only the sketch changes
+
+**History → Changes → version → Sketch → Custom request**
+
+Edit **Custom request**, check **Clipboard preview**, then choose **Copy change request**. The app copies the standard request, your text and the file path together. It remembers the text locally for each project and stage.
+
+```text
+{project} · {stage} · {units}
+Apply only the revised sketch ranges. Keep the style and characters intact. Show the revised keyframes first and wait for my approval before uploading to Google Flow or generating video.
+```
+
+### Give directions in plain language without a sketch
+
+Give the agent an accessible project path. Specify the time range, action, what to keep and what to show first.
+
+```text
+In Remake257, replace the crackers with shampoo foam from 20 to 29 seconds. Have the puppy work up a lather and Maru massage the cat’s scalp. Keep the style, cast, framing and other footage intact. Show the keyframes first and wait for my approval before uploading or generating video.
+```
+
 **Sample exports**　[HANDOFF.md](i18n/assets/sample/en/HANDOFF.md) · [edit.json](i18n/assets/sample/en/edit.json) · [remake/intent.yaml](i18n/assets/sample/en/remake/intent.yaml)
 
 Paths have been simplified. Use your own saved files for production.
@@ -68,7 +175,7 @@ Text and keyframes are production notes. The app never generates footage or uplo
 
 ### Does dropping a folder make a copy?
 
-The 0.2 desktop app opens the original. Browser drops copy files to `imports/`. In a browser, use `Browse…` to open the original.
+The 0.4.8 desktop app opens the original. Browser drops copy files to `imports/`. In a browser, use `Browse…` to open the original.
 
 ### How do I resume an edit?
 
@@ -86,4 +193,4 @@ Run the launcher with `--self-test`. When reporting a problem, include your OS, 
 
 **[Shortcuts, storage and builds](i18n/guides/en.md)** · [Third-party components](THIRD_PARTY.md)
 
-`Save handoff`　`Ctrl+S` / `⌘S`　 ·　 CLI　`--lang en` · `--project` · `--self-test` · `--no-browser`
+`Save version`　`Ctrl+S` / `⌘S`　 ·　 CLI　`--lang en` · `--project` · `--self-test` · `--no-browser`

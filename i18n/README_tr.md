@@ -1,8 +1,22 @@
-# <img src="assets/mark.svg" width="34" height="34" alt=""> rea-video-gui 0.2
+# <img src="assets/mark.svg" width="34" height="34" alt=""> rea-video-gui 0.4.8
 
 [English](../README.md) · [简体中文](README_zh.md) · [Русский](README_ru.md) · [日本語](README_ja.md) · [한국어](README_ko.md) · [Español](README_es.md) · [Português](README_pt.md) · [Français](README_fr.md) · [Deutsch](README_de.md) · [Tiếng Việt](README_vi.md) · [বাংলা](README_bn.md) · **Türkçe**
 
+### 0.4.8 · Hızlı işlemler `⌘K / Ctrl+K`
+
+Ayarlar, oyuncular, gelişmiş yapım ve geçmiş için **☰** menüsünü açın. Soldan bir katman seçin, videonun altındaki araçlarla işaretleyin ve talimatı sağa yazın. Uygulamak veya iptal etmek için **•••** menüsünü açın.
+
+**Sürümü kaydet** `⌘S / Ctrl+S` · ☑ **Aracı isteği** → `request.json` · **İstekler ve sonuçlar**
+
+**Tüm aralık** · Toplu seçim geçerli videoyla eşleşen katmanları ekler. Diğer videoların katmanlarını tek tek seçip kopyalamadan önce onaylayın. Gelen sonucu karşılaştırmak için aynı isteği yeniden açın.
+
 ## Tek bir planı değiştirin, kurgunun ritmini koruyun.
+
+Başlangıçta ve klasör açarken sistemin seçim penceresi açılır. Mac’te video ve klasörleri aynı pencereden seçebilirsiniz. Video seçmek, son projelere erişmek, klasör sürüklemek veya kayıt konumunu ayarlamak için başlangıçta iptal edin ya da **▾** düğmesine tıklayın.
+
+Varsayılan olarak becerileri ve yöntemi aracı seçer. Ayarlarda her aşama için beceri atayabilirsiniz. Kısmi düzenleme ve üretim isteklerinde kısa bir talimat ile kapsam, kaynak ve onay koşullarını içeren `request.json` dosyasının yolu kopyalanır.
+
+İsteği masaüstü uygulamasında çalıştırın. `$rea-video` kaynağın tamamını analiz edip inceler. `$capsule-cinema` bu sonuçları kullanır. `complete.json` geldiğinde Analiz bölümünden raporları ve eksik dosyaları kontrol edip ZIP dosyasını kaydedin.
 
 Bir videoyu veya REA Video analizini açıp zaman çizelgesinde bir aralık seçin. Yapay zekâ ajanı için yönetmenlik talimatları yazın ya da elinizdeki görüntü ve sesleri birleştirin. Yerel kurgu için hesap veya API anahtarı gerekmez.
 
@@ -12,13 +26,26 @@ Bir videoyu veya REA Video analizini açıp zaman çizelgesinde bir aralık seç
 
 *Solda özgün video, sağda kurgu var. Altı saniyelik yolculuğun yalnızca 2 ile 4. saniyeler arasındaki bölümü gece geçiyor.*
 
+**⚙ Tercihler** · macOS `⌘,` · Windows / Linux `Ctrl+,` · Genel · Arayüz dili · Klavye kısayolları · Eskiz · Zaman çizelgesi · Aracı talimatları
+
+**0.4.8** · Proje tek bir çizim alanında açılır. Film şeridinde sürükleyerek aralığı seçin. **D** kalemi seçer, **Esc** çizgileri silmeden aracı bırakır. Katmana dönmek için karta tıklayın. Seçilen değişiklikleri uyguladıktan veya kopyaladıktan sonra çizmeye devam edebilirsiniz. İptal yalnızca son uygulamadan sonraki değişiklikleri siler.
+
+REA analizini görmek için G kanalında bir birim seçin. Yapım bölümünde modeli ve tarifi belirleyip Dry Run ile değişiklikleri denetleyin. İlk ve son kareleri ayrı ayrı ayarlayın.
+
+`plan.json` · `gemini/index.html` · `.video-capsule.zip`
+
+**[Yerel denetim](../AGENTS.md)** · Etkinleştir → Oturum kimliğini kopyala  
+Bu bilgisayardaki bir ajan geçerli projenin karelerini ve düzenleme durumunu okuyabilir, eskizleri düzenleyip kaydedebilir. Elle müdahale otomasyonu duraklatır. Proje değiştiğinde veya 15 dakika istek gelmediğinde oturum sona erer.
+
+**0.4.8** · **İstekler ve sonuçlar** bölümünde farklı karelerdeki katmanları birleştirin veya yalnızca metin girin. Seçili plan öğelerini içe aktarın, sonuçları karşılaştırıp onaylayın ya da reddedin. Önceki durumu geçmişten geri yükleyin. [rea.plan/1 · JSON](assets/sample/review-plan.json)
+
 ## Kurulum ve başlatma
 
-[GitHub Releases](https://github.com/foldablezombie/rea-video-gui/releases/tag/v0.2) üzerinden sisteminize uygun arşivi indirin. Tamamını çıkarın ve çalıştırma dosyasını klasörlerle birlikte tutun. [FFmpeg](https://ffmpeg.org/download.html) ile FFprobe’u kurun ve her iki komutu da PATH’e ekleyin.
+[GitHub Releases](https://github.com/foldablezombie/rea-video-gui/releases) üzerinden sisteminize uygun arşivi indirin. Tamamını çıkarın ve çalıştırma dosyasını klasörlerle birlikte tutun. [FFmpeg](https://ffmpeg.org/download.html) ile FFprobe’u kurun ve her iki komutu da PATH’e ekleyin.
 
-- **macOS · Apple Silicon**　`rea-video-gui-0.2-macos-arm64.zip` → `rea-video-gui.app`
-- **Windows x64 · WebView2**　`rea-video-gui-0.2-windows-x64.zip` → `rea-video-gui.exe`
-- **Linux x64 · glibc · WebKitGTK 4.1 · GStreamer**　`rea-video-gui-0.2-linux-x64.tar.gz` → `./rea-video-gui`
+- **macOS · Apple Silicon**　`rea-video-gui-0.4.8-macos-arm64.zip` → `rea-video-gui.app`
+- **Windows x64 · WebView2**　`rea-video-gui-0.4.8-windows-x64.zip` → `rea-video-gui.exe`
+- **Linux x64 · glibc · WebKitGTK 4.1 · GStreamer**　`rea-video-gui-0.4.8-linux-x64.tar.gz` → `./rea-video-gui`
 
 ## Hızlı başlangıç · İkinci planı gece sahnesine çevirin
 
@@ -26,8 +53,8 @@ Bir videoyu veya REA Video analizini açıp zaman çizelgesinde bir aralık seç
 2. Soldan **02 Open water** planını seçin. `Sahne` sekmesinde `Aksesuar` ve `Hareket` alanlarını aşağıdaki gibi doldurun.
    - **P1** · Hilal ve yıldızlar
    - **M1** · Teknenin rotasını koru. Sadece ortadaki planı geceye çevir.
-3. `Medya` → `Videoyu değiştir` ile arşivdeki `Night.mp4` dosyasını seçin. `Karşılaştır` görünümünde teknenin iki görüntüde de aynı konumda olduğunu kontrol edin.
-4. Talimatları kaydetmek için `Talimatı kaydet` düğmesine basın. MP4 çıktısı için `Medya` → `Oluştur ve denetle` yolunu izleyin.
+3. `Video/ses değiştir` → `Videoyu değiştir` ile arşivdeki `Night.mp4` dosyasını seçin. `Karşılaştır` görünümünde teknenin iki görüntüde de aynı konumda olduğunu kontrol edin.
+4. Talimatları kaydetmek için `Sürümü kaydet` düğmesine basın. MP4 çıktısı için `Video/ses değiştir` → `Oluştur ve denetle` yolunu izleyin.
 
 ![Özgün görüntü ve gece planının karşılaştırması ile 2–4 saniye arasındaki aksesuar ve hareket kanalları](assets/editor-tr.png)
 
@@ -41,7 +68,7 @@ Bir videoyu veya REA Video analizini açıp zaman çizelgesinde bir aralık seç
 | --- | --- |
 | Tüm videoda başrolü değiştirmek | `Kadro` bölümüne iki adı ve bir referans görseli ekleyerek değişiklik isteyin. |
 | Tek bir harekete yön vermek | Aksesuarları P1, hareketi M1 üzerine yazın. Anahtar kareleri K1 üzerinde inceleyin. |
-| Yalnızca sesi değiştirmek | `Medya` bölümünden ses ekleyin ve A1 üzerinde aralığın ses düzeyini ayarlayın. |
+| Yalnızca sesi değiştirmek | `Video/ses değiştir` bölümünden ses ekleyin ve A1 üzerinde aralığın ses düzeyini ayarlayın. |
 
 ## Yapay zekâ ajanına aktarma
 
@@ -56,6 +83,25 @@ Kaydettikten sonra `Geçmiş` → `Ajan isteğini kopyala` yolunu izleyin. Kopya
 
 > HANDOFF.md ile aynı sürümdeki edit.json dosyasını oku. İkinci plandaki değişiklikleri özetle. Özgün dosyayı koru ve önce iki geçişi ve incelenmemiş anahtar kareleri göster. Dosya yüklemeden veya ücretli üretimden önce onayımı bekle.
 
+### Yalnızca eskiz değişikliklerini gönderme
+
+**Geçmiş → Değişiklikler → sürüm → Eskiz → Özel istek**
+
+**Özel istek** alanını düzenleyin, **Kopya önizlemesi** ile kontrol edin ve **İsteği kopyala** düğmesine basın. Standart istek, metniniz ve dosya yolu birlikte kopyalanır. Metin her proje ve aşama için yerel olarak saklanır.
+
+```text
+{project} · {stage} · {units}
+Yalnızca değiştirilen eskizlerin kapsadığı bölümleri düzenle. Çizim tarzını ve karakterleri koru. Önce ana kareleri göster. Google Flow’a yüklemeden veya video üretmeden önce onayımı bekle.
+```
+
+### Eskiz çizmeden yazılı talimat verme
+
+Ajanın erişebileceği proje yolunu, zaman aralığını, eylemi, nelerin korunacağını ve önce neyi görmek istediğinizi belirtin.
+
+```text
+Remake257 projesinde 20 ile 29. saniyeler arasında bisküvileri şampuan köpüğüyle değiştir. Yavru köpek köpük hazırlasın, Maru da kedinin başına masaj yapsın. Çizim tarzını, karakterleri, kadrajı ve diğer sahneleri koru. Önce ana kareleri göster. Yükleme veya video üretimi için onayımı bekle.
+```
+
 **Örnek çıktılar**　[HANDOFF.md](assets/sample/tr/HANDOFF.md) · [edit.json](assets/sample/tr/edit.json) · [remake/intent.yaml](assets/sample/tr/remake/intent.yaml)
 
 Dosya yolları kısaltılmıştır. Üretimde kendi kaydettiğiniz dosyaları kullanın.
@@ -68,7 +114,7 @@ Metin ve anahtar kareler üretim talimatı olarak kaydedilir. Uygulama video ür
 
 ### Klasörü sürükleyince kopya oluşur mu?
 
-0.2 masaüstü uygulaması özgün klasörü açar. Tarayıcı bırakılan dosyaları `imports/` içine kopyalar. Özgün klasör için `Göz at…` düğmesini kullanın.
+0.4.8 masaüstü uygulaması özgün klasörü açar. Tarayıcı bırakılan dosyaları `imports/` içine kopyalar. Özgün klasör için `Göz at…` düğmesini kullanın.
 
 ### Kurguya nasıl devam ederim?
 
@@ -86,4 +132,4 @@ Başlatıcıyı `--self-test` ile çalıştırın. Hata bildirirken sistemi, sü
 
 **[Kısayollar, depolama ve derleme](guides/tr.md)** · [Üçüncü taraf bileşenler](../THIRD_PARTY.md)
 
-`Talimatı kaydet`　`Ctrl+S` / `⌘S`　 ·　 CLI　`--lang tr` · `--project` · `--self-test` · `--no-browser`
+`Sürümü kaydet`　`Ctrl+S` / `⌘S`　 ·　 CLI　`--lang tr` · `--project` · `--self-test` · `--no-browser`

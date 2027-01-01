@@ -16,3 +16,7 @@ Local test builds produced by `packaging/build.py` bundle the two media programs
 The media executables are invoked as separate processes. Run each executable with `-version`, `-buildconf` or `-L` for its build flags, enabled libraries and license. The binaries are in `bin` under the bundle root or macOS Contents/Resources. This project includes copies of the [FFmpeg license documents](https://github.com/FFmpeg/FFmpeg/tree/n4.4) in `licenses` (source tree `packaging/licenses`). See [FFmpeg source releases](https://ffmpeg.org/releases/) and [x264 source](https://code.videolan.org/videolan/x264).
 
 These local builds are for testing. Before redistributing a binary bundle, check the exact licenses for that build and supply corresponding source code, patches, build scripts and notices as required. This source archive contains the editor and its packaging code. It does not include the complete source trees of the third-party binaries.
+
+## Local planning data in 0.2.1
+
+The model capability subset in `app/models.json` was extracted and reformatted from [rea-video](https://github.com/JuneYaooo/rea-video) (3e83a386, copyright 2026 JuneYaooo). The preset skeleton in `app/preset.json` was generated with [Capsule Cinema](https://github.com/JuneYaooo/capsule-cinema) 2.0.0 and serialized for offline editing. Both projects use Apache-2.0. See the bundled REA-NOTICE.txt and REA-Capsule-Apache-2.0.txt under licenses (packaging/licenses in source).

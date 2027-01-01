@@ -1,0 +1,489 @@
+#skHeader{flex:1;min-width:0;padding:0;gap:6px}
+#skHeader button{flex:none}
+#skHeader #skBase{width:0;min-width:64px}
+#skSaved{max-width:13vw;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#skInspector{height:100%;min-height:0}
+#skInspector details>*:not(summary){margin-top:8px}
+#skInspector details summary{color:#bbcad5}
+#stage:is([data-mode=out],[data-mode=src],[data-mode=pair]) .screen{cursor:crosshair;touch-action:none}
+#skPaper{padding:0}
+#monitor .skView,#monitor #rmOptions{flex:none;min-height:37px;gap:5px;background:#1b2026;padding:4px 8px}
+#monitor .skView button,.skBottom button{padding:4px 6px;font-size:11px}
+#monitor #skBottom{padding:4px 8px}
+#monitor #skBottom input{width:68px;margin:0;font-size:11px;padding:4px}
+#monitor #skBottom .row{flex-wrap:wrap;gap:4px}
+#skHint{margin:3px 0 0;max-height:30px;overflow:auto;font-size:11px}
+#scroll{overflow-anchor:none}
+#board .ruler .ghost{top:0;bottom:0;background:#6df4d939;border:1px solid var(--mint)}
+/* The toolbar has its own grid column. No controls cover the video. */
+#rmRail{display:flex;align-items:center;justify-content:center;gap:3px;background:#191e24;padding:3px}
+#rmQuick{display:flex;min-width:0;overflow:auto;gap:2px}
+#rmQuick kbd{display:none}
+#rmQuick button,#rmAdvanced{padding:5px 7px;gap:4px;font-size:11px;flex:none;min-height:28px}
+#rmQuick button.on{background:#303c45;box-shadow:inset 0 -2px var(--swatch)}
+#rmAdvanced{color:#d3dde6}
+#monitor{container-type:inline-size}
+#rmExtra{background:#202630;border:1px solid #4b535d;border-radius:9px;padding:7px}
+#rmExtra #skTools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding:4px 0;gap:2px;max-height:29vh}
+#rmExtra #skTools button{margin:0}
+#rmOnion{flex-wrap:wrap;padding:6px;font-size:11px}
+#rmOnion label{display:flex;align-items:center;gap:4px}
+#rmOnion #skStep{width:52px}
+#rmOnion input{margin:0}
+#rmInlineCopy{flex:none;color:var(--mint);background:#284844}
+#rmCount{font:600 11px var(--mono)}
+#skInspector #rmItems{flex:none}
+#rmScope{width:0;flex:1}
+#rmOptions #skColor{padding:0}
+#rmRail #rmQuick button{min-width:28px}
+#rmRail #rmQuick button span{flex:auto}
+#rmRail #rmAdvanced{flex:none}
+@container (max-width:620px){#rmQuick button span{display:none}#rmQuick button{padding:6px 9px}}
+@container (max-width:370px){#rmQuick button,#rmAdvanced{padding:5px}}
+@media(max-width:1150px){#skBottom b,#skSaved{display:none}}
+#skTitle,#rmStatus,#rmNumber{color:var(--mint)}
+#rmQuick b,.rmRow b,.rmLane b{color:var(--swatch,var(--tone));font:600 15px var(--mono)}
+#rmQuick button:not(.on){background:none}
+#rmQuick button:hover,#rmAdvanced:hover{background:#303943}
+#rmScreens{display:flex;min-height:0;min-width:0}
+#rmScreens>div{flex:1;min-width:0;position:relative}
+#rmSource{background:#101115;border-right:2px solid #415058}
+#rmOriginal{width:100%;height:100%;object-fit:contain}
+#rmCaption{position:absolute;left:9px;top:7px;background:#181c22e8;padding:4px;border-radius:4px}
+#rmPins,#rmBrush{position:absolute;inset:0;pointer-events:none;z-index:3}
+#rmPins button{position:absolute;pointer-events:auto;width:20px;height:20px;padding:0;background:#171f29;border:2px solid var(--swatch);color:white;transform:translate(-50%,-50%);touch-action:none;cursor:grab;border-radius:50%;font:600 10px var(--mono)}
+#rmBrush{border-radius:50%;transform:translate(-50%,-50%);border:1.5px solid white;box-shadow:0 0 0 1px #101219bb;z-index:4}
+#rmBubble{position:fixed;width:256px;padding:10px;z-index:40;border:1px solid #566572;background:#20262efc;box-shadow:0 10px 30px #0007;border-radius:10px}
+
+#rmBubble textarea{margin:6px 0}
+#rmBubble input,#rmBubble textarea,#rmBubble select,#rmTrack input,#skPreserve input:not([type=checkbox]),#skPreserve select{font-size:12px;padding:6px}
+#rmItems{display:grid;gap:6px;min-width:0}
+#rmList,#rmItems>.row{min-width:0}
+#rmList button.grow{overflow:hidden}
+#rmItems button,#rmTrack button,#rmDrop button,#skPreserve button{padding:5px 6px;font-size:11.5px;white-space:normal}
+#rmList{max-height:clamp(90px,19vh,240px);overflow:auto}
+.rmRow{display:flex;gap:4px;align-items:center;border-left:3px solid var(--swatch);padding:3px 5px;background:#15191e;margin-bottom:3px;border-radius:5px}
+.rmRow.on{background:#293d3f}
+.rmRow input{accent-color:var(--mint)}
+.rmRow button.grow{background:transparent;text-align:left;justify-content:start}
+.rmRow b{font-size:12px}
+.rmRow strong,.rmRow small,.rmTitle{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rmRow small{font:10px var(--mono);margin-top:3px}
+#rmWarnings{color:#ffd08d;white-space:normal}
+#rmWarnings:empty{display:none}
+#rmTrack label{flex:1;min-width:0}
+#rmTrack input{margin:0}
+#rmDrop{display:flex;border:1px dashed #52626c;padding:4px;gap:6px;align-items:center;border-radius:6px}
+#rmDrop button{background:none;color:#b3c7d6}
+#rmDrop.on{border-color:var(--mint)}
+#rmThumb{width:44px;height:36px;object-fit:contain}
+#skPreserve .row{margin-top:8px}
+.rmLane .laneHead{cursor:pointer;gap:7px}
+.rmLane .edge{width:8px;background:#fff3}
+.rmLane .fixed,.drawing .rail .block:not(.rmLane .block){cursor:pointer}
+#rmBar button{font-size:11px}
+.drawing .skBottom{padding:5px 10px}
+.drawing .skBottom input[type=number]{max-width:80px}
+.drawing #skHint:empty{display:none}
+#rmExtra #skTools{overflow:auto}
+
+.drawing .skBottom .row{gap:5px}
+.drawing #skInspector{padding:9px;gap:7px}
+@media(max-width:1040px){
+ #rmQuick kbd,#rmStatus,.drawing #skSaved{display:none}
+ #rmQuick button{font-size:11px}
+ .drawing #skBase{max-width:25%}
+ .drawing #skWorkspace .skView{flex-wrap:wrap}
+}
+
+/* Keep the inspector and the pin editor on the same fields. */
+#skWorkspace #rmOptions{background:#20252c;padding:5px 9px;border-block:1px solid #333943;gap:10px}
+#rmView,#rmNew,#rmTool,#skKind{font-size:11.5px;padding:5px 6px;width:auto;max-width:48%}
+#rmTool{width:112px}
+#rmOptions :is(#skNib,#skBrush){flex:1;min-width:105px;max-width:265px;padding:0;border:0;background:none}
+#rmOptions input[type=range]{min-width:28px;width:0;flex:1}
+#rmOptions output{min-width:25px;color:var(--mint);font:11px var(--mono)}
+#rmOptions #skColor{width:27px;height:24px}
+#rmOptions label{font-size:11px}
+#rmList,.rmRow,.rmRow button.grow,.rmRow button.grow span,.rmGroup b{min-width:0}
+#rmList .rmRow button.grow{justify-content:flex-start;padding-inline:4px}
+.rmRow button.grow span,.rmGroup b{overflow:hidden;text-overflow:ellipsis}
+.rmGroup{padding:4px 5px 4px 10px;background:#242d38;color:#b4cfe6;border-radius:4px;font-size:11px}
+#rmItems button.rmToggle{flex:none;background:transparent;color:#9dabb8;padding:3px}
+#rmItems button.rmToggle[aria-pressed=true]{color:var(--mint);background:#24423f}
+#rmItems button.rmToggle:hover{background:#3c4754}
+#rmList .rmRow input{flex:none;width:14px;height:14px;margin:0 3px}
+#rmList .rmRow .rmLabel{font-size:12px}
+#rmProps{border-top:1px solid var(--edge);padding-top:9px;gap:4px}
+#rmProps button{min-width:25px;padding:4px}
+#rmFields{display:grid;gap:6px}
+#rmFields #skKind{width:38%;flex:none}
+#rmFields textarea,#rmFields input{font-size:12px;padding:6px 7px}
+#rmDock:empty{display:none}
+#rmBubble{width:min(300px,90vw)}
+#rmBubble #rmFields textarea{margin:0 0 8px}
+#rmTrack .row{margin-top:4px}
+#skInspector #skDrop:hover{background:#773840}
+#skInspector #skHistory{max-width:65%;width:auto}
+#skInspector #skToolTitle{font-size:11px;color:var(--muted)}
+.skBottom b{font-size:11px;color:var(--muted)}
+#videoView,#rmView{width:118px;min-width:65px;font-size:11px;padding:5px}
+#canvasTools #mix{width:62px;margin:0}
+#monitor .skView{min-width:0;flex-shrink:1}
+#monitor #canvasTools{padding:0 2px}
+#monitor #skPaper #skCanvas{box-shadow:none}
+#rmList .rmRow img{background-size:contain;background-position:center;background-repeat:no-repeat}
+#monitor #skBottom{position:static}
+#monitor{position:relative}
+#monitor .skView :disabled{opacity:.32}
+@media(min-height:670px){
+ #monitor #rmRail #rmQuick button{flex-direction:column;gap:1px;min-height:46px}
+ #monitor #rmRail #rmQuick button span{display:block;font-size:10px;max-width:34px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+}
+#skInspector .row:has(#skHistory){order:12}
+#skInspector #skPreserve{order:4}
+#skInspector #skNote,#skInspector #skSlot{font-size:12px}
+#rmStatus:empty{display:none}
+#rulerTime{font-size:11px;color:var(--muted)}
+#foldTracks{white-space:normal;line-height:1.15;max-width:125px}
+@media(max-width:1150px){
+ .toolbar .row{gap:3px}
+ .toolbar button{font-size:11px;padding-inline:5px}
+ #foldTracks{max-width:82px}
+ #rmOptions #rmTool{width:88px}
+}
+
+.rmPinPref{font-size:11px;display:flex;align-items:center;gap:4px;padding:5px 0}
+.rmPinPref input{width:auto;accent-color:var(--mint)}
+
+#rmList input[type=checkbox],#skInspector .rmPinPref input{width:14px;height:14px;flex:none}
+#skInspector .rmPinPref input{margin:0}
+#rmProps button{flex:none}
+#skInspector #skGroup{font-size:12px}
+#skInspector #rmItems{min-height:0}
+#skLayout.advanced #rmQuick kbd{display:none}
+#skLayout.advanced #rmQuick button{padding-block:5px}
+#skWorkspace .skView button{flex:none}
+#skWorkspace #rmView{min-width:90px;flex-shrink:1}
+#skLayout .skBottom .row{flex-wrap:wrap}
+#skLayout .skBottom label{width:auto}
+#skLayout .skBottom label input[type=number]{width:72px}
+#skLayout .skBottom input[type=number]{padding:5px 6px}
+@media(max-width:1060px){
+ #skWorkspace #rmOptions{gap:6px}
+ #skWorkspace #rmOptions label{font-size:10px}
+ #rmOptions #skBrush{max-width:52%}
+ #rmOptions output{font-size:10px}
+}
+
+/* Sketch focus layout. The main timeline keeps its own height and scroll. */
+body.rmFocus{grid-template-rows:48px minmax(0,1fr) 0 122px}
+.rmFocus main{grid-template-columns:minmax(0,1fr) clamp(270px,22vw,344px);gap:3px}
+.rmFocus aside,.rmFocus #divider,.rmFocus #timeline footer{display:none}
+.rmFocus #timeline{grid-row:4;--unit:32px}
+.rmFocus .toolbar{min-height:37px;padding:4px 10px}
+#rmBar #rmLayout{color:var(--mint);background:#253e3e;font-weight:600}
+#rmLayout:before{content:'☷';font-size:14px}
+#rmLayout[aria-pressed=true]:before{content:'⛶'}
+.rmStrip .block{padding:0;cursor:crosshair;gap:5px;background:#22343a}
+.rmStrip .block span{font:11px var(--mono);color:#bacbd3}
+.rmStrip .block img{object-fit:cover;min-width:min(100%,75px)}
+.rmStrip .rail{cursor:crosshair}
+#monitor #rmRail{grid-area:rail;min-height:0;align-self:stretch;flex-direction:column;border-right:1px solid var(--edge);gap:5px;padding:5px}
+#monitor #rmQuick{flex-direction:column;max-height:100%;min-height:0;gap:4px;scrollbar-width:thin}
+#monitor #rmRail #rmQuick button,#monitor #rmAdvanced{width:36px;min-height:35px;justify-content:center;padding:3px}
+#monitor #rmRail #rmQuick button span{display:none}
+#monitor #rmQuick button.on{box-shadow:inset 3px 0 var(--swatch)}
+#monitor #rmQuick button b{font-size:19px}
+#monitor #rmQuick button:focus-visible{outline:2px solid var(--mint);outline-offset:-2px}
+#rmOptions #skBrush label{display:flex;gap:4px;align-items:center}
+#skInspector #rmExtra .rmPinPref input{width:14px;flex:none;margin:0;accent-color:var(--mint)}
+#rmExtra #rmOnion{padding:6px 0}
+#skInspector #rmOnion input[type=checkbox]{width:auto}
+#rmExtraClose{padding:2px 7px}
+#rmBrowse{flex:none;color:var(--mint);background:#293f41}
+#rmSources{width:min(800px,92vw)}
+#rmSourceGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(184px,1fr));gap:12px;margin-top:14px}
+#rmSourceGrid button{display:grid;gap:4px;min-width:0;text-align:left;white-space:normal;overflow-wrap:anywhere;border:1px solid #3c454f;justify-content:stretch}
+#rmSourceGrid button.on{border-color:var(--mint)}
+#rmSourceGrid img{width:100%;max-height:25vh;aspect-ratio:16/9;object-fit:contain;background:#101318;border-radius:5px}
+#rmList{max-height:clamp(122px,22vh,268px);padding-right:2px}
+#rmList .rmRow{border-radius:7px;background:#20262e;gap:3px;box-shadow:inset 0 0 0 1px #ffffff0d;padding:6px 3px}
+#rmList .rmRow.on{background:#253b3d;box-shadow:inset 0 0 0 1px #78e8d04d}
+#rmList .rmRow .rmPicture{padding:0;flex:none;overflow:hidden;border-radius:4px;background:#0c1116}
+.rmPicture canvas{display:block;width:clamp(47px,4.4vw,80px);height:37px;object-fit:contain}
+#rmList .rmPicture:hover{outline:1px solid var(--mint)}
+#rmList .rmRow button.grow{padding:0 2px;gap:4px;min-height:38px}
+#rmList .rmRow small{font:10px/1.25 var(--mono)}
+#rmList .rmRow .rmLabel{line-height:1.3}
+#rmList .rmRow .rmToggle{padding:2px}
+#rmList .rmRow .rmToggle svg{width:13px;height:13px}
+#rmWrite{background:#243435;color:var(--mint);min-height:30px}
+#rmWrite kbd{font-size:10px;color:#c8cec9;border:1px solid #526366;border-radius:4px;padding:1px 4px}
+#rmWrite:disabled{display:none}
+#rmLive{border:1px solid #354249;border-radius:6px;padding:8px;background:#171c21}
+#rmLive summary{color:#b6d9d3}
+#rmLive #rmText{max-height:14vh;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;color:#d6e3eb;user-select:text;font-family:inherit;font-size:11.5px;line-height:1.5}
+#rmPins button:active{cursor:grabbing}
+#rmPins button:hover{z-index:2;background:#253d48}
+#skInspector #rmDrop{flex-wrap:wrap}
+@container (max-width:755px){
+ .drawing #monitor #rmOptions #skNib,.drawing #monitor #rmOptions #skBrush{min-width:80px}
+ #rmView{max-width:92px}
+}
+@container (max-width:665px){
+ .drawing #monitor #rmOptions #skBrush label{font-size:0;gap:2px}
+ .drawing #monitor #rmOptions #skBrush{min-width:50px}
+ .drawing #skPlay span{display:none}
+}
+@media(max-width:1060px){
+ #rmBrowse span{display:none}
+ #skHeader #skTitle{display:none}
+}
+@media(min-height:650px){
+ .rmFocus #rmRail #rmQuick button{flex-direction:column;gap:1px;min-height:47px}
+ .rmFocus #rmRail #rmQuick button span{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:10px}
+}
+#rmRail button:focus-visible,#rmList button:focus-visible{outline:2px solid var(--mint);outline-offset:-2px}
+
+#monitor #rmQuick{overflow-x:hidden;overflow-y:auto}
+#monitor #rmRail #rmQuick button{flex-shrink:0}
+#rmBar{order:-1;flex:none}
+.rmFocus:not(.drawing) .toolbar>.row:first-child>:is(#split,#duplicate,#remove,#foldTracks,i){display:none}
+#partial{display:grid;gap:12px}
+#partial #skOpen{font-size:12px;color:var(--mint);background:#23413f}
+#partial #storyOpen{min-width:0}
+#partial #storyCount{color:var(--mint)}
+#drawTip{line-height:1.6;padding:14px 10px;border:1px dashed #405356;border-radius:7px}
+#rmList .rmRow img{width:48px;height:36px;object-fit:contain;border-radius:4px;background:#0d1115;flex:none}
+#panel:has(#partial:not([hidden])) #inspectorTitle{color:var(--mint)}
+#inspectTabs [data-tab=partial]{font-size:16px;color:var(--mint);flex:0 0 28px}
+#board .ruler .skMark{top:4px;z-index:4}
+@media(max-width:1150px){body:not(.rmFocus) .toolbar #focusText{display:none}}
+
+/* Media and paint share the same paper. A tool changes the brush, never the grid. */
+#monitor{
+ display:grid;grid-template-columns:48px minmax(0,1fr) auto;
+ grid-template-rows:40px 40px minmax(0,1fr) 46px;
+ grid-template-areas:'rail header header' 'rail tools tools' 'rail paper paper' 'rail player range'
+}
+#monitor #skHeader{grid-area:header;background:#1b2026;padding:4px 8px;overflow-x:auto;scrollbar-width:thin}
+#skHeader #base,#skHeader #skBase{max-width:none;min-width:84px;width:0;flex:1;font:12px var(--mono);padding:5px}
+#skHeader button{font-size:12px;padding:5px 7px}
+#canvasTools{grid-area:tools;background:#191e24;display:flex;align-items:center;justify-content:space-between;min-width:0;overflow:auto;scrollbar-width:thin}
+#canvasTools .modes{flex:1;padding:0}
+#monitor #canvasTools #rmOptions{flex:1;min-width:245px;overflow:hidden}
+#canvasTools .skView{flex:none}
+#monitor>#stage{grid-area:paper;display:block;min-height:0;min-width:0;overflow:hidden;outline:none}
+#monitor #skLayout,#monitor #skWorkspace,#monitor #rmScreens{width:100%;height:100%;min-width:0;min-height:0;outline:none}
+#monitor #skLayout,#monitor #skWorkspace{display:block}
+#mediaViewport{position:absolute;inset:0;display:flex;gap:3px;background:#0b0d10}
+body:not(.drawing) #skCanvas{position:absolute;pointer-events:none;background:none;box-shadow:none}
+#stage.neutral .screen{cursor:default}
+#monitor>.transport{grid-area:player;gap:4px;padding:0 8px;min-width:0;justify-content:space-between;overflow-x:auto;scrollbar-width:thin}
+#monitor>.transport .row{gap:3px}
+#monitor #skBottom{grid-area:range;align-self:center;background:none;border:0;max-width:100%;padding:0 7px}
+#monitor #skBottom>.row{flex-wrap:nowrap;gap:4px}
+#monitor #skBottom #skHint:not(:empty){position:absolute;bottom:49px;left:55px;background:#172528ed;pointer-events:none;max-width:80%;padding:4px 7px;border-radius:5px;z-index:5}
+#monitor #skBottom label{font-size:11px;white-space:nowrap}
+#panel #inspect:has(#partial:not([hidden])){padding:9px;overflow:auto}
+#panel #inspect:has(#partial:not([hidden]))>:is(.range,.quick,.between){display:none}
+#partial{min-width:0;gap:7px}
+#partial #skInspector{height:auto;overflow:visible;padding:0;min-width:0}
+#partial #rmItems{min-width:0}
+#partial .rmRow button.grow{flex:1;overflow:hidden}
+#partial .rmRow input[type=checkbox]{width:14px;flex:none}
+#partial #rmList{margin-top:2px}
+#partial #rmItems .row{min-width:0}
+#partial #rmNew{max-width:52%}
+#rmRail #rmAdvanced.on{background:#25433f}
+#monitor #rmRail{justify-content:flex-start;padding-top:8px}
+#rmRail #rmAdvanced{margin-top:auto}
+#skOpen{font-size:12px}
+body:not(.drawing) :is(#skUnit,#skBase,#skUndo,#skRedo,#rmView,#rmLock,#rmPinsToggle,#rmBar>:not(#rmLayout)),
+body:not(.drawing) #skInspector>:not(#rmItems),
+.drawing :is(#mediaViewport,#base,#resolution,#videoView,#mix,#loop,#mute),
+.drawing #timeline .toolbar>.row:first-child{display:none!important}
+body:not(.drawing) #skHeader #skSaved{display:none}
+.drawing #play.on{background:var(--mint);color:#121b1b}
+#monitor #skHeader #skApply:disabled{background:#324344;color:#abc0be;opacity:.75}
+#rmQuick button:focus-visible,#rmLayout:focus-visible{outline:1px solid var(--mint)}
+@container(max-width:820px){
+ #monitor #skBottom b,#monitor #duration,#monitor #resolution,#monitor #skSaved,#monitor #rmBrowse span{display:none}
+ #monitor .transport button{padding:4px}
+ #monitor #skHeader{gap:3px}
+ #monitor #skHeader button{padding:5px}
+}
+@container(max-width:640px){
+ #monitor #skHeader #skUnit,#monitor #skHeader #resolution{display:none}
+ #monitor .transport .row{gap:1px}
+ #monitor #skBottom input{width:59px}
+ #monitor #skBottom button{padding:3px}
+ #monitor .transport #clock{font-size:10px}
+ #monitor #canvasTools .skView{gap:2px;padding:3px}
+ #monitor .seg button{padding:4px}
+}
+@media(max-width:1210px){
+ body:not(.rmFocus) #monitor{grid-template-columns:44px minmax(0,1fr);grid-template-rows:38px 38px minmax(0,1fr) 38px 32px;
+ grid-template-areas:'rail header' 'rail tools' 'rail paper' 'rail player' 'rail range'}
+ body:not(.rmFocus) #monitor #skBottom{justify-self:center}
+}
+
+#panel>.rmCopyButtons button{font-size:11px;min-height:27px;white-space:normal;padding:4px 6px}
+#panel>.rmCopyButtons #rmSelected:disabled{background:#2f4244;color:#b2c9cc;opacity:.8}
+
+#skMeaningField:not([hidden]){display:flex;align-items:center;gap:6px;min-width:0;font-size:11px;color:var(--muted)}
+#skMeaningField span{flex:0 1 auto;max-width:42%}
+#skMeaningField select{min-width:0;flex:1;width:auto;padding:5px;font-size:12px}
+#rmBubble{max-height:90vh;overflow:auto}
+#itemContext{font-size:12px;line-height:1.5;margin:6px 0 9px;overflow-wrap:anywhere}
+
+/* The drawing rail owns its palette. Expanding it never reflows the inspector. */
+#monitor #rmRail{position:relative;z-index:12;overflow:visible}
+#rmDrawing{display:flex;flex-direction:column;gap:4px;min-height:0;overflow:auto;scrollbar-width:none}
+#rmDrawing button{width:36px;padding:4px 1px;min-height:36px;flex:none;flex-direction:column;gap:2px;color:#c2cedb;background:transparent}
+#rmDrawing button b{font:600 18px/1.05 var(--mono)}
+#rmDrawing button span{font-size:10px;max-width:34px;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+#rmDrawing button:hover,#rmDrawing button:focus-visible{background:#303943}
+#rmDrawing button.on{background:#21453e;color:var(--mint);box-shadow:inset 3px 0 var(--mint)}
+#monitor #rmRail #rmAdvanced{margin-top:2px}
+#monitor #rmExtra{position:absolute;left:calc(100% + 5px);bottom:5px;width:min(265px,44vw);max-height:calc(100% - 8px);overflow:auto;box-shadow:0 8px 28px #0008;padding:10px}
+#monitor #rmExtra #skTools{max-height:none;overflow:visible;margin:7px 0;border-block:1px solid var(--edge)}
+#rmExtra .rmPinPref{display:flex;align-items:center;gap:6px;padding:4px 0}
+#rmExtra .rmPinPref input,#rmExtra #rmOnion input[type=checkbox]{flex:none;width:14px;margin:0}
+#rmExtra #rmOnion{display:flex;flex-wrap:wrap}
+#rmExtra #rmOnion label{display:flex;align-items:center;gap:4px}
+#rmExtra #skStep{width:48px}
+#rmDetails .advancedOnly{display:block!important}
+#rmDetails #rmQuick{flex-wrap:wrap}
+#rmDetails #rmQuick button{padding:4px}
+#rmDetails #rmQuick kbd{display:none}
+#rmManage,#rmContext,#rmUndoNotice{position:fixed;z-index:1000;background:#222931;border:1px solid #49545e;border-radius:9px;box-shadow:0 9px 28px #0006;padding:5px;display:grid;gap:2px;min-width:172px}
+#rmManage button,#rmContext button{background:transparent;justify-content:flex-start;text-align:left;padding:9px 12px}
+#rmManage button:hover,#rmContext button:hover{background:#34414a}
+#rmManage button,#rmContext button:last-child{color:#ffaaa1}
+#rmUndoNotice{bottom:24px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:16px;padding:7px 8px 7px 16px}
+#rmRestore,#rmDim[aria-pressed=true]{color:var(--mint);background:#25433f}
+#rmNaming{width:min(355px,90vw)}
+#rmNaming input{width:100%;margin:10px 0}
+body:not(.drawing) #skManage{display:none}
+#partial #skInspector{gap:6px}
+#partial #rmList{max-height:clamp(90px,15vh,192px)}
+#partial #rmList .rmRow{padding:3px;gap:2px}
+#partial #rmList .rmRow button.grow{min-height:34px}
+#partial #rmList .rmPicture canvas{width:42px;height:30px;object-fit:contain}
+#partial #rmList .rmTrash{flex:none;padding:3px;color:#b3bec9;background:none}
+#partial #rmList .rmTrash:hover{color:#ffaaa1;background:#4e3235}
+#partial #rmList .rmTrash svg{width:15px;height:15px}
+#partial #rmList .rmLabel,#partial #rmList .rmRow small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%;display:block}
+#partial #rmList .rmRow small{font-size:9px}
+#partial #rmNew{max-width:42%}
+#rmProps button,#rmWriting button,#rmScopeBar button{min-height:25px;padding:4px 7px}
+#rmWriting{gap:4px}
+#rmDock #rmFields{gap:5px}
+#rmDock #skInstruction{grid-row:1;height:65px;min-height:48px;resize:vertical;line-height:1.4}
+#rmDock input,#rmDock textarea{margin:0;min-width:0;width:100%}
+#rmScopeBar{display:flex;gap:6px}
+#rmScopeBar #rmScope{min-width:0}
+#partial #rmProps{padding-top:3px}
+@media(max-height:760px){
+ #rmDrawing button span{display:none}
+ #rmDrawing button{min-height:29px}
+ #rmDrawing{gap:1px}
+ #partial #rmList{max-height:90px}
+}
+
+
+#rmPins button[aria-current=true]{outline:1px solid #ecfffc;outline-offset:2px}
+#rmDetails #rmQuick button span{display:inline}
+#rmDrawing button[data-tool=erase] b{transform:rotate(-15deg)}
+
+/* 0.3.17 — keep the secondary palette inside the rail's grid column. */
+#monitor:has(#rmExtra:not([hidden])){grid-template-columns:clamp(192px,19vw,248px) minmax(0,1fr) auto}
+@media(max-width:1210px){
+ body:not(.rmFocus) #monitor:has(#rmExtra:not([hidden])){grid-template-columns:184px minmax(0,1fr)}
+}
+#monitor #rmRail:has(#rmExtra:not([hidden])){display:grid;grid-template-columns:38px minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;align-items:start}
+#monitor #rmRail #rmExtra{position:static;grid-area:1/2/4/3;align-self:stretch;width:auto;max-height:100%;min-height:0;min-width:0;overflow:auto;padding:6px;box-shadow:none;border:0}
+#rmExtra #skTools button{min-width:0;overflow-wrap:anywhere;padding:5px 2px;gap:2px;flex-direction:column}
+#rmExtra details{padding-top:6px;font-size:11px;color:var(--muted)}
+#rmExtra #rmOnion input{max-width:70px}
+#rmGestures{display:grid;gap:4px;border-bottom:1px solid var(--edge);padding-bottom:5px}
+#rmGestures button{min-height:42px;padding:3px 1px;display:flex;flex-direction:column;gap:2px;width:36px}
+#rmGestures button b{font-size:17px}
+#rmGestures button span{font-size:10px;line-height:1.12;white-space:normal;max-width:36px;overflow-wrap:anywhere}
+#rmGestures button.on,#rmMask[aria-pressed=true]{background:#234c45;color:var(--mint);box-shadow:inset 3px 0 var(--mint)}
+#rmDrawing{max-height:100%;align-self:center}
+#rmRail:has(#rmExtra:not([hidden])) #rmDrawing{align-self:start}
+#monitor #rmRail{overflow:auto;scrollbar-width:thin}
+@media(max-height:720px){#rmGestures button{min-height:29px}#rmGestures button span{display:none}}
+body:not(.drawing) #skClose,body:not(.drawing) #skCopy,body:not(.drawing) #rmMask,.drawing #rmStart,.drawing #partial #skOpen{display:none}
+body:not(.drawing) #partial #skInspector>#rmStart{display:flex!important;flex-direction:column;gap:4px}
+#rmFirstText{resize:vertical;min-height:64px}
+#rmProps+#rmWriting{gap:5px}
+#rmProps+#rmWriting #rmWrite{background:none;justify-content:space-between;color:var(--muted)}
+#partial #rmProps{gap:2px}
+#rmProps #rmNumber{flex:none;font:12px var(--mono)}
+#rmProps input{flex:1;min-width:36px;width:0;font-size:12px;padding:5px 4px;margin:0}
+#rmProps button,#rmItems .row button{padding:3px 5px}
+#rmList .rmAction{flex:none;padding:4px 3px;font-size:16px;background:none;color:#bfcedd}
+#rmList .rmAction:hover{color:var(--mint)}
+#rmList .rmRow.rmHot,.rmLane.rmHot,.rmStrip .block.rmHot{box-shadow:inset 0 0 0 2px var(--mint)}
+#rmMask{font-size:16px}
+#rmMissing{font-size:11px}
+#skInspector #rmMissing summary{color:#ffcf81}
+#rmMissing>div{display:flex;gap:5px;overflow:auto}
+#rmMissing button{flex:none;display:grid;gap:2px;padding:3px;font-size:10px}
+#rmMissing img{width:63px;height:36px;object-fit:cover}
+#rmWarnings:empty{display:none}
+#rmCompare{width:min(90vw,950px)}
+#rmCompareTitle{overflow-wrap:anywhere}
+#rmPair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:13px}
+#rmPair figure{margin:0;overflow-wrap:anywhere}
+#rmPair img{width:100%;max-height:54vh;object-fit:contain;background:#101419}
+#rmPair figcaption,#rmCompareNote{font-size:12px;overflow-wrap:anywhere}
+#rmChoices{justify-content:flex-end;flex-wrap:wrap}
+#board .rmGrip{position:absolute;pointer-events:auto;bottom:0;width:11px;height:20px;background:#78ead3;border:2px solid #173336;border-radius:4px;cursor:ew-resize;z-index:5;touch-action:none}
+#board .rmGrip.left{right:100%;transform:translateX(3px)}
+#board .rmGrip.right{left:100%;transform:translateX(-3px)}
+#board .rmGrip:hover{background:white}
+#rmTechnical{margin:10px 0;font-size:12px;overflow-wrap:anywhere}
+#rmTechnical summary{cursor:pointer;color:var(--muted);padding:7px 0}
+#rmBrief{margin:10px 0;max-height:26vh;overflow:auto;overflow-wrap:anywhere}
+#rmBrief strong{color:var(--mint)}
+#rmBrief p{white-space:pre-wrap;margin:6px 0;font-size:13px}
+#rmHoverRange{position:absolute;inset-block:0;background:#79ebcf38;pointer-events:none;border-inline:1px solid var(--mint)}
+#skInspector .rmCarry{display:flex;align-items:center;padding:5px;gap:6px;font-size:11px;color:var(--muted)}
+#rmList .rmCarry span{white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+#rmMeta{display:block;margin-bottom:6px}
+
+body:not(.drawing) :is(#rmNew,#rmOnion){display:none!important}
+#rmPreview{width:min(560px,90vw)}
+#rmPreviewRows{margin:12px 0;max-height:56vh;overflow:auto;overflow-wrap:anywhere}
+#rmPreviewRows p{border-top:1px solid var(--line,#424b53);padding:10px 0;margin:0;white-space:pre-wrap}
+#rmPrepare{width:100%}
+
+/* One visible review action. Alternate scopes live in a separate menu. */
+#panel>.rmCopyButtons{display:grid;flex:none;grid-template-columns:minmax(0,1fr) auto;gap:4px;padding:7px 9px;border-top:1px solid var(--edge);background:var(--panel)}
+#panel>.rmCopyButtons :is(#rmSelected,#rmMore){min-height:34px;font-size:12px}
+#panel>.rmCopyButtons #rmAll{padding:2px;background:transparent;color:var(--muted)}
+#rmDelivery{align-self:center;color:var(--mint);font-size:11px;overflow-wrap:anywhere}
+#rmMore{min-width:34px;background:#294644;color:var(--mint)}
+#rmCopyMenu{position:fixed;z-index:1001;background:var(--panel);border:1px solid var(--edge);padding:5px;border-radius:9px;box-shadow:0 8px 26px #0007;display:grid;gap:3px;max-width:min(340px,92vw)}
+#rmCopyMenu button{justify-content:flex-start;white-space:normal;text-align:left;padding:9px}
+#monitor #rmRail #rmAdvanced{display:flex;flex-direction:column;gap:3px;min-height:48px;height:auto}
+#rmAdvanced span{font-size:10px;white-space:normal;overflow-wrap:anywhere;line-height:1.15;max-width:35px}
+#monitor #skHeader #skApply{background:var(--mint);color:#102720}
+body:not(.drawing) #monitor #skHeader #skApply{display:none}
+#monitor #skHeader #skApply:disabled{background:#324344;color:var(--muted)}
+#rmTrack summary,#rmDrawNote{font-size:11px;color:var(--muted);white-space:normal}
+#rmTrack summary{cursor:pointer}
+#rmTrack[data-custom] summary{color:var(--mint)}
+#rmScopeBar #rmScope{flex:1;width:0}
+#rmGate{color:#ffd28c;display:block;font-size:12px;white-space:normal;line-height:1.45;padding:5px 0}
+#rmList .rmEmpty{white-space:normal;color:var(--muted);font-size:12px;padding:10px}
+#rmProps #rmNumber{color:var(--mint)}
+#rmProps :is(#rmUndoItem,#rmRedoItem){color:var(--mint);background:#203739}
+#rmProps #rmRedoItem{margin-right:3px}
+#rmProps #rmUndoItem{border-left:1px solid var(--mint)}
+@media(max-width:1150px){.drawing #skHeader #rmBrowse span,.drawing #skHeader #skUnit{display:none}}

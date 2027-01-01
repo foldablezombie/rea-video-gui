@@ -1,0 +1,29 @@
+#analysisViewer{width:min(1120px,95vw);height:min(850px,91dvh);max-height:94dvh;padding:0;overflow:hidden}
+#analysisViewer[open]{display:grid;grid-template-rows:auto auto minmax(0,1fr) auto}
+#analysisViewer .avHead,#analysisViewer .avFooter{padding:12px 18px;gap:12px;background:#181e23}
+.avHead h2{font-size:17px}.avGood{color:var(--mint)}.avWarn{color:#ffd18d}
+.avHead span{font-size:12px;color:#b9c7d6}
+#analysisViewer>details{border-block:1px solid var(--edge);padding:9px 18px;overflow:auto;max-height:25vh}
+#analysisViewer summary{cursor:pointer;margin:0;color:#b8c8d4}
+#analysisViewer>details p{margin:5px 0;overflow-wrap:anywhere}
+#analysisViewer small{overflow-wrap:anywhere;user-select:text}
+.avLayout{display:grid;min-height:0;grid-template-columns:min(29%,255px) minmax(0,1fr)}
+.avRail,.avViewer{display:flex;flex-direction:column;gap:8px;padding:12px;min-width:0;min-height:0}
+.avRail{border-right:1px solid var(--edge)}
+.avRail input,.avRail select{width:100%}
+.avList{overflow:auto}
+.avList button{display:block;width:100%;height:auto;text-align:left;padding:8px 10px;white-space:normal;overflow-wrap:anywhere;background:transparent;font-size:12px}
+.avList button:hover{background:#343a45}
+.avList button.active{background:#21423e;color:var(--mint)}
+.avList small{display:block;font-size:11px}
+.avViewer{background:#13171b;gap:12px;padding:16px}
+.avViewer>strong{font:12px var(--mono);overflow-wrap:anywhere;color:var(--mint)}
+.avDoc{overflow:auto;flex:1;line-height:1.65;user-select:text;overflow-wrap:anywhere}
+.avDoc pre{white-space:pre-wrap;color:#dbe6f0;font:13px/1.65 var(--mono);max-height:none;overflow:visible}
+.avDoc img,.avDoc video,.avDoc audio{display:block;width:100%;margin:auto}
+.avDoc video{max-height:100%}
+.avDoc article{font-size:14px;color:#dbe6f0}
+.avDoc article :is(h1,h2,h3,h4){margin:16px 0 8px;color:var(--mint);font-size:16px}
+.avDoc article table{border-collapse:collapse;min-width:100%}
+.avDoc article :is(td,th){padding:6px 9px;border:1px solid #3d484f;min-width:78px}
+.avFooter small{max-height:60px;overflow:auto}

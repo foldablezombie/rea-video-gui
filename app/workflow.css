@@ -1,0 +1,41 @@
+body.withWorkflow{grid-template-rows:54px 38px minmax(0,1fr) 6px var(--tl)}
+body.withWorkflow.rmFocus{grid-template-rows:48px 38px minmax(0,1fr) 0 122px}
+#wfBar,#wfSteps,.wfStart{display:flex;align-items:center;gap:6px}
+#wfBar{background:#181e23;padding:3px 12px;border-block:1px solid #323c42;min-width:0}
+#wfBar button{font-size:12px;padding:5px 10px;height:28px;white-space:nowrap}
+#wfSteps button{display:flex;gap:6px;background:transparent;color:#afbbc8;align-items:center}
+#wfSteps button:hover{background:#333b46}
+#wfSteps button[aria-current]{background:#224540;color:var(--mint)}
+#wfSteps b{font:12px var(--mono);color:#94a6b5}
+#wfSteps .past b{color:var(--mint)}
+#wfSteps .pending b,#wfHint.pending{color:#ffd18d}
+#wfHint{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12px;color:#b5c8d2;text-align:right;margin:0 6px}
+#wfDialog{width:min(565px,94vw);max-height:88dvh;overflow:auto;padding:20px}
+#wfDialog h2{font-size:18px}
+#wfBody{margin-top:16px;gap:12px;font-size:13px}
+#wfBody :is(p,small),#wfError{white-space:pre-line;overflow-wrap:anywhere;line-height:1.6}
+#wfBody p{color:#cad4df}
+#wfBody .wfNote{padding:12px;border-radius:8px;background:#183732;color:#aef7df}
+#wfBody .row{flex-wrap:wrap}
+#wfBody textarea{min-height:102px;resize:vertical;width:100%;font-size:13px;line-height:1.6}
+#wfBody button{height:auto;min-height:32px;white-space:normal}
+#wfBody textarea[readonly]{min-height:112px;font-family:var(--mono);font-size:12px}
+#wfBody .wfPick,#wfRecent button{justify-content:space-between;width:100%;text-align:left;word-break:break-word}
+#wfBody .wfPick small,#wfRecent small{flex:none;color:var(--mint)}
+#wfBody .wfPick.selected{box-shadow:0 0 0 1px var(--mint) inset}
+#wfError{color:#ffb591;margin-top:10px}
+#wfRecent:empty,#wfError:empty{display:none}
+#wfRecent{display:grid;gap:4px;max-height:122px;overflow:auto}
+.wfStart button{flex:1;font-size:14px;min-height:46px}
+#directories button.wfMovie{color:var(--mint);background:#1f3736}
+#startOptions{margin-left:-8px;padding:6px;min-width:22px}
+@media(max-width:1000px){#startOptions{margin-left:-3px}}
+#folders #folderDrop{padding:10px}
+#folders #folderDrop svg{display:none}
+#folders #wfSetup{margin-left:auto}
+#folders #wfSetup,#folders #wfSample{background:transparent;color:var(--mint)}
+#folders #wfSetup:hover,#folders #wfSample:hover{background:#253b3b}
+#folders{max-height:94dvh;overflow:auto}
+@media(max-width:1150px){#wfSteps{gap:0}#wfSteps button{padding-inline:6px}#wfSteps :not([aria-current]) span{display:none}}
+@media(max-height:730px){#wfRecent{max-height:76px}#folders .stack{gap:8px}}
+body.withWorkflow.rmFocus #timeline{grid-row:5}

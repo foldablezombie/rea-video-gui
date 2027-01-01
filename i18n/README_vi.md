@@ -1,8 +1,22 @@
-# <img src="assets/mark.svg" width="34" height="34" alt=""> rea-video-gui 0.2
+# <img src="assets/mark.svg" width="34" height="34" alt=""> rea-video-gui 0.4.8
 
 [English](../README.md) · [简体中文](README_zh.md) · [Русский](README_ru.md) · [日本語](README_ja.md) · [한국어](README_ko.md) · [Español](README_es.md) · [Português](README_pt.md) · [Français](README_fr.md) · [Deutsch](README_de.md) · **Tiếng Việt** · [বাংলা](README_bn.md) · [Türkçe](README_tr.md)
 
+### 0.4.8 · Thao tác nhanh `⌘K / Ctrl+K`
+
+Mở **☰** để xem cài đặt, phân vai, sản xuất nâng cao và lịch sử. Chọn lớp bên trái, đánh dấu bằng công cụ dưới video và nhập chỉ dẫn bên phải. Mở **•••** để áp dụng hoặc hủy chỉnh sửa.
+
+**Lưu phiên bản** `⌘S / Ctrl+S` · ☑ **Yêu cầu tác nhân** → `request.json` · **Yêu cầu và kết quả**
+
+**Chọn cả đoạn** · Chọn hàng loạt sẽ thêm các lớp khớp với video hiện tại. Chọn riêng các lớp từ video khác và xác nhận trước khi sao chép. Mở lại yêu cầu để so sánh kết quả nhận được.
+
 ## Thay một cảnh mà vẫn giữ nhịp dựng của cả video.
+
+Ứng dụng mở hộp thoại của hệ điều hành khi khởi động hoặc khi mở thư mục. Trên Mac, bạn có thể chọn video hoặc thư mục trong cùng một cửa sổ. Hủy khi khởi động hoặc nhấn **▾** để chọn video, mở dự án gần đây, kéo thả thư mục hoặc chọn nơi lưu.
+
+Theo mặc định, tác nhân tự chọn kỹ năng và phương pháp. Bạn có thể chỉ định kỹ năng cho từng bước trong cài đặt. Với chỉnh sửa từng phần hoặc sản xuất, nội dung sao chép gồm chỉ dẫn ngắn và đường dẫn đến `request.json` chứa phạm vi, tài liệu và yêu cầu phê duyệt.
+
+Chạy yêu cầu trong ứng dụng máy tính. `$rea-video` phân tích và kiểm tra toàn bộ video. `$capsule-cinema` dùng lại kết quả để sản xuất. Khi nhận `complete.json`, hãy xem báo cáo, kiểm tra tệp còn thiếu trong mục Phân tích và lưu ZIP.
 
 Mở video hoặc bản phân tích của REA Video rồi chọn một đoạn trên dòng thời gian. Bạn có thể viết chỉ dẫn cho trợ lý AI hoặc ghép hình và tiếng có sẵn. Chỉnh sửa trên máy không cần tài khoản hay khóa API.
 
@@ -12,13 +26,26 @@ Mở video hoặc bản phân tích của REA Video rồi chọn một đoạn t
 
 *Bên trái là bản gốc, bên phải là bản dựng. Trong sáu giây thuyền lướt trên biển, chỉ đoạn từ giây 2 đến giây 4 chuyển sang ban đêm.*
 
+**⚙ Tùy chọn** · macOS `⌘,` · Windows / Linux `Ctrl+,` · Chung · Ngôn ngữ hiển thị · Phím tắt · Phác thảo · Dòng thời gian · Chỉ dẫn cho tác nhân
+
+**0.4.8** · Dự án mở ngay trên một khung vẽ. Kéo trên dải khung hình để chọn khoảng. **D** chọn bút, **Esc** bỏ công cụ và giữ các nét đã vẽ. Nhấn vào thẻ để tiếp tục với lớp đó. Sau khi áp dụng hoặc sao chép các chỉnh sửa đã chọn, bạn có thể vẽ tiếp. Hủy chỉ bỏ thay đổi kể từ lần áp dụng gần nhất.
+
+Chọn đơn vị trên rãnh G để xem phân tích REA. Chọn mô hình và công thức trong Sản xuất, sau đó kiểm tra thay đổi với Dry Run. Đặt riêng khung đầu và cuối.
+
+`plan.json` · `gemini/index.html` · `.video-capsule.zip`
+
+**[Điều khiển cục bộ](../AGENTS.md)** · Bật điều khiển → Sao chép ID phiên  
+Tác nhân trên máy này có thể đọc khung hình và trạng thái dự án, chỉnh sửa bản phác thảo và lưu thay đổi. Thao tác thủ công sẽ tạm dừng tự động hóa. Phiên kết thúc khi đổi dự án hoặc sau 15 phút không có yêu cầu.
+
+**0.4.8** · Trong **Yêu cầu và kết quả**, nhóm các lớp từ nhiều khung hình hoặc chỉ nhập văn bản. Nhập các mục đã chọn, so sánh rồi duyệt hoặc từ chối kết quả. Dùng lịch sử để khôi phục trạng thái trước. [rea.plan/1 · JSON](assets/sample/review-plan.json)
+
 ## Cài đặt và khởi chạy
 
-Tải gói phù hợp với hệ điều hành từ [GitHub Releases](https://github.com/foldablezombie/rea-video-gui/releases/tag/v0.2). Giải nén toàn bộ và giữ tệp chạy cùng các thư mục đi kèm. Cài [FFmpeg](https://ffmpeg.org/download.html) kèm FFprobe và thêm cả hai lệnh vào PATH.
+Tải gói phù hợp với hệ điều hành từ [GitHub Releases](https://github.com/foldablezombie/rea-video-gui/releases). Giải nén toàn bộ và giữ tệp chạy cùng các thư mục đi kèm. Cài [FFmpeg](https://ffmpeg.org/download.html) kèm FFprobe và thêm cả hai lệnh vào PATH.
 
-- **macOS · Apple Silicon**　`rea-video-gui-0.2-macos-arm64.zip` → `rea-video-gui.app`
-- **Windows x64 · WebView2**　`rea-video-gui-0.2-windows-x64.zip` → `rea-video-gui.exe`
-- **Linux x64 · glibc · WebKitGTK 4.1 · GStreamer**　`rea-video-gui-0.2-linux-x64.tar.gz` → `./rea-video-gui`
+- **macOS · Apple Silicon**　`rea-video-gui-0.4.8-macos-arm64.zip` → `rea-video-gui.app`
+- **Windows x64 · WebView2**　`rea-video-gui-0.4.8-windows-x64.zip` → `rea-video-gui.exe`
+- **Linux x64 · glibc · WebKitGTK 4.1 · GStreamer**　`rea-video-gui-0.4.8-linux-x64.tar.gz` → `./rea-video-gui`
 
 ## Bắt đầu nhanh · Chuyển cảnh thứ hai sang ban đêm
 
@@ -26,8 +53,8 @@ Tải gói phù hợp với hệ điều hành từ [GitHub Releases](https://gi
 2. Chọn **02 Open water** bên trái. Trong thẻ `Cảnh`, điền `Đạo cụ` và `Hành động` theo mẫu dưới đây.
    - **P1** · Trăng lưỡi liềm và sao
    - **M1** · Giữ hướng đi của thuyền. Chỉ chuyển cảnh giữa sang ban đêm.
-3. Vào `Tư liệu` → `Thay video` và chọn `Night.mp4` trong gói mẫu. Dùng `So sánh` để kiểm tra vị trí thuyền ở hai bên.
-4. Nhấn `Lưu chỉ dẫn` để lưu chỉ dẫn. Để tạo MP4, chọn `Tư liệu` → `Kết xuất và kiểm tra`.
+3. Vào `Thay hình/âm thanh` → `Thay video` và chọn `Night.mp4` trong gói mẫu. Dùng `So sánh` để kiểm tra vị trí thuyền ở hai bên.
+4. Nhấn `Lưu phiên bản` để lưu chỉ dẫn. Để tạo MP4, chọn `Thay hình/âm thanh` → `Kết xuất và kiểm tra`.
 
 ![Bản gốc và cảnh đêm đặt cạnh nhau, bên dưới là các rãnh đạo cụ và hành động từ giây 2 đến giây 4](assets/editor-vi.png)
 
@@ -41,7 +68,7 @@ Tải gói phù hợp với hệ điều hành từ [GitHub Releases](https://gi
 | --- | --- |
 | Thay nhân vật chính trong cả phim | Nhập hai tên và thêm ảnh tham chiếu trong `Vai diễn` để yêu cầu thay vai. |
 | Chỉ đạo một hành động | Mô tả đạo cụ trên P1 và chuyển động trên M1. Kiểm tra khung hình chính trên K1. |
-| Chỉ thay âm thanh | Thêm âm thanh trong `Tư liệu` và chỉnh âm lượng của đoạn trên A1. |
+| Chỉ thay âm thanh | Thêm âm thanh trong `Thay hình/âm thanh` và chỉnh âm lượng của đoạn trên A1. |
 
 ## Chuyển việc cho trợ lý AI
 
@@ -56,6 +83,25 @@ Sau khi lưu, chọn `Lịch sử` → `Sao chép yêu cầu cho trợ lý`. G�
 
 > Đọc HANDOFF.md và edit.json cùng phiên bản. Tóm tắt các thay đổi ở cảnh thứ hai. Giữ nguyên bản gốc và cho tôi xem trước hai điểm nối cùng các khung hình chính chưa duyệt. Chờ tôi đồng ý trước khi tải tệp lên hoặc tạo nội dung có tính phí.
 
+### Chỉ gửi thay đổi của bản phác thảo
+
+**Lịch sử → Thay đổi → phiên bản → Phác thảo → Yêu cầu tùy chỉnh**
+
+Sửa **Yêu cầu tùy chỉnh**, kiểm tra **Xem trước nội dung sao chép** và chọn **Sao chép yêu cầu**. Ứng dụng sao chép cả yêu cầu mặc định, nội dung của bạn và đường dẫn. Nội dung được lưu trên máy theo từng dự án và bước.
+
+```text
+{project} · {stage} · {units}
+Chỉ sửa các đoạn có bản phác thảo đã thay đổi. Giữ nguyên nét vẽ và nhân vật. Cho tôi xem các khung hình chính trước và chờ tôi duyệt rồi mới tải lên Google Flow hoặc tạo video.
+```
+
+### Chỉ dẫn bằng lời mà không cần vẽ
+
+Cho tác nhân biết đường dẫn dự án có thể truy cập, khoảng thời gian, hành động, những gì cần giữ và kết quả cần xem trước.
+
+```text
+Trong Remake257, từ giây 20 đến 29, thay bánh quy bằng bọt dầu gội. Chó con tạo bọt và Maru mát xa da đầu cho mèo. Giữ nguyên nét vẽ, nhân vật, bố cục và các cảnh khác. Cho tôi xem khung hình chính và chờ tôi duyệt trước khi tải lên hoặc tạo video.
+```
+
 **Tệp xuất mẫu**　[HANDOFF.md](assets/sample/vi/HANDOFF.md) · [edit.json](assets/sample/vi/edit.json) · [remake/intent.yaml](assets/sample/vi/remake/intent.yaml)
 
 Đường dẫn đã được rút gọn. Khi sản xuất, hãy dùng các tệp bạn đã lưu.
@@ -68,7 +114,7 @@ Văn bản và khung hình chính được lưu thành chỉ dẫn. Ứng dụng
 
 ### Thả thư mục có tạo bản sao không?
 
-Ứng dụng máy tính 0.2 mở bản gốc. Trình duyệt sao chép tệp được thả vào `imports/`. Dùng `Duyệt…` để mở bản gốc trong trình duyệt.
+Ứng dụng máy tính 0.4.8 mở bản gốc. Trình duyệt sao chép tệp được thả vào `imports/`. Dùng `Duyệt…` để mở bản gốc trong trình duyệt.
 
 ### Làm sao tiếp tục chỉnh sửa?
 
@@ -86,4 +132,4 @@ Chạy ứng dụng với `--self-test`. Khi báo lỗi, ghi rõ hệ điều h�
 
 **[Phím tắt, lưu trữ và đóng gói](guides/vi.md)** · [Thành phần bên thứ ba](../THIRD_PARTY.md)
 
-`Lưu chỉ dẫn`　`Ctrl+S` / `⌘S`　 ·　 CLI　`--lang vi` · `--project` · `--self-test` · `--no-browser`
+`Lưu phiên bản`　`Ctrl+S` / `⌘S`　 ·　 CLI　`--lang vi` · `--project` · `--self-test` · `--no-browser`

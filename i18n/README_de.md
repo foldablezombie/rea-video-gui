@@ -1,8 +1,22 @@
-# <img src="assets/mark.svg" width="34" height="34" alt=""> rea-video-gui 0.2
+# <img src="assets/mark.svg" width="34" height="34" alt=""> rea-video-gui 0.4.8
 
 [English](../README.md) · [简体中文](README_zh.md) · [Русский](README_ru.md) · [日本語](README_ja.md) · [한국어](README_ko.md) · [Español](README_es.md) · [Português](README_pt.md) · [Français](README_fr.md) · **Deutsch** · [Tiếng Việt](README_vi.md) · [বাংলা](README_bn.md) · [Türkçe](README_tr.md)
 
+### 0.4.8 · Schnellaktionen `⌘K / Ctrl+K`
+
+Über **☰** öffnen Sie Einstellungen, Besetzung, erweiterte Produktion und Verlauf. Wählen Sie links eine Ebene, markieren Sie das Video mit den Werkzeugen darunter und geben Sie rechts die Anweisung ein. Unter **•••** können Sie Änderungen anwenden oder verwerfen.
+
+**Version speichern** `⌘S / Ctrl+S` · ☑ **Agentenanfrage** → `request.json` · **Anfragen und Ergebnisse**
+
+**Bereich wählen** · Die Sammelauswahl fügt Ebenen des aktuellen Videos hinzu. Wähle Ebenen anderer Videos einzeln aus und bestätige sie vor dem Kopieren. Öffne denselben Auftrag erneut, um das Ergebnis zu vergleichen.
+
 ## Ändere eine Einstellung und behalte den Schnittrhythmus bei.
+
+Beim Start und beim Öffnen eines Ordners erscheint der Systemdialog. Auf dem Mac kannst du Videos und Ordner im selben Fenster wählen. Brich den Dialog beim Start ab oder klicke auf **▾**, um ein Video oder ein kürzlich verwendetes Projekt zu öffnen, Ordner abzulegen oder den Speicherort zu wählen.
+
+Der Agent wählt Skills und Methoden standardmäßig selbst. In den Einstellungen kannst du Skills pro Schritt zuweisen. Bei Teiländerungen und Produktionsaufträgen enthält die Kopie eine kurze Anweisung und den Pfad zu `request.json` mit Umfang, Referenzen und Freigaben.
+
+Führe die Anfrage in der Desktop-App aus. `$rea-video` prüft das gesamte Video. `$capsule-cinema` übernimmt die Analyse für die Produktion. Prüfe nach Eingang von `complete.json` die Berichte und fehlenden Dateien unter Analyse und speichere die ZIP-Datei.
 
 Öffne ein Video oder eine Analyse von REA Video und markiere einen Bereich auf der Zeitleiste. Schreibe Regieanweisungen für einen KI-Agenten oder schneide vorhandene Video- und Tonspuren. Für die lokale Bearbeitung brauchst du weder Konto noch API-Schlüssel.
 
@@ -12,13 +26,26 @@
 
 *Links das Original, rechts der Schnitt. Von den sechs Sekunden auf See sind nur die Sekunden 2 bis 4 bei Nacht zu sehen.*
 
+**⚙ Einstellungen** · macOS `⌘,` · Windows / Linux `Ctrl+,` · Allgemein · Anzeigesprache · Tastenkürzel · Skizze · Zeitleiste · Agentenanweisungen
+
+**0.4.8** · Das Projekt öffnet sich auf einer Zeichenfläche. Ziehe einen Bereich im Filmstreifen auf. **D** wählt den Stift, **Esc** beendet das Werkzeug und erhält die Striche. Klicke auf eine Karte, um die Ebene zu bearbeiten. Nach dem Anwenden oder Kopieren der Auswahl kannst du weiterzeichnen. Abbrechen verwirft nur Änderungen seit der letzten Übernahme.
+
+Wähle eine Einheit auf Spur G für die REA-Analyse. Wähle unter Produktion ein Modell und ein Rezept und prüfe die Änderungen mit Dry Run. Start- und Endbild lassen sich getrennt festlegen.
+
+`plan.json` · `gemini/index.html` · `.video-capsule.zip`
+
+**[Lokale Steuerung](../AGENTS.md)** · Aktivieren → Sitzungs-ID kopieren  
+Ein Agent auf diesem Computer kann Bilder und Bearbeitungsstand dieses Projekts lesen, Skizzen bearbeiten und Änderungen speichern. Manuelle Eingaben pausieren die Automatik. Ein Projektwechsel oder 15 Minuten ohne Anfragen beenden die Sitzung.
+
+**0.4.8** · Unter **Anfragen und Ergebnisse** lassen sich Ebenen aus mehreren Bildern bündeln oder reine Textaufträge erstellen. Ausgewählte Planeinträge importieren, Ergebnisse vergleichen und freigeben oder ablehnen. Der Verlauf stellt frühere Stände wieder her. [rea.plan/1 · JSON](assets/sample/review-plan.json)
+
 ## Installation und Start
 
-Lade das Archiv für dein System von [GitHub Releases](https://github.com/foldablezombie/rea-video-gui/releases/tag/v0.2) herunter. Entpacke es vollständig und lass die Startdatei und die enthaltenen Ordner zusammen. Installiere [FFmpeg](https://ffmpeg.org/download.html) mit FFprobe und füge beide Programme zum PATH hinzu.
+Lade das Archiv für dein System von [GitHub Releases](https://github.com/foldablezombie/rea-video-gui/releases) herunter. Entpacke es vollständig und lass die Startdatei und die enthaltenen Ordner zusammen. Installiere [FFmpeg](https://ffmpeg.org/download.html) mit FFprobe und füge beide Programme zum PATH hinzu.
 
-- **macOS · Apple Silicon**　`rea-video-gui-0.2-macos-arm64.zip` → `rea-video-gui.app`
-- **Windows x64 · WebView2**　`rea-video-gui-0.2-windows-x64.zip` → `rea-video-gui.exe`
-- **Linux x64 · glibc · WebKitGTK 4.1 · GStreamer**　`rea-video-gui-0.2-linux-x64.tar.gz` → `./rea-video-gui`
+- **macOS · Apple Silicon**　`rea-video-gui-0.4.8-macos-arm64.zip` → `rea-video-gui.app`
+- **Windows x64 · WebView2**　`rea-video-gui-0.4.8-windows-x64.zip` → `rea-video-gui.exe`
+- **Linux x64 · glibc · WebKitGTK 4.1 · GStreamer**　`rea-video-gui-0.4.8-linux-x64.tar.gz` → `./rea-video-gui`
 
 ## Schnellstart · Die zweite Einstellung zur Nachtszene machen
 
@@ -26,8 +53,8 @@ Lade das Archiv für dein System von [GitHub Releases](https://github.com/foldab
 2. Wähle links **02 Open water**. Fülle unter `Szene` die Felder `Requisiten` und `Aktion` wie unten gezeigt aus.
    - **P1** · Mondsichel und Sterne
    - **M1** · Halte das Boot auf Kurs. Nur die zweite Einstellung spielt bei Nacht.
-3. Wähle unter `Medien` → `Video ersetzen` die Datei `Night.mp4` aus dem Paket. Prüfe mit `Vergleich`, ob das Boot in beiden Ansichten an derselben Stelle ist.
-4. Speichere die Anweisungen mit `Auftrag speichern`. Für eine MP4-Datei wähle `Medien` → `Rendern und prüfen`.
+3. Wähle unter `Bild/Ton ersetzen` → `Video ersetzen` die Datei `Night.mp4` aus dem Paket. Prüfe mit `Vergleich`, ob das Boot in beiden Ansichten an derselben Stelle ist.
+4. Speichere die Anweisungen mit `Version speichern`. Für eine MP4-Datei wähle `Bild/Ton ersetzen` → `Rendern und prüfen`.
 
 ![Original und Nachtszene über den Spuren für Requisiten und Handlung von Sekunde 2 bis 4](assets/editor-de.png)
 
@@ -41,7 +68,7 @@ Von 144 Bildern wurden die Bilder 48 bis 95 ersetzt. Bild und Ton laufen jeweils
 | --- | --- |
 | Hauptrolle im gesamten Film neu besetzen | Gib unter `Rollen` beide Namen an und füge ein Referenzbild für die Umbesetzung hinzu. |
 | Eine Bewegung festlegen | Beschreibe Requisiten auf P1 und die Bewegung auf M1. Prüfe die Schlüsselbilder auf K1. |
-| Nur den Ton austauschen | Füge unter `Medien` eine Audiodatei hinzu und regle auf A1 die Lautstärke für den Bereich. |
+| Nur den Ton austauschen | Füge unter `Bild/Ton ersetzen` eine Audiodatei hinzu und regle auf A1 die Lautstärke für den Bereich. |
 
 ## Auftrag an einen KI-Agenten übergeben
 
@@ -56,6 +83,25 @@ Wähle nach dem Speichern `Verlauf` → `Anfrage kopieren`. Sende den kopierten 
 
 > Lies HANDOFF.md und die zugehörige edit.json. Fasse die Änderungen an der zweiten Einstellung zusammen. Bewahre das Original und zeige mir zuerst beide Übergänge und die noch ungeprüften Schlüsselbilder. Warte vor Uploads oder kostenpflichtiger Generierung auf meine Freigabe.
 
+### Nur Änderungen an der Skizze weitergeben
+
+**Verlauf → Änderungen → Version → Skizze → Eigener Auftrag**
+
+Passe **Eigener Auftrag** an, prüfe die **Kopiervorschau** und wähle **Änderungsauftrag kopieren**. Die App kopiert Standardauftrag, eigenen Text und Pfad zusammen. Der Text wird lokal pro Projekt und Arbeitsschritt gespeichert.
+
+```text
+{project} · {stage} · {units}
+Ändere nur die Abschnitte der überarbeiteten Skizzen. Behalte Stil und Figuren bei. Zeige mir zuerst die neuen Schlüsselbilder. Warte vor dem Hochladen in Google Flow oder der Videogenerierung auf meine Freigabe.
+```
+
+### Anweisungen ohne Skizze formulieren
+
+Nenne einen für den Agenten zugänglichen Projektpfad, den Zeitraum, die Handlung, was bleiben soll und was du zuerst sehen möchtest.
+
+```text
+Ersetze in Remake257 von Sekunde 20 bis 29 die Kekse durch Shampooschaum. Der Welpe schäumt das Shampoo auf und Maru massiert die Kopfhaut der Katze. Behalte Stil, Figuren, Bildausschnitt und alle anderen Szenen bei. Zeige mir die Schlüsselbilder und warte vor dem Hochladen oder der Videogenerierung auf meine Freigabe.
+```
+
 **Beispieldateien**　[HANDOFF.md](assets/sample/de/HANDOFF.md) · [edit.json](assets/sample/de/edit.json) · [remake/intent.yaml](assets/sample/de/remake/intent.yaml)
 
 Die Pfade sind gekürzt. Verwende für die Produktion deine eigenen gespeicherten Dateien.
@@ -68,7 +114,7 @@ Text und Schlüsselbilder dienen als Anweisungen. Die App erzeugt kein neues Bil
 
 ### Wird der Ordner beim Ablegen kopiert?
 
-Die Desktop-App 0.2 öffnet das Original. Der Browser kopiert abgelegte Dateien nach `imports/`. Nutze dort `Durchsuchen…` für das Original.
+Die Desktop-App 0.4.8 öffnet das Original. Der Browser kopiert abgelegte Dateien nach `imports/`. Nutze dort `Durchsuchen…` für das Original.
 
 ### Wie setze ich den Schnitt fort?
 
@@ -86,4 +132,4 @@ Starte das Programm mit `--self-test`. Nenne bei einer Fehlermeldung Betriebssys
 
 **[Tastenkürzel, Speicherorte und Build](guides/de.md)** · [Drittanbieterkomponenten](../THIRD_PARTY.md)
 
-`Auftrag speichern`　`Ctrl+S` / `⌘S`　 ·　 CLI　`--lang de` · `--project` · `--self-test` · `--no-browser`
+`Version speichern`　`Ctrl+S` / `⌘S`　 ·　 CLI　`--lang de` · `--project` · `--self-test` · `--no-browser`

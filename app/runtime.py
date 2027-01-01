@@ -9,7 +9,7 @@ import subprocess
 import sys
 import webbrowser
 
-VERSION='0.2'
+VERSION='0.4.8'
 ROOT=Path(__file__).resolve().parent
 def default_data():
     if sys.platform=='win32': return Path(os.getenv('LOCALAPPDATA',Path.home()/'AppData/Local'))
@@ -39,7 +39,7 @@ def detect_language(header):
     return best
 
 def language(header='',choice='auto'):
-    # New tabs always start from the browser. Overrides live only in the active URL.
+    # Automatic detection follows the WebView or browser preference order.
     return choice if choice in LANGS else detect_language(header)
 
 def translate(key,lang):
@@ -88,7 +88,7 @@ def run(server,projects):
     if args.project:
         choices=projects.list_options(str(args.project))
         if len(choices)==1:selection=choices[0][1]
-    with server(selection) as http:
+    with server(selection,resume=not args.project and not args.self_test) as http:
         url='http://'+http.host+http.prefix
         if args.lang in LANGS:url+='?lang='+args.lang
         if args.self_test:
@@ -101,7 +101,7 @@ def run(server,projects):
             threading.Thread(target=http.serve_forever,daemon=True).start()
             try:
                 client=urllib.request.build_opener(urllib.request.ProxyHandler({}))
-                for route in ('','data','locale.js','studio.js','studio.css','tools.js','drop.js'):
+                for route in ('','data','locale.js','studio.js','studio.css','production.js','agent.js','agent.css','sketch.js','sketch.css','tools.js','drop.js'):
                     with client.open(url+route,timeout=10) as response:
                         if not response.read():raise RuntimeError(route)
             finally:http.shutdown()
@@ -125,3 +125,4 @@ def run(server,projects):
             else:webbrowser.open(url)
         try:http.serve_forever()
         except KeyboardInterrupt:pass
+        finally:http.control.close()
