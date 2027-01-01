@@ -1,43 +1,38 @@
-# <img src="assets/mark.svg" width="34" height="34" alt=""> rea-video-gui 0.4.8
+<div align="center"><h1><img src="assets/mark.svg" width="34" height="34" alt=""> rea-video-gui</h1>
 
-[English](../README.md) · [简体中文](README_zh.md) · [Русский](README_ru.md) · [日本語](README_ja.md) · [한국어](README_ko.md) · [Español](README_es.md) · [Português](README_pt.md) · [Français](README_fr.md) · [Deutsch](README_de.md) · [Tiếng Việt](README_vi.md) · [বাংলা](README_bn.md) · **Türkçe**
+[English](../README.md) | [한국어](README_ko.md) | [简体中文](README_zh.md) | [Русский](README_ru.md) | [日本語](README_ja.md) | [Español](README_es.md) | [Português](README_pt.md) | [Français](README_fr.md) | [Deutsch](README_de.md) | [Tiếng Việt](README_vi.md) | [বাংলা](README_bn.md) | **Türkçe**
 
-### 0.4.8 · Hızlı işlemler `⌘K / Ctrl+K`
+**Değişecek yeri videonun üzerinde işaretleyin ve talebi kullandığınız yapay zekâ uygulamasına aktarın.**
 
-Ayarlar, oyuncular, gelişmiş yapım ve geçmiş için **☰** menüsünü açın. Soldan bir katman seçin, videonun altındaki araçlarla işaretleyin ve talimatı sağa yazın. Uygulamak veya iptal etmek için **•••** menüsünü açın.
+Videoyu açın, aralığı seçin ve kare üzerine çizin. rea-video-gui yalnızca seçtiğiniz düzenlemeleri talebe ekler. API anahtarı gerekmez.
 
-**Sürümü kaydet** `⌘S / Ctrl+S` · ☑ **Aracı isteği** → `request.json` · **İstekler ve sonuçlar**
+[**v0.4.8**](https://github.com/foldablezombie/rea-video-gui/releases/tag/v0.4.8) · [macOS (Apple Silicon)](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.8/rea-video-gui-0.4.8-macos-arm64.zip) · [Windows x64](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.8/rea-video-gui-0.4.8-windows-x64.zip) · [Linux x64](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.8/rea-video-gui-0.4.8-linux-x64.tar.gz)
 
-**Tüm aralık** · Toplu seçim geçerli videoyla eşleşen katmanları ekler. Diğer videoların katmanlarını tek tek seçip kopyalamadan önce onaylayın. Gelen sonucu karşılaştırmak için aynı isteği yeniden açın.
+</div>
 
-## Tek bir planı değiştirin, kurgunun ritmini koruyun.
+## Zaten bir yapay zekâ aboneliğiniz var mı?
 
-Başlangıçta ve klasör açarken sistemin seçim penceresi açılır. Mac’te video ve klasörleri aynı pencereden seçebilirsiniz. Video seçmek, son projelere erişmek, klasör sürüklemek veya kayıt konumunu ayarlamak için başlangıçta iptal edin ya da **▾** düğmesine tıklayın.
+Aynı sahneyi tekrar tekrar analiz edip düzenlediğinizde **API maliyeti bir yapay zekâ uygulamasının aylık abonelik ücretini aşabilir.** Aboneliğiniz bu işlemi destekliyorsa ve kotanız varsa ayrıca API ücreti ödemeden birkaç sürüm deneyebilirsiniz.
 
-Varsayılan olarak becerileri ve yöntemi aracı seçer. Ayarlarda her aşama için beceri atayabilirsiniz. Kısmi düzenleme ve üretim isteklerinde kısa bir talimat ile kapsam, kaynak ve onay koşullarını içeren `request.json` dosyasının yolu kopyalanır.
+Yerel düzenleme ve karşılaştırma için hesap gerekmez. Abonelik sınırları geçerlidir ve video üretimi ek ücrete tabi olabilir.
 
-İsteği masaüstü uygulamasında çalıştırın. `$rea-video` kaynağın tamamını analiz edip inceler. `$capsule-cinema` bu sonuçları kullanır. `complete.json` geldiğinde Analiz bölümünden raporları ve eksik dosyaları kontrol edip ZIP dosyasını kaydedin.
-
-Bir videoyu veya REA Video analizini açıp zaman çizelgesinde bir aralık seçin. Yapay zekâ ajanı için yönetmenlik talimatları yazın ya da elinizdeki görüntü ve sesleri birleştirin. Yerel kurgu için hesap veya API anahtarı gerekmez.
-
-**[Örneği indir · ZIP](assets/sample/Sail.zip)**　·　[Sonucu izle · MP4](assets/sample/Sail-edit.mp4)　·　[Kullanım kılavuzu](guides/tr.md)
+<div align="center">
 
 ![Solda özgün video, sağda kurgu var. Altı saniyelik yolculuğun yalnızca 2 ile 4. saniyeler arasındaki bölümü gece geçiyor.](assets/sail.gif)
 
-*Solda özgün video, sağda kurgu var. Altı saniyelik yolculuğun yalnızca 2 ile 4. saniyeler arasındaki bölümü gece geçiyor.*
+*Solda özgün video, sağda kurgu var. Altı saniyelik yolculuğun yalnızca 2 ile 4. saniyeler arasındaki bölümü gece geçiyor. ZIP içindeki Night.mp4 ile yapay zekâya video ürettirmeden deneyebilirsiniz.*
 
-**⚙ Tercihler** · macOS `⌘,` · Windows / Linux `Ctrl+,` · Genel · Arayüz dili · Klavye kısayolları · Eskiz · Zaman çizelgesi · Aracı talimatları
+**[Örneği indir · ZIP](assets/sample/Sail.zip)**　·　[Sonucu izle · MP4](assets/sample/Sail-edit.mp4)　·　[Kullanım kılavuzu](guides/tr.md)
 
-**0.4.8** · Proje tek bir çizim alanında açılır. Film şeridinde sürükleyerek aralığı seçin. **D** kalemi seçer, **Esc** çizgileri silmeden aracı bırakır. Katmana dönmek için karta tıklayın. Seçilen değişiklikleri uyguladıktan veya kopyaladıktan sonra çizmeye devam edebilirsiniz. İptal yalnızca son uygulamadan sonraki değişiklikleri siler.
+</div>
 
-REA analizini görmek için G kanalında bir birim seçin. Yapım bölümünde modeli ve tarifi belirleyip Dry Run ile değişiklikleri denetleyin. İlk ve son kareleri ayrı ayrı ayarlayın.
+## Bu talimatı deneyin
 
-`plan.json` · `gemini/index.html` · `.video-capsule.zip`
+> Yalnızca 2. ve 4. saniyeler arasında gökyüzünü geceye çevir. Teknenin rotasını ve kadrajı koru. Videoyu üretmeden önce bir ana kare göster.
 
-**[Yerel denetim](../AGENTS.md)** · Etkinleştir → Oturum kimliğini kopyala  
-Bu bilgisayardaki bir ajan geçerli projenin karelerini ve düzenleme durumunu okuyabilir, eskizleri düzenleyip kaydedebilir. Elle müdahale otomasyonu duraklatır. Proje değiştiğinde veya 15 dakika istek gelmediğinde oturum sona erer.
+Aralığı seçin, talimatı yazın ve işaretli katmanları kontrol edin. Talebi ve `request.json` yolunu proje klasörünü okuyabilen masaüstü uygulamasına yapıştırıp gönderin. Yalnızca kopyalamak veri göndermez.
 
-**0.4.8** · **İstekler ve sonuçlar** bölümünde farklı karelerdeki katmanları birleştirin veya yalnızca metin girin. Seçili plan öğelerini içe aktarın, sonuçları karşılaştırıp onaylayın ya da reddedin. Önceki durumu geçmişten geri yükleyin. [rea.plan/1 · JSON](assets/sample/review-plan.json)
+**Aracı isteği** → **Düzenleme iste** → **Kopyala**
 
 ## Kurulum ve başlatma
 
@@ -83,6 +78,12 @@ Kaydettikten sonra `Geçmiş` → `Ajan isteğini kopyala` yolunu izleyin. Kopya
 
 > HANDOFF.md ile aynı sürümdeki edit.json dosyasını oku. İkinci plandaki değişiklikleri özetle. Özgün dosyayı koru ve önce iki geçişi ve incelenmemiş anahtar kareleri göster. Dosya yüklemeden veya ücretli üretimden önce onayımı bekle.
 
+Başlangıçta ve klasör açarken sistemin seçim penceresi açılır. Mac’te video ve klasörleri aynı pencereden seçebilirsiniz. Video seçmek, son projelere erişmek, klasör sürüklemek veya kayıt konumunu ayarlamak için başlangıçta iptal edin ya da **▾** düğmesine tıklayın.
+
+Varsayılan olarak becerileri ve yöntemi aracı seçer. Ayarlarda her aşama için beceri atayabilirsiniz. Kısmi düzenleme ve üretim isteklerinde kısa bir talimat ile kapsam, kaynak ve onay koşullarını içeren `request.json` dosyasının yolu kopyalanır.
+
+İsteği masaüstü uygulamasında çalıştırın. `$rea-video` kaynağın tamamını analiz edip inceler. `$capsule-cinema` bu sonuçları kullanır. `complete.json` geldiğinde Analiz bölümünden raporları ve eksik dosyaları kontrol edip ZIP dosyasını kaydedin.
+
 ### Yalnızca eskiz değişikliklerini gönderme
 
 **Geçmiş → Değişiklikler → sürüm → Eskiz → Özel istek**
@@ -105,6 +106,29 @@ Remake257 projesinde 20 ile 29. saniyeler arasında bisküvileri şampuan köpü
 **Örnek çıktılar**　[HANDOFF.md](assets/sample/tr/HANDOFF.md) · [edit.json](assets/sample/tr/edit.json) · [remake/intent.yaml](assets/sample/tr/remake/intent.yaml)
 
 Dosya yolları kısaltılmıştır. Üretimde kendi kaydettiğiniz dosyaları kullanın.
+
+## Düzenleme araçları ve kısayollar
+
+### Hızlı işlemler `⌘K / Ctrl+K`
+
+Ayarlar, oyuncular, gelişmiş yapım ve geçmiş için **☰** menüsünü açın. Soldan bir katman seçin, videonun altındaki araçlarla işaretleyin ve talimatı sağa yazın. Uygulamak veya iptal etmek için **•••** menüsünü açın.
+
+**Sürümü kaydet** `⌘S / Ctrl+S` · ☑ **Aracı isteği** → `request.json` · **İstekler ve sonuçlar**
+
+**Tüm aralık** · Toplu seçim geçerli videoyla eşleşen katmanları ekler. Diğer videoların katmanlarını tek tek seçip kopyalamadan önce onaylayın. Gelen sonucu karşılaştırmak için aynı isteği yeniden açın.
+
+**⚙ Tercihler** · macOS `⌘,` · Windows / Linux `Ctrl+,` · Genel · Arayüz dili · Klavye kısayolları · Eskiz · Zaman çizelgesi · Aracı talimatları
+
+Proje tek bir çizim alanında açılır. Film şeridinde sürükleyerek aralığı seçin. **D** kalemi seçer, **Esc** çizgileri silmeden aracı bırakır. Katmana dönmek için karta tıklayın. Seçilen değişiklikleri uyguladıktan veya kopyaladıktan sonra çizmeye devam edebilirsiniz. İptal yalnızca son uygulamadan sonraki değişiklikleri siler.
+
+REA analizini görmek için G kanalında bir birim seçin. Yapım bölümünde modeli ve tarifi belirleyip Dry Run ile değişiklikleri denetleyin. İlk ve son kareleri ayrı ayrı ayarlayın.
+
+`plan.json` · `gemini/index.html` · `.video-capsule.zip`
+
+**[Yerel denetim](../AGENTS.md)** · Etkinleştir → Oturum kimliğini kopyala<br>
+Bu bilgisayardaki bir ajan geçerli projenin karelerini ve düzenleme durumunu okuyabilir, eskizleri düzenleyip kaydedebilir. Elle müdahale otomasyonu duraklatır. Proje değiştiğinde veya 15 dakika istek gelmediğinde oturum sona erer.
+
+**İstekler ve sonuçlar** bölümünde farklı karelerdeki katmanları birleştirin veya yalnızca metin girin. Seçili plan öğelerini içe aktarın, sonuçları karşılaştırıp onaylayın ya da reddedin. Önceki durumu geçmişten geri yükleyin. [rea.plan/1 · JSON](assets/sample/review-plan.json)
 
 ## Sık sorulan sorular
 

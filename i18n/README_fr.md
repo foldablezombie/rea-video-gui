@@ -1,43 +1,38 @@
-# <img src="assets/mark.svg" width="34" height="34" alt=""> rea-video-gui 0.4.8
+<div align="center"><h1><img src="assets/mark.svg" width="34" height="34" alt=""> rea-video-gui</h1>
 
-[English](../README.md) · [简体中文](README_zh.md) · [Русский](README_ru.md) · [日本語](README_ja.md) · [한국어](README_ko.md) · [Español](README_es.md) · [Português](README_pt.md) · **Français** · [Deutsch](README_de.md) · [Tiếng Việt](README_vi.md) · [বাংলা](README_bn.md) · [Türkçe](README_tr.md)
+[English](../README.md) | [한국어](README_ko.md) | [简体中文](README_zh.md) | [Русский](README_ru.md) | [日本語](README_ja.md) | [Español](README_es.md) | [Português](README_pt.md) | **Français** | [Deutsch](README_de.md) | [Tiếng Việt](README_vi.md) | [বাংলা](README_bn.md) | [Türkçe](README_tr.md)
 
-### 0.4.8 · Actions rapides `⌘K / Ctrl+K`
+**Indiquez les retouches sur l’image et confiez-les à votre assistant IA habituel.**
 
-Le menu **☰** regroupe les réglages, la distribution, la production avancée et l’historique. Choisissez un calque à gauche, annotez la vidéo avec les outils situés dessous et écrivez les consignes à droite. Ouvrez **•••** pour appliquer ou annuler la modification.
+Ouvrez une vidéo, sélectionnez un passage et dessinez sur l’image. rea-video-gui regroupe les retouches sélectionnées sans demander de clé API.
 
-**Enregistrer la version** `⌘S / Ctrl+S` · ☑ **Requête à l’agent** → `request.json` · **Demandes et résultats**
+[**v0.4.8**](https://github.com/foldablezombie/rea-video-gui/releases/tag/v0.4.8) · [macOS (Apple Silicon)](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.8/rea-video-gui-0.4.8-macos-arm64.zip) · [Windows x64](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.8/rea-video-gui-0.4.8-windows-x64.zip) · [Linux x64](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.8/rea-video-gui-0.4.8-linux-x64.tar.gz)
 
-**Toute la plage** · La sélection groupée ajoute les calques de la vidéo actuelle. Cochez séparément ceux des autres vidéos et confirmez avant de copier. Rouvrez la demande pour comparer le résultat reçu.
+</div>
 
-## Modifiez un seul plan en gardant le rythme du montage.
+## Vous avez déjà un abonnement à un service d’IA ?
 
-Au démarrage et à l’ouverture d’un dossier, l’application affiche la fenêtre de sélection du système. Sur Mac, choisissez un dossier ou une vidéo dans la même fenêtre. Annulez au démarrage ou cliquez sur **▾** pour accéder aux vidéos, aux projets récents, au glisser-déposer et au dossier de sauvegarde.
+À force de réanalyser et de retoucher le même plan, **les frais d’API peuvent dépasser le prix d’un abonnement mensuel à une application d’IA.** Si votre abonnement couvre cette tâche et qu’il vous reste du quota, vous pouvez essayer plusieurs versions sans payer l’API en plus.
 
-Par défaut, l’agent choisit les compétences et la méthode. Vous pouvez les attribuer par étape dans les préférences. Pour une retouche ou une production, le texte copié inclut une consigne courte et le chemin de `request.json` qui précise le périmètre, les références et les autorisations.
+Le montage et la comparaison en local ne nécessitent aucun compte. Les limites de votre forfait s’appliquent et la génération vidéo peut être facturée séparément.
 
-Exécutez la demande dans le client de bureau. `$rea-video` analyse et vérifie la source. `$capsule-cinema` réutilise les résultats. Après réception de `complete.json`, vérifiez les rapports et les fichiers manquants dans Analyse, puis enregistrez le ZIP.
-
-Ouvrez une vidéo ou une analyse REA Video et délimitez un passage sur la timeline. Rédigez des consignes pour un agent IA ou assemblez vos propres images et sons. Le montage local ne demande ni compte ni clé API.
-
-**[Télécharger l’exemple · ZIP](assets/sample/Sail.zip)**　·　[Voir le résultat · MP4](assets/sample/Sail-edit.mp4)　·　[Guide pratique](guides/fr.md)
+<div align="center">
 
 ![À gauche, la vidéo d’origine. À droite, le montage. Sur les six secondes de navigation, seule la séquence de 2 à 4 secondes passe en nuit.](assets/sail.gif)
 
-*À gauche, la vidéo d’origine. À droite, le montage. Sur les six secondes de navigation, seule la séquence de 2 à 4 secondes passe en nuit.*
+*À gauche, la vidéo d’origine. À droite, le montage. Sur les six secondes de navigation, seule la séquence de 2 à 4 secondes passe en nuit. Le fichier Night.mp4 fourni dans le ZIP permet de tester le montage sans générer de vidéo par IA.*
 
-**⚙ Préférences** · macOS `⌘,` · Windows / Linux `Ctrl+,` · Général · Langue d’affichage · Raccourcis clavier · Croquis · Chronologie · Instructions à l’agent
+**[Télécharger l’exemple · ZIP](assets/sample/Sail.zip)**　·　[Voir le résultat · MP4](assets/sample/Sail-edit.mp4)　·　[Guide pratique](guides/fr.md)
 
-**0.4.8** · Le projet s’ouvre sur un canevas unique. Sélectionnez une plage sur la pellicule. **D** active le stylo et **Esc** désactive l’outil sans effacer les traits. Cliquez sur une fiche pour retrouver le calque. Vous pouvez continuer à dessiner après avoir appliqué ou copié les retouches choisies. Annuler abandonne uniquement les changements depuis la dernière application.
+</div>
 
-Sélectionnez une unité sur la piste G pour consulter l’analyse REA. Choisissez un modèle et une recette dans Production et vérifiez les modifications avec Dry Run. Définissez séparément les images de début et de fin.
+## Essayez cette consigne
 
-`plan.json` · `gemini/index.html` · `.video-capsule.zip`
+> Entre 2 et 4 secondes, remplace uniquement le ciel par un ciel nocturne. Garde le cap du bateau et le cadrage. Montre-moi une image clé avant de générer la vidéo.
 
-**[Contrôle local](../AGENTS.md)** · Activer → Copier l’ID de session  
-Un agent sur cet ordinateur peut lire les images et l’état du projet, modifier les croquis et enregistrer les changements. Une action manuelle suspend l’automatisation. La session prend fin au changement de projet ou après 15 minutes sans requête.
+Sélectionnez le passage, écrivez votre consigne et vérifiez les calques cochés. Collez la demande et le chemin de `request.json` dans un assistant de bureau qui peut lire le dossier du projet, puis envoyez le message. La copie seule ne transmet rien.
 
-**0.4.8** · Dans **Demandes et résultats**, regroupez les calques de plusieurs images ou rédigez une consigne. Importez les éléments choisis, comparez puis validez ou refusez le résultat. Restaurez la version précédente depuis l’historique. [rea.plan/1 · JSON](assets/sample/review-plan.json)
+**Requête à l’agent** → **Préparer les retouches** → **Copier**
 
 ## Installation et lancement
 
@@ -83,6 +78,12 @@ Après l’enregistrement, choisissez `Historique` → `Copier la demande à l�
 
 > Lis HANDOFF.md et le fichier edit.json de la même version. Résume les modifications du deuxième plan. Conserve l’original et montre-moi d’abord les deux raccords et les images clés à vérifier. Attends mon accord avant tout envoi de fichiers ou toute génération payante.
 
+Au démarrage et à l’ouverture d’un dossier, l’application affiche la fenêtre de sélection du système. Sur Mac, choisissez un dossier ou une vidéo dans la même fenêtre. Annulez au démarrage ou cliquez sur **▾** pour accéder aux vidéos, aux projets récents, au glisser-déposer et au dossier de sauvegarde.
+
+Par défaut, l’agent choisit les compétences et la méthode. Vous pouvez les attribuer par étape dans les préférences. Pour une retouche ou une production, le texte copié inclut une consigne courte et le chemin de `request.json` qui précise le périmètre, les références et les autorisations.
+
+Exécutez la demande dans le client de bureau. `$rea-video` analyse et vérifie la source. `$capsule-cinema` réutilise les résultats. Après réception de `complete.json`, vérifiez les rapports et les fichiers manquants dans Analyse, puis enregistrez le ZIP.
+
 ### Transmettre uniquement les modifications du croquis
 
 **Historique → Modifications → version → Croquis → Demande personnalisée**
@@ -105,6 +106,29 @@ Dans Remake257, remplace les biscuits par de la mousse de shampoing entre 20 et 
 **Exemples de fichiers**　[HANDOFF.md](assets/sample/fr/HANDOFF.md) · [edit.json](assets/sample/fr/edit.json) · [remake/intent.yaml](assets/sample/fr/remake/intent.yaml)
 
 Les chemins sont simplifiés. Utilisez vos propres enregistrements pour la production.
+
+## Outils et raccourcis de montage
+
+### Actions rapides `⌘K / Ctrl+K`
+
+Le menu **☰** regroupe les réglages, la distribution, la production avancée et l’historique. Choisissez un calque à gauche, annotez la vidéo avec les outils situés dessous et écrivez les consignes à droite. Ouvrez **•••** pour appliquer ou annuler la modification.
+
+**Enregistrer la version** `⌘S / Ctrl+S` · ☑ **Requête à l’agent** → `request.json` · **Demandes et résultats**
+
+**Toute la plage** · La sélection groupée ajoute les calques de la vidéo actuelle. Cochez séparément ceux des autres vidéos et confirmez avant de copier. Rouvrez la demande pour comparer le résultat reçu.
+
+**⚙ Préférences** · macOS `⌘,` · Windows / Linux `Ctrl+,` · Général · Langue d’affichage · Raccourcis clavier · Croquis · Chronologie · Instructions à l’agent
+
+Le projet s’ouvre sur un canevas unique. Sélectionnez une plage sur la pellicule. **D** active le stylo et **Esc** désactive l’outil sans effacer les traits. Cliquez sur une fiche pour retrouver le calque. Vous pouvez continuer à dessiner après avoir appliqué ou copié les retouches choisies. Annuler abandonne uniquement les changements depuis la dernière application.
+
+Sélectionnez une unité sur la piste G pour consulter l’analyse REA. Choisissez un modèle et une recette dans Production et vérifiez les modifications avec Dry Run. Définissez séparément les images de début et de fin.
+
+`plan.json` · `gemini/index.html` · `.video-capsule.zip`
+
+**[Contrôle local](../AGENTS.md)** · Activer → Copier l’ID de session<br>
+Un agent sur cet ordinateur peut lire les images et l’état du projet, modifier les croquis et enregistrer les changements. Une action manuelle suspend l’automatisation. La session prend fin au changement de projet ou après 15 minutes sans requête.
+
+Dans **Demandes et résultats**, regroupez les calques de plusieurs images ou rédigez une consigne. Importez les éléments choisis, comparez puis validez ou refusez le résultat. Restaurez la version précédente depuis l’historique. [rea.plan/1 · JSON](assets/sample/review-plan.json)
 
 ## Questions fréquentes
 

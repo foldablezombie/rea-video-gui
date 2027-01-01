@@ -1,43 +1,38 @@
-# <img src="assets/mark.svg" width="34" height="34" alt=""> rea-video-gui 0.4.8
+<div align="center"><h1><img src="assets/mark.svg" width="34" height="34" alt=""> rea-video-gui</h1>
 
-[English](../README.md) · [简体中文](README_zh.md) · [Русский](README_ru.md) · [日本語](README_ja.md) · [한국어](README_ko.md) · [Español](README_es.md) · [Português](README_pt.md) · [Français](README_fr.md) · [Deutsch](README_de.md) · **Tiếng Việt** · [বাংলা](README_bn.md) · [Türkçe](README_tr.md)
+[English](../README.md) | [한국어](README_ko.md) | [简体中文](README_zh.md) | [Русский](README_ru.md) | [日本語](README_ja.md) | [Español](README_es.md) | [Português](README_pt.md) | [Français](README_fr.md) | [Deutsch](README_de.md) | **Tiếng Việt** | [বাংলা](README_bn.md) | [Türkçe](README_tr.md)
 
-### 0.4.8 · Thao tác nhanh `⌘K / Ctrl+K`
+**Đánh dấu chỗ cần sửa trên video rồi gửi yêu cầu cho trợ lý AI bạn đang dùng.**
 
-Mở **☰** để xem cài đặt, phân vai, sản xuất nâng cao và lịch sử. Chọn lớp bên trái, đánh dấu bằng công cụ dưới video và nhập chỉ dẫn bên phải. Mở **•••** để áp dụng hoặc hủy chỉnh sửa.
+Mở video, chọn đoạn cần sửa và vẽ lên khung hình. rea-video-gui chỉ tổng hợp những thay đổi bạn chọn và không yêu cầu khóa API.
 
-**Lưu phiên bản** `⌘S / Ctrl+S` · ☑ **Yêu cầu tác nhân** → `request.json` · **Yêu cầu và kết quả**
+[**v0.4.8**](https://github.com/foldablezombie/rea-video-gui/releases/tag/v0.4.8) · [macOS (Apple Silicon)](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.8/rea-video-gui-0.4.8-macos-arm64.zip) · [Windows x64](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.8/rea-video-gui-0.4.8-windows-x64.zip) · [Linux x64](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.8/rea-video-gui-0.4.8-linux-x64.tar.gz)
 
-**Chọn cả đoạn** · Chọn hàng loạt sẽ thêm các lớp khớp với video hiện tại. Chọn riêng các lớp từ video khác và xác nhận trước khi sao chép. Mở lại yêu cầu để so sánh kết quả nhận được.
+</div>
 
-## Thay một cảnh mà vẫn giữ nhịp dựng của cả video.
+## Bạn đã đăng ký một gói AI?
 
-Ứng dụng mở hộp thoại của hệ điều hành khi khởi động hoặc khi mở thư mục. Trên Mac, bạn có thể chọn video hoặc thư mục trong cùng một cửa sổ. Hủy khi khởi động hoặc nhấn **▾** để chọn video, mở dự án gần đây, kéo thả thư mục hoặc chọn nơi lưu.
+Khi bạn phân tích và chỉnh sửa một cảnh nhiều lần, **phí API có thể vượt quá giá thuê bao ứng dụng AI hằng tháng.** Nếu gói AI của bạn hỗ trợ tác vụ đó và vẫn còn hạn mức, bạn có thể thử nhiều phương án mà không phải trả thêm phí API.
 
-Theo mặc định, tác nhân tự chọn kỹ năng và phương pháp. Bạn có thể chỉ định kỹ năng cho từng bước trong cài đặt. Với chỉnh sửa từng phần hoặc sản xuất, nội dung sao chép gồm chỉ dẫn ngắn và đường dẫn đến `request.json` chứa phạm vi, tài liệu và yêu cầu phê duyệt.
+Bạn không cần tài khoản để chỉnh sửa và so sánh trên máy. Hạn mức của gói AI vẫn áp dụng và việc tạo video có thể tính phí riêng.
 
-Chạy yêu cầu trong ứng dụng máy tính. `$rea-video` phân tích và kiểm tra toàn bộ video. `$capsule-cinema` dùng lại kết quả để sản xuất. Khi nhận `complete.json`, hãy xem báo cáo, kiểm tra tệp còn thiếu trong mục Phân tích và lưu ZIP.
-
-Mở video hoặc bản phân tích của REA Video rồi chọn một đoạn trên dòng thời gian. Bạn có thể viết chỉ dẫn cho trợ lý AI hoặc ghép hình và tiếng có sẵn. Chỉnh sửa trên máy không cần tài khoản hay khóa API.
-
-**[Tải ví dụ · ZIP](assets/sample/Sail.zip)**　·　[Xem thành phẩm · MP4](assets/sample/Sail-edit.mp4)　·　[Hướng dẫn](guides/vi.md)
+<div align="center">
 
 ![Bên trái là bản gốc, bên phải là bản dựng. Trong sáu giây thuyền lướt trên biển, chỉ đoạn từ giây 2 đến giây 4 chuyển sang ban đêm.](assets/sail.gif)
 
-*Bên trái là bản gốc, bên phải là bản dựng. Trong sáu giây thuyền lướt trên biển, chỉ đoạn từ giây 2 đến giây 4 chuyển sang ban đêm.*
+*Bên trái là bản gốc, bên phải là bản dựng. Trong sáu giây thuyền lướt trên biển, chỉ đoạn từ giây 2 đến giây 4 chuyển sang ban đêm. Dùng tệp Night.mp4 trong gói ZIP để thử mà không cần tạo video bằng AI.*
 
-**⚙ Tùy chọn** · macOS `⌘,` · Windows / Linux `Ctrl+,` · Chung · Ngôn ngữ hiển thị · Phím tắt · Phác thảo · Dòng thời gian · Chỉ dẫn cho tác nhân
+**[Tải ví dụ · ZIP](assets/sample/Sail.zip)**　·　[Xem thành phẩm · MP4](assets/sample/Sail-edit.mp4)　·　[Hướng dẫn](guides/vi.md)
 
-**0.4.8** · Dự án mở ngay trên một khung vẽ. Kéo trên dải khung hình để chọn khoảng. **D** chọn bút, **Esc** bỏ công cụ và giữ các nét đã vẽ. Nhấn vào thẻ để tiếp tục với lớp đó. Sau khi áp dụng hoặc sao chép các chỉnh sửa đã chọn, bạn có thể vẽ tiếp. Hủy chỉ bỏ thay đổi kể từ lần áp dụng gần nhất.
+</div>
 
-Chọn đơn vị trên rãnh G để xem phân tích REA. Chọn mô hình và công thức trong Sản xuất, sau đó kiểm tra thay đổi với Dry Run. Đặt riêng khung đầu và cuối.
+## Thử yêu cầu sau
 
-`plan.json` · `gemini/index.html` · `.video-capsule.zip`
+> Từ giây thứ 2 đến giây thứ 4, chỉ đổi bầu trời thành trời đêm. Giữ nguyên hướng đi của thuyền và bố cục. Cho tôi xem một khung hình chính trước khi tạo video.
 
-**[Điều khiển cục bộ](../AGENTS.md)** · Bật điều khiển → Sao chép ID phiên  
-Tác nhân trên máy này có thể đọc khung hình và trạng thái dự án, chỉnh sửa bản phác thảo và lưu thay đổi. Thao tác thủ công sẽ tạm dừng tự động hóa. Phiên kết thúc khi đổi dự án hoặc sau 15 phút không có yêu cầu.
+Chọn đoạn, nhập chỉ dẫn và kiểm tra các lớp đã đánh dấu. Dán yêu cầu cùng đường dẫn `request.json` vào ứng dụng AI trên máy có quyền đọc thư mục dự án rồi gửi. Thao tác sao chép không tự gửi dữ liệu.
 
-**0.4.8** · Trong **Yêu cầu và kết quả**, nhóm các lớp từ nhiều khung hình hoặc chỉ nhập văn bản. Nhập các mục đã chọn, so sánh rồi duyệt hoặc từ chối kết quả. Dùng lịch sử để khôi phục trạng thái trước. [rea.plan/1 · JSON](assets/sample/review-plan.json)
+**Yêu cầu tác nhân** → **Chuẩn bị sửa** → **Sao chép**
 
 ## Cài đặt và khởi chạy
 
@@ -83,6 +78,12 @@ Sau khi lưu, chọn `Lịch sử` → `Sao chép yêu cầu cho trợ lý`. G�
 
 > Đọc HANDOFF.md và edit.json cùng phiên bản. Tóm tắt các thay đổi ở cảnh thứ hai. Giữ nguyên bản gốc và cho tôi xem trước hai điểm nối cùng các khung hình chính chưa duyệt. Chờ tôi đồng ý trước khi tải tệp lên hoặc tạo nội dung có tính phí.
 
+Ứng dụng mở hộp thoại của hệ điều hành khi khởi động hoặc khi mở thư mục. Trên Mac, bạn có thể chọn video hoặc thư mục trong cùng một cửa sổ. Hủy khi khởi động hoặc nhấn **▾** để chọn video, mở dự án gần đây, kéo thả thư mục hoặc chọn nơi lưu.
+
+Theo mặc định, tác nhân tự chọn kỹ năng và phương pháp. Bạn có thể chỉ định kỹ năng cho từng bước trong cài đặt. Với chỉnh sửa từng phần hoặc sản xuất, nội dung sao chép gồm chỉ dẫn ngắn và đường dẫn đến `request.json` chứa phạm vi, tài liệu và yêu cầu phê duyệt.
+
+Chạy yêu cầu trong ứng dụng máy tính. `$rea-video` phân tích và kiểm tra toàn bộ video. `$capsule-cinema` dùng lại kết quả để sản xuất. Khi nhận `complete.json`, hãy xem báo cáo, kiểm tra tệp còn thiếu trong mục Phân tích và lưu ZIP.
+
 ### Chỉ gửi thay đổi của bản phác thảo
 
 **Lịch sử → Thay đổi → phiên bản → Phác thảo → Yêu cầu tùy chỉnh**
@@ -105,6 +106,29 @@ Trong Remake257, từ giây 20 đến 29, thay bánh quy bằng bọt dầu gộ
 **Tệp xuất mẫu**　[HANDOFF.md](assets/sample/vi/HANDOFF.md) · [edit.json](assets/sample/vi/edit.json) · [remake/intent.yaml](assets/sample/vi/remake/intent.yaml)
 
 Đường dẫn đã được rút gọn. Khi sản xuất, hãy dùng các tệp bạn đã lưu.
+
+## Công cụ và phím tắt chỉnh sửa
+
+### Thao tác nhanh `⌘K / Ctrl+K`
+
+Mở **☰** để xem cài đặt, phân vai, sản xuất nâng cao và lịch sử. Chọn lớp bên trái, đánh dấu bằng công cụ dưới video và nhập chỉ dẫn bên phải. Mở **•••** để áp dụng hoặc hủy chỉnh sửa.
+
+**Lưu phiên bản** `⌘S / Ctrl+S` · ☑ **Yêu cầu tác nhân** → `request.json` · **Yêu cầu và kết quả**
+
+**Chọn cả đoạn** · Chọn hàng loạt sẽ thêm các lớp khớp với video hiện tại. Chọn riêng các lớp từ video khác và xác nhận trước khi sao chép. Mở lại yêu cầu để so sánh kết quả nhận được.
+
+**⚙ Tùy chọn** · macOS `⌘,` · Windows / Linux `Ctrl+,` · Chung · Ngôn ngữ hiển thị · Phím tắt · Phác thảo · Dòng thời gian · Chỉ dẫn cho tác nhân
+
+Dự án mở ngay trên một khung vẽ. Kéo trên dải khung hình để chọn khoảng. **D** chọn bút, **Esc** bỏ công cụ và giữ các nét đã vẽ. Nhấn vào thẻ để tiếp tục với lớp đó. Sau khi áp dụng hoặc sao chép các chỉnh sửa đã chọn, bạn có thể vẽ tiếp. Hủy chỉ bỏ thay đổi kể từ lần áp dụng gần nhất.
+
+Chọn đơn vị trên rãnh G để xem phân tích REA. Chọn mô hình và công thức trong Sản xuất, sau đó kiểm tra thay đổi với Dry Run. Đặt riêng khung đầu và cuối.
+
+`plan.json` · `gemini/index.html` · `.video-capsule.zip`
+
+**[Điều khiển cục bộ](../AGENTS.md)** · Bật điều khiển → Sao chép ID phiên<br>
+Tác nhân trên máy này có thể đọc khung hình và trạng thái dự án, chỉnh sửa bản phác thảo và lưu thay đổi. Thao tác thủ công sẽ tạm dừng tự động hóa. Phiên kết thúc khi đổi dự án hoặc sau 15 phút không có yêu cầu.
+
+Trong **Yêu cầu và kết quả**, nhóm các lớp từ nhiều khung hình hoặc chỉ nhập văn bản. Nhập các mục đã chọn, so sánh rồi duyệt hoặc từ chối kết quả. Dùng lịch sử để khôi phục trạng thái trước. [rea.plan/1 · JSON](assets/sample/review-plan.json)
 
 ## Câu hỏi thường gặp
 

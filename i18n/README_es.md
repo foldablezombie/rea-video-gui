@@ -1,43 +1,38 @@
-# <img src="assets/mark.svg" width="34" height="34" alt=""> rea-video-gui 0.4.8
+<div align="center"><h1><img src="assets/mark.svg" width="34" height="34" alt=""> rea-video-gui</h1>
 
-[English](../README.md) · [简体中文](README_zh.md) · [Русский](README_ru.md) · [日本語](README_ja.md) · [한국어](README_ko.md) · **Español** · [Português](README_pt.md) · [Français](README_fr.md) · [Deutsch](README_de.md) · [Tiếng Việt](README_vi.md) · [বাংলা](README_bn.md) · [Türkçe](README_tr.md)
+[English](../README.md) | [한국어](README_ko.md) | [简体中文](README_zh.md) | [Русский](README_ru.md) | [日本語](README_ja.md) | **Español** | [Português](README_pt.md) | [Français](README_fr.md) | [Deutsch](README_de.md) | [Tiếng Việt](README_vi.md) | [বাংলা](README_bn.md) | [Türkçe](README_tr.md)
 
-### 0.4.8 · Acciones rápidas `⌘K / Ctrl+K`
+**Marca el cambio sobre el vídeo y pásalo a tu asistente de IA habitual.**
 
-Abre **☰** para acceder a los ajustes, el reparto, la producción avanzada y el historial. Selecciona una capa a la izquierda, marca el vídeo con las herramientas de abajo y escribe las instrucciones a la derecha. Usa **•••** para aplicar o cancelar.
+Abre un vídeo, elige un tramo y dibuja sobre el fotograma. rea-video-gui prepara una solicitud con los cambios seleccionados sin pedirte una clave de API.
 
-**Guardar versión** `⌘S / Ctrl+S` · ☑ **Pedir al agente** → `request.json` · **Solicitudes y resultados**
+[**v0.4.8**](https://github.com/foldablezombie/rea-video-gui/releases/tag/v0.4.8) · [macOS (Apple Silicon)](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.8/rea-video-gui-0.4.8-macos-arm64.zip) · [Windows x64](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.8/rea-video-gui-0.4.8-windows-x64.zip) · [Linux x64](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.8/rea-video-gui-0.4.8-linux-x64.tar.gz)
 
-**Todo el tramo** · La selección en grupo añade capas del vídeo actual. Selecciona las de otros vídeos por separado y confírmalas antes de copiar. Vuelve a abrir la solicitud para comparar el resultado recibido.
+</div>
 
-## Cambia un plano sin tocar el resto del montaje.
+## ¿Ya pagas una suscripción de IA?
 
-Al iniciar la aplicación o abrir una carpeta aparece el selector del sistema. En Mac puedes elegir vídeos y carpetas en la misma ventana. Cancela al inicio o pulsa **▾** para elegir un vídeo, abrir proyectos recientes, arrastrar carpetas o cambiar la ubicación de guardado.
+Si analizas y retocas un plano muchas veces, **el uso de la API puede costar más que la suscripción mensual a una aplicación de IA.** Si tu suscripción admite esa tarea y aún tienes cuota disponible, puedes probar varias versiones sin pagar la API por separado.
 
-El agente elige las habilidades y el método por defecto. Puedes asignarlas por etapa en Preferencias. Para una edición parcial o una producción, se copian una instrucción breve y la ruta de `request.json`, que contiene el alcance, las referencias y las aprobaciones necesarias.
+La edición y la comparación locales no requieren cuenta. Se mantienen los límites de tu plan y generar vídeo puede tener un coste adicional.
 
-Ejecuta la solicitud en el cliente de escritorio. `$rea-video` analiza y revisa el original. `$capsule-cinema` reutiliza los resultados. Cuando llegue `complete.json`, revisa los informes y los archivos que faltan en Análisis y guarda el ZIP.
-
-Abre un vídeo o un análisis de REA Video y marca un tramo en la línea de tiempo. Escribe indicaciones para un agente de IA o monta tus propios clips y pistas de audio. Para editar en local no necesitas cuenta ni clave de API.
-
-**[Descargar ejemplo · ZIP](assets/sample/Sail.zip)**　·　[Ver el resultado · MP4](assets/sample/Sail-edit.mp4)　·　[Guía de uso](guides/es.md)
+<div align="center">
 
 ![A la izquierda, el original. A la derecha, la edición. Solo se hace de noche entre los segundos 2 y 4 de un total de seis.](assets/sail.gif)
 
-*A la izquierda, el original. A la derecha, la edición. Solo se hace de noche entre los segundos 2 y 4 de un total de seis.*
+*A la izquierda, el original. A la derecha, la edición. Solo se hace de noche entre los segundos 2 y 4 de un total de seis. El ZIP incluye Night.mp4 para que puedas probarlo sin generar vídeo con IA.*
 
-**⚙ Preferencias** · macOS `⌘,` · Windows / Linux `Ctrl+,` · General · Idioma de la interfaz · Atajos de teclado · Boceto · Línea de tiempo · Instrucciones del agente
+**[Descargar ejemplo · ZIP](assets/sample/Sail.zip)**　·　[Ver el resultado · MP4](assets/sample/Sail-edit.mp4)　·　[Guía de uso](guides/es.md)
 
-**0.4.8** · El proyecto se abre en un solo lienzo. Arrastra sobre la tira de fotogramas para elegir un intervalo. **D** selecciona el lápiz y **Esc** desactiva la herramienta sin borrar trazos. Pulsa una tarjeta para retomar la capa. Tras aplicar o copiar los cambios seleccionados puedes seguir dibujando. Cancelar descarta solo los cambios desde la última aplicación.
+</div>
 
-Selecciona una unidad de la pista G para ver el análisis REA. Elige modelo y receta en Producción y revisa los cambios con Dry Run. Puedes asignar por separado el primer y el último fotograma.
+## Prueba esta instrucción
 
-`plan.json` · `gemini/index.html` · `.video-capsule.zip`
+> Del segundo 2 al 4, cambia solo el cielo para que sea de noche. Mantén el rumbo del barco y el encuadre. Muéstrame un fotograma clave antes de generar el vídeo.
 
-**[Control local](../AGENTS.md)** · Activar control → Copiar ID de sesión  
-Un agente de este equipo puede leer los fotogramas y el estado del proyecto, editar bocetos y guardar cambios. La interacción manual pausa la automatización. La sesión termina al cambiar de proyecto o tras 15 minutos sin solicitudes.
+Selecciona el tramo, escribe la instrucción y revisa las capas marcadas. Pega el texto y la ruta de `request.json` en un asistente de escritorio con acceso a la carpeta del proyecto y envíalos. Copiar no envía nada.
 
-**0.4.8** · En **Solicitudes y resultados**, agrupa capas de varios fotogramas o escribe una instrucción. Importa los elementos elegidos, compara y aprueba o rechaza el resultado. Restaura el estado anterior en el historial. [rea.plan/1 · JSON](assets/sample/review-plan.json)
+**Pedir al agente** → **Preparar cambios** → **Copiar**
 
 ## Instalación y arranque
 
@@ -83,6 +78,12 @@ Tras guardar, elige `Historial` → `Copiar petición al agente`. Envía la ruta
 
 > Lee HANDOFF.md y el edit.json de la misma versión. Resume los cambios del segundo plano. Conserva el original y enséñame primero ambos empalmes y los fotogramas clave pendientes. Espera mi autorización antes de subir archivos o iniciar una generación de pago.
 
+Al iniciar la aplicación o abrir una carpeta aparece el selector del sistema. En Mac puedes elegir vídeos y carpetas en la misma ventana. Cancela al inicio o pulsa **▾** para elegir un vídeo, abrir proyectos recientes, arrastrar carpetas o cambiar la ubicación de guardado.
+
+El agente elige las habilidades y el método por defecto. Puedes asignarlas por etapa en Preferencias. Para una edición parcial o una producción, se copian una instrucción breve y la ruta de `request.json`, que contiene el alcance, las referencias y las aprobaciones necesarias.
+
+Ejecuta la solicitud en el cliente de escritorio. `$rea-video` analiza y revisa el original. `$capsule-cinema` reutiliza los resultados. Cuando llegue `complete.json`, revisa los informes y los archivos que faltan en Análisis y guarda el ZIP.
+
 ### Enviar solo los cambios del boceto
 
 **Historial → Cambios → versión → Boceto → Solicitud personalizada**
@@ -105,6 +106,29 @@ En Remake257, sustituye las galletas por espuma de champú del segundo 20 al 29.
 **Archivos de ejemplo**　[HANDOFF.md](assets/sample/es/HANDOFF.md) · [edit.json](assets/sample/es/edit.json) · [remake/intent.yaml](assets/sample/es/remake/intent.yaml)
 
 Las rutas se han simplificado. Para producir el vídeo usa tus propios archivos guardados.
+
+## Herramientas y atajos de edición
+
+### Acciones rápidas `⌘K / Ctrl+K`
+
+Abre **☰** para acceder a los ajustes, el reparto, la producción avanzada y el historial. Selecciona una capa a la izquierda, marca el vídeo con las herramientas de abajo y escribe las instrucciones a la derecha. Usa **•••** para aplicar o cancelar.
+
+**Guardar versión** `⌘S / Ctrl+S` · ☑ **Pedir al agente** → `request.json` · **Solicitudes y resultados**
+
+**Todo el tramo** · La selección en grupo añade capas del vídeo actual. Selecciona las de otros vídeos por separado y confírmalas antes de copiar. Vuelve a abrir la solicitud para comparar el resultado recibido.
+
+**⚙ Preferencias** · macOS `⌘,` · Windows / Linux `Ctrl+,` · General · Idioma de la interfaz · Atajos de teclado · Boceto · Línea de tiempo · Instrucciones del agente
+
+El proyecto se abre en un solo lienzo. Arrastra sobre la tira de fotogramas para elegir un intervalo. **D** selecciona el lápiz y **Esc** desactiva la herramienta sin borrar trazos. Pulsa una tarjeta para retomar la capa. Tras aplicar o copiar los cambios seleccionados puedes seguir dibujando. Cancelar descarta solo los cambios desde la última aplicación.
+
+Selecciona una unidad de la pista G para ver el análisis REA. Elige modelo y receta en Producción y revisa los cambios con Dry Run. Puedes asignar por separado el primer y el último fotograma.
+
+`plan.json` · `gemini/index.html` · `.video-capsule.zip`
+
+**[Control local](../AGENTS.md)** · Activar control → Copiar ID de sesión<br>
+Un agente de este equipo puede leer los fotogramas y el estado del proyecto, editar bocetos y guardar cambios. La interacción manual pausa la automatización. La sesión termina al cambiar de proyecto o tras 15 minutos sin solicitudes.
+
+En **Solicitudes y resultados**, agrupa capas de varios fotogramas o escribe una instrucción. Importa los elementos elegidos, compara y aprueba o rechaza el resultado. Restaura el estado anterior en el historial. [rea.plan/1 · JSON](assets/sample/review-plan.json)
 
 ## Preguntas frecuentes
 

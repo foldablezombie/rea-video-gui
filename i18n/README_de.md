@@ -1,43 +1,38 @@
-# <img src="assets/mark.svg" width="34" height="34" alt=""> rea-video-gui 0.4.8
+<div align="center"><h1><img src="assets/mark.svg" width="34" height="34" alt=""> rea-video-gui</h1>
 
-[English](../README.md) · [简体中文](README_zh.md) · [Русский](README_ru.md) · [日本語](README_ja.md) · [한국어](README_ko.md) · [Español](README_es.md) · [Português](README_pt.md) · [Français](README_fr.md) · **Deutsch** · [Tiếng Việt](README_vi.md) · [বাংলা](README_bn.md) · [Türkçe](README_tr.md)
+[English](../README.md) | [한국어](README_ko.md) | [简体中文](README_zh.md) | [Русский](README_ru.md) | [日本語](README_ja.md) | [Español](README_es.md) | [Português](README_pt.md) | [Français](README_fr.md) | **Deutsch** | [Tiếng Việt](README_vi.md) | [বাংলা](README_bn.md) | [Türkçe](README_tr.md)
 
-### 0.4.8 · Schnellaktionen `⌘K / Ctrl+K`
+**Markiere im Bild, was sich ändern soll, und übergib den Auftrag an deine gewohnte KI-App.**
 
-Über **☰** öffnen Sie Einstellungen, Besetzung, erweiterte Produktion und Verlauf. Wählen Sie links eine Ebene, markieren Sie das Video mit den Werkzeugen darunter und geben Sie rechts die Anweisung ein. Unter **•••** können Sie Änderungen anwenden oder verwerfen.
+Öffne ein Video, wähle den Abschnitt und zeichne die Änderung ein. rea-video-gui fasst die ausgewählten Änderungen zusammen. Du brauchst dafür keinen API-Schlüssel.
 
-**Version speichern** `⌘S / Ctrl+S` · ☑ **Agentenanfrage** → `request.json` · **Anfragen und Ergebnisse**
+[**v0.4.8**](https://github.com/foldablezombie/rea-video-gui/releases/tag/v0.4.8) · [macOS (Apple Silicon)](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.8/rea-video-gui-0.4.8-macos-arm64.zip) · [Windows x64](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.8/rea-video-gui-0.4.8-windows-x64.zip) · [Linux x64](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.8/rea-video-gui-0.4.8-linux-x64.tar.gz)
 
-**Bereich wählen** · Die Sammelauswahl fügt Ebenen des aktuellen Videos hinzu. Wähle Ebenen anderer Videos einzeln aus und bestätige sie vor dem Kopieren. Öffne denselben Auftrag erneut, um das Ergebnis zu vergleichen.
+</div>
 
-## Ändere eine Einstellung und behalte den Schnittrhythmus bei.
+## Du hast schon ein KI-Abo?
 
-Beim Start und beim Öffnen eines Ordners erscheint der Systemdialog. Auf dem Mac kannst du Videos und Ordner im selben Fenster wählen. Brich den Dialog beim Start ab oder klicke auf **▾**, um ein Video oder ein kürzlich verwendetes Projekt zu öffnen, Ordner abzulegen oder den Speicherort zu wählen.
+Wenn du eine Einstellung immer wieder analysierst und überarbeitest, **kann die API mehr kosten als ein Monatsabo für eine KI-App.** Unterstützt dein Abo die Aufgabe und hast du noch Kontingent, kannst du mehrere Varianten ohne zusätzliche API-Kosten testen.
 
-Der Agent wählt Skills und Methoden standardmäßig selbst. In den Einstellungen kannst du Skills pro Schritt zuweisen. Bei Teiländerungen und Produktionsaufträgen enthält die Kopie eine kurze Anweisung und den Pfad zu `request.json` mit Umfang, Referenzen und Freigaben.
+Für den lokalen Schnitt und Vergleich brauchst du kein Konto. Die Grenzen deines Abos gelten weiterhin. Für die Videoerzeugung können zusätzliche Kosten anfallen.
 
-Führe die Anfrage in der Desktop-App aus. `$rea-video` prüft das gesamte Video. `$capsule-cinema` übernimmt die Analyse für die Produktion. Prüfe nach Eingang von `complete.json` die Berichte und fehlenden Dateien unter Analyse und speichere die ZIP-Datei.
-
-Öffne ein Video oder eine Analyse von REA Video und markiere einen Bereich auf der Zeitleiste. Schreibe Regieanweisungen für einen KI-Agenten oder schneide vorhandene Video- und Tonspuren. Für die lokale Bearbeitung brauchst du weder Konto noch API-Schlüssel.
-
-**[Beispiel herunterladen · ZIP](assets/sample/Sail.zip)**　·　[Ergebnis ansehen · MP4](assets/sample/Sail-edit.mp4)　·　[Handbuch](guides/de.md)
+<div align="center">
 
 ![Links das Original, rechts der Schnitt. Von den sechs Sekunden auf See sind nur die Sekunden 2 bis 4 bei Nacht zu sehen.](assets/sail.gif)
 
-*Links das Original, rechts der Schnitt. Von den sechs Sekunden auf See sind nur die Sekunden 2 bis 4 bei Nacht zu sehen.*
+*Links das Original, rechts der Schnitt. Von den sechs Sekunden auf See sind nur die Sekunden 2 bis 4 bei Nacht zu sehen. Mit Night.mp4 aus der ZIP-Datei kannst du den Schnitt ohne KI-Generierung ausprobieren.*
 
-**⚙ Einstellungen** · macOS `⌘,` · Windows / Linux `Ctrl+,` · Allgemein · Anzeigesprache · Tastenkürzel · Skizze · Zeitleiste · Agentenanweisungen
+**[Beispiel herunterladen · ZIP](assets/sample/Sail.zip)**　·　[Ergebnis ansehen · MP4](assets/sample/Sail-edit.mp4)　·　[Handbuch](guides/de.md)
 
-**0.4.8** · Das Projekt öffnet sich auf einer Zeichenfläche. Ziehe einen Bereich im Filmstreifen auf. **D** wählt den Stift, **Esc** beendet das Werkzeug und erhält die Striche. Klicke auf eine Karte, um die Ebene zu bearbeiten. Nach dem Anwenden oder Kopieren der Auswahl kannst du weiterzeichnen. Abbrechen verwirft nur Änderungen seit der letzten Übernahme.
+</div>
 
-Wähle eine Einheit auf Spur G für die REA-Analyse. Wähle unter Produktion ein Modell und ein Rezept und prüfe die Änderungen mit Dry Run. Start- und Endbild lassen sich getrennt festlegen.
+## Probier diese Anweisung aus
 
-`plan.json` · `gemini/index.html` · `.video-capsule.zip`
+> Ändere zwischen Sekunde 2 und 4 nur den Himmel zu einem Nachthimmel. Behalte den Kurs des Boots und den Bildausschnitt bei. Zeige mir vor der Videoerzeugung ein Schlüsselbild.
 
-**[Lokale Steuerung](../AGENTS.md)** · Aktivieren → Sitzungs-ID kopieren  
-Ein Agent auf diesem Computer kann Bilder und Bearbeitungsstand dieses Projekts lesen, Skizzen bearbeiten und Änderungen speichern. Manuelle Eingaben pausieren die Automatik. Ein Projektwechsel oder 15 Minuten ohne Anfragen beenden die Sitzung.
+Wähle den Abschnitt, beschreibe die Änderung und prüfe die angekreuzten Ebenen. Füge den Auftrag und den Pfad zu `request.json` in eine Desktop-KI mit Zugriff auf den Projektordner ein und sende die Nachricht. Beim Kopieren allein wird nichts gesendet.
 
-**0.4.8** · Unter **Anfragen und Ergebnisse** lassen sich Ebenen aus mehreren Bildern bündeln oder reine Textaufträge erstellen. Ausgewählte Planeinträge importieren, Ergebnisse vergleichen und freigeben oder ablehnen. Der Verlauf stellt frühere Stände wieder her. [rea.plan/1 · JSON](assets/sample/review-plan.json)
+**Agentenanfrage** → **Änderungen anfordern** → **Kopieren**
 
 ## Installation und Start
 
@@ -83,6 +78,12 @@ Wähle nach dem Speichern `Verlauf` → `Anfrage kopieren`. Sende den kopierten 
 
 > Lies HANDOFF.md und die zugehörige edit.json. Fasse die Änderungen an der zweiten Einstellung zusammen. Bewahre das Original und zeige mir zuerst beide Übergänge und die noch ungeprüften Schlüsselbilder. Warte vor Uploads oder kostenpflichtiger Generierung auf meine Freigabe.
 
+Beim Start und beim Öffnen eines Ordners erscheint der Systemdialog. Auf dem Mac kannst du Videos und Ordner im selben Fenster wählen. Brich den Dialog beim Start ab oder klicke auf **▾**, um ein Video oder ein kürzlich verwendetes Projekt zu öffnen, Ordner abzulegen oder den Speicherort zu wählen.
+
+Der Agent wählt Skills und Methoden standardmäßig selbst. In den Einstellungen kannst du Skills pro Schritt zuweisen. Bei Teiländerungen und Produktionsaufträgen enthält die Kopie eine kurze Anweisung und den Pfad zu `request.json` mit Umfang, Referenzen und Freigaben.
+
+Führe die Anfrage in der Desktop-App aus. `$rea-video` prüft das gesamte Video. `$capsule-cinema` übernimmt die Analyse für die Produktion. Prüfe nach Eingang von `complete.json` die Berichte und fehlenden Dateien unter Analyse und speichere die ZIP-Datei.
+
 ### Nur Änderungen an der Skizze weitergeben
 
 **Verlauf → Änderungen → Version → Skizze → Eigener Auftrag**
@@ -105,6 +106,29 @@ Ersetze in Remake257 von Sekunde 20 bis 29 die Kekse durch Shampooschaum. Der We
 **Beispieldateien**　[HANDOFF.md](assets/sample/de/HANDOFF.md) · [edit.json](assets/sample/de/edit.json) · [remake/intent.yaml](assets/sample/de/remake/intent.yaml)
 
 Die Pfade sind gekürzt. Verwende für die Produktion deine eigenen gespeicherten Dateien.
+
+## Werkzeuge und Tastenkürzel
+
+### Schnellaktionen `⌘K / Ctrl+K`
+
+Über **☰** öffnen Sie Einstellungen, Besetzung, erweiterte Produktion und Verlauf. Wählen Sie links eine Ebene, markieren Sie das Video mit den Werkzeugen darunter und geben Sie rechts die Anweisung ein. Unter **•••** können Sie Änderungen anwenden oder verwerfen.
+
+**Version speichern** `⌘S / Ctrl+S` · ☑ **Agentenanfrage** → `request.json` · **Anfragen und Ergebnisse**
+
+**Bereich wählen** · Die Sammelauswahl fügt Ebenen des aktuellen Videos hinzu. Wähle Ebenen anderer Videos einzeln aus und bestätige sie vor dem Kopieren. Öffne denselben Auftrag erneut, um das Ergebnis zu vergleichen.
+
+**⚙ Einstellungen** · macOS `⌘,` · Windows / Linux `Ctrl+,` · Allgemein · Anzeigesprache · Tastenkürzel · Skizze · Zeitleiste · Agentenanweisungen
+
+Das Projekt öffnet sich auf einer Zeichenfläche. Ziehe einen Bereich im Filmstreifen auf. **D** wählt den Stift, **Esc** beendet das Werkzeug und erhält die Striche. Klicke auf eine Karte, um die Ebene zu bearbeiten. Nach dem Anwenden oder Kopieren der Auswahl kannst du weiterzeichnen. Abbrechen verwirft nur Änderungen seit der letzten Übernahme.
+
+Wähle eine Einheit auf Spur G für die REA-Analyse. Wähle unter Produktion ein Modell und ein Rezept und prüfe die Änderungen mit Dry Run. Start- und Endbild lassen sich getrennt festlegen.
+
+`plan.json` · `gemini/index.html` · `.video-capsule.zip`
+
+**[Lokale Steuerung](../AGENTS.md)** · Aktivieren → Sitzungs-ID kopieren<br>
+Ein Agent auf diesem Computer kann Bilder und Bearbeitungsstand dieses Projekts lesen, Skizzen bearbeiten und Änderungen speichern. Manuelle Eingaben pausieren die Automatik. Ein Projektwechsel oder 15 Minuten ohne Anfragen beenden die Sitzung.
+
+Unter **Anfragen und Ergebnisse** lassen sich Ebenen aus mehreren Bildern bündeln oder reine Textaufträge erstellen. Ausgewählte Planeinträge importieren, Ergebnisse vergleichen und freigeben oder ablehnen. Der Verlauf stellt frühere Stände wieder her. [rea.plan/1 · JSON](assets/sample/review-plan.json)
 
 ## Häufige Fragen
 

@@ -1,43 +1,38 @@
-# <img src="assets/mark.svg" width="34" height="34" alt=""> rea-video-gui 0.4.8
+<div align="center"><h1><img src="assets/mark.svg" width="34" height="34" alt=""> rea-video-gui</h1>
 
-[English](../README.md) · **简体中文** · [Русский](README_ru.md) · [日本語](README_ja.md) · [한국어](README_ko.md) · [Español](README_es.md) · [Português](README_pt.md) · [Français](README_fr.md) · [Deutsch](README_de.md) · [Tiếng Việt](README_vi.md) · [বাংলা](README_bn.md) · [Türkçe](README_tr.md)
+[English](../README.md) | [한국어](README_ko.md) | **简体中文** | [Русский](README_ru.md) | [日本語](README_ja.md) | [Español](README_es.md) | [Português](README_pt.md) | [Français](README_fr.md) | [Deutsch](README_de.md) | [Tiếng Việt](README_vi.md) | [বাংলা](README_bn.md) | [Türkçe](README_tr.md)
 
-### 0.4.8 · 快捷操作 `⌘K / Ctrl+K`
+**在画面上标出要改的地方，交给你常用的 AI 助手。**
 
-从 **☰** 打开设置、角色表、高级制作和历史记录。在左侧选择图层，用视频下方的工具标记，在右侧属性中填写指令。通过 **•••** 应用或取消编辑。
+打开视频，选定时间范围，画出修改意图。rea-video-gui 只整理你选中的修改项，无需填写 API 密钥。
 
-**保存版本** `⌘S / Ctrl+S` · ☑ **智能体请求** → `request.json` · **请求与结果**
+[**v0.4.8**](https://github.com/foldablezombie/rea-video-gui/releases/tag/v0.4.8) · [macOS (Apple Silicon)](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.8/rea-video-gui-0.4.8-macos-arm64.zip) · [Windows x64](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.8/rea-video-gui-0.4.8-windows-x64.zip) · [Linux x64](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.8/rea-video-gui-0.4.8-linux-x64.tar.gz)
 
-**全选区间** · 批量选择只添加与当前视频匹配的图层。其他视频的标记需单独勾选，并在复制前确认。重新打开同一请求即可比较返回的候选结果。
+</div>
 
-## 只改选中的镜头，保留前后的节奏。
+## 已经订阅了 AI 应用？
 
-桌面版在启动或打开文件夹时使用系统选择窗口。Mac 可在同一窗口中选择视频或文件夹。启动时取消选择或点击 **▾**，即可选择视频、打开最近的项目、拖放文件夹或设置保存位置。
+反复分析和修改同一镜头时，**按量计费的 API 费用可能超过 AI 应用的月费**。如果你订阅的 AI 应用支持这项任务且额度充足，就可以在套餐内尝试多个方案，省去额外的 API 费用。
 
-默认由智能体自行选择技能和方法，也可在偏好设置中为各阶段指定技能。局部修改和制作请求只复制简短指令及一个 `request.json` 路径。文件中包含范围、参考资料和审批要求。
+本地编辑和对比无需账号。AI 应用仍有用量限制，生成视频可能另收费。
 
-在桌面客户端运行复制的请求。`$rea-video` 负责完整分析与复核，`$capsule-cinema` 复用分析结果进行制作。收到 `complete.json` 后，在分析面板中检查报告、缺失文件并导出分析 ZIP。
-
-打开普通视频或 REA Video 分析结果，在时间线上选中片段。你可以为 AI 智能体写下分镜指令，也可以直接用手头的视频和音频剪辑。离线编辑无需账号或 API 密钥。
-
-**[下载示例 · ZIP](assets/sample/Sail.zip)**　·　[查看成片 · MP4](assets/sample/Sail-edit.mp4)　·　[使用指南](guides/zh.md)
+<div align="center">
 
 ![左边是原片，右边是剪辑版。六秒的航行画面中，只有第 2 到第 4 秒换成了夜景。](assets/sail.gif)
 
-*左边是原片，右边是剪辑版。六秒的航行画面中，只有第 2 到第 4 秒换成了夜景。*
+*左边是原片，右边是剪辑版。六秒的航行画面中，只有第 2 到第 4 秒换成了夜景。 示例 ZIP 内含 Night.mp4，无需调用 AI 即可试剪。*
 
-**⚙ 偏好设置** · macOS `⌘,` · Windows / Linux `Ctrl+,` · 常规 · 显示语言 · 快捷键 · 草图 · 时间线 · 智能体指令
+**[下载示例 · ZIP](assets/sample/Sail.zip)**　·　[查看成片 · MP4](assets/sample/Sail-edit.mp4)　·　[使用指南](guides/zh.md)
 
-**0.4.8** · 项目直接在同一张草图画布上打开。拖动胶片条选择区间。**D** 选择画笔，**Esc** 退出当前工具并保留笔迹。点击卡片可继续编辑对应图层。应用或复制所选修改后仍可继续绘制。取消只丢弃上次应用后的改动。
+</div>
 
-在 G 轨选择生成单元，查看 REA 分析。在制作中选择模型与配方，再用 Dry Run 检查修改。可分别设置首帧和尾帧。
+## 试试这条指令
 
-`plan.json` · `gemini/index.html` · `.video-capsule.zip`
+> 只把第 2 到第 4 秒的天空改成夜空。保持船的航向和相机构图。生成视频前先给我看一张关键帧。
 
-**[本地控制](../AGENTS.md)** · 启用控制 → 复制会话 ID  
-这台电脑上的智能体可以读取当前项目的画面和编辑状态、修改草图并保存更改。 手动操作会暂停自动化。切换项目或连续 15 分钟没有请求会结束会话。
+选定区间并写下指令，确认勾选的图层。将复制的指令和 `request.json` 路径粘贴到能读取项目文件夹的桌面 AI 应用中，再发送。仅复制不会上传文件。
 
-**0.4.8** · 在**请求与结果**中组合多个帧的图层或只写文字。选择性导入计划，对比原片、当前版本和候选结果，批准或驳回后可从记录中恢复。 [rea.plan/1 · JSON](assets/sample/review-plan.json)
+**智能体请求** → **准备修改** → **复制**
 
 ## 安装与启动
 
@@ -83,6 +78,12 @@
 
 > 请阅读 HANDOFF.md 和同一版本的 edit.json，总结第二个镜头的改动。保留原片，先让我检查前后衔接和未审核的关键帧。上传文件或付费生成前请等我批准。
 
+桌面版在启动或打开文件夹时使用系统选择窗口。Mac 可在同一窗口中选择视频或文件夹。启动时取消选择或点击 **▾**，即可选择视频、打开最近的项目、拖放文件夹或设置保存位置。
+
+默认由智能体自行选择技能和方法，也可在偏好设置中为各阶段指定技能。局部修改和制作请求只复制简短指令及一个 `request.json` 路径。文件中包含范围、参考资料和审批要求。
+
+在桌面客户端运行复制的请求。`$rea-video` 负责完整分析与复核，`$capsule-cinema` 复用分析结果进行制作。收到 `complete.json` 后，在分析面板中检查报告、缺失文件并导出分析 ZIP。
+
 ### 仅提交草图变更
 
 **保存历史 → 变更记录 → 版本 → 草图 → 自定义请求**
@@ -105,6 +106,29 @@
 **输出示例**　[HANDOFF.md](assets/sample/zh/HANDOFF.md) · [edit.json](assets/sample/zh/edit.json) · [remake/intent.yaml](assets/sample/zh/remake/intent.yaml)
 
 示例路径已简化。实际制作时请使用自己保存的文件。
+
+## 编辑工具与快捷键
+
+### 快捷操作 `⌘K / Ctrl+K`
+
+从 **☰** 打开设置、角色表、高级制作和历史记录。在左侧选择图层，用视频下方的工具标记，在右侧属性中填写指令。通过 **•••** 应用或取消编辑。
+
+**保存版本** `⌘S / Ctrl+S` · ☑ **智能体请求** → `request.json` · **请求与结果**
+
+**全选区间** · 批量选择只添加与当前视频匹配的图层。其他视频的标记需单独勾选，并在复制前确认。重新打开同一请求即可比较返回的候选结果。
+
+**⚙ 偏好设置** · macOS `⌘,` · Windows / Linux `Ctrl+,` · 常规 · 显示语言 · 快捷键 · 草图 · 时间线 · 智能体指令
+
+项目直接在同一张草图画布上打开。拖动胶片条选择区间。**D** 选择画笔，**Esc** 退出当前工具并保留笔迹。点击卡片可继续编辑对应图层。应用或复制所选修改后仍可继续绘制。取消只丢弃上次应用后的改动。
+
+在 G 轨选择生成单元，查看 REA 分析。在制作中选择模型与配方，再用 Dry Run 检查修改。可分别设置首帧和尾帧。
+
+`plan.json` · `gemini/index.html` · `.video-capsule.zip`
+
+**[本地控制](../AGENTS.md)** · 启用控制 → 复制会话 ID<br>
+这台电脑上的智能体可以读取当前项目的画面和编辑状态、修改草图并保存更改。 手动操作会暂停自动化。切换项目或连续 15 分钟没有请求会结束会话。
+
+在**请求与结果**中组合多个帧的图层或只写文字。选择性导入计划，对比原片、当前版本和候选结果，批准或驳回后可从记录中恢复。 [rea.plan/1 · JSON](assets/sample/review-plan.json)
 
 ## 常见问题
 
