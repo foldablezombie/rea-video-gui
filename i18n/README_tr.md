@@ -2,11 +2,13 @@
 
 [English](../README.md) | [한국어](README_ko.md) | [简体中文](README_zh.md) | [Русский](README_ru.md) | [日本語](README_ja.md) | [Español](README_es.md) | [Português](README_pt.md) | [Français](README_fr.md) | [Deutsch](README_de.md) | [Tiếng Việt](README_vi.md) | [বাংলা](README_bn.md) | **Türkçe**
 
-**Mevcut yapay zekâ aboneliğinizle istediğiniz sahneyi düzenleyin.**
+**Mevcut yapay zekâ aboneliğinizle videoyu yeniden oluşturun.**
 
-rea-video-gui, aylık yapay zekâ abonelikleriyle çalışan görsel bir video düzenleyicisidir. Aralığı seçip kareye çizin. Yalnızca işaretli katmanlar ve talimatlarınız talebe eklenir. Düzenleyici API anahtarı gerektirmez.
+Kurgu ritmini koruyarak karakterleri veya hareketleri değiştirin. Değişecek ve korunacak yerleri çizin, sürümleri karşılaştırın ve yalnızca onayladığınız alanı birleştirin.
 
 [**v0.4.8**](https://github.com/foldablezombie/rea-video-gui/releases/tag/v0.4.8) · [macOS (Apple Silicon)](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.8/rea-video-gui-0.4.8-macos-arm64.zip) · [Windows x64](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.8/rea-video-gui-0.4.8-windows-x64.zip) · [Linux x64](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.8/rea-video-gui-0.4.8-linux-x64.tar.gz)
+
+[**Yapay zekâ destekli video düzenleyicileri**](README_tr.md#compare) · [Neden mevcut aboneliğinizi kullanmalısınız?](README_tr.md#subscription)
 
 </div>
 
@@ -15,6 +17,42 @@ Kurulum için bilgisayarınıza yazılım yükleyebilen bir yapay zekâ aracıs�
 ```text
 https://github.com/foldablezombie/rea-video-gui projesini bilgisayarıma kur.
 ```
+
+<div align="center">
+
+![Solda özgün video, sağda kurgu var. Altı saniyelik yolculuğun yalnızca 2 ile 4. saniyeler arasındaki bölümü gece geçiyor.](assets/sail.gif)
+
+*Solda özgün video, sağda kurgu var. Altı saniyelik yolculuğun yalnızca 2 ile 4. saniyeler arasındaki bölümü gece geçiyor. ZIP içindeki Night.mp4 ile yapay zekâya video ürettirmeden deneyebilirsiniz.*
+
+**[Örneği indir · ZIP](assets/sample/Sail.zip)**　·　[Sonucu izle · MP4](assets/sample/Sail-edit.mp4)　·　[Kullanım kılavuzu](guides/tr.md)
+
+</div>
+
+## Tek planı değiştirme
+
+1. **Planı bulun.** [REA Video](https://github.com/JuneYaooo/rea-video)’nun belirlediği planları ve hareketleri inceleyin. Yelkenli örneğinde 2. ve 4. saniye arasını seçin.
+2. **Alanı işaretleyin.** Gökyüzünü boyayın ve tekneyi koruyun. Seçili katmanların isteğini proje klasörüne erişebilen masaüstü yapay zekâ uygulamasına yapıştırın. Düzenleyici API anahtarı gerektirmez.
+3. **Sonucu inceleyin.** Video üretmeden önce [Capsule Cinema](https://github.com/JuneYaooo/capsule-cinema)’dan bir ana kare isteyin. Kaynağı, mevcut kurguyu ve adayı yan yana karşılaştırın. Maskeleri inceleyip yalnızca gökyüzünü onaylayın. **Maskeleri incele → Alanı onayla**
+
+> Standart video onayı seçili aralıktaki tüm kareyi değiştirir. Kısmi değişiklik için alanı onaylamadan önce korunan alanı ve referans karelerini inceleyin.
+
+<a id="compare"></a>
+
+## Yapay zekâ destekli video düzenleyicileri
+
+| Ürün | Yapay zekâ bağlantısı | Temel işlev | Kareye çizim | İnceleme ve uygulama |
+| --- | --- | --- | --- | --- |
+| [**rea-video-gui**](../AGENTS.md) | Codex Desktop / Claude Code · Masaüstü aracısına istek | Plan analizi, karakter ve hareket değişikliği | Hedef, şekil, düzenleme ve koruma maskeleri | Ana kareyi inceleyip korunan kısım dışındaki alanı onaylama |
+| [Agentcut](https://github.com/deifos/Agentcut/blob/main/README.md) | Claude Code / Codex | Style Spy ile kurgu analizi ve yeniden oluşturma | Önizlemede kalem | Referans ve kurguyu yan yana karşılaştırma |
+| [Scarlet](https://github.com/Forward-Future/scarlet/blob/main/README.md) | Claude Code / Codex / Gemini | Diyalog düzenleme ve stil çıkarma (alfa) | Kareye veya aralığa çizim ve kutu ekleme | Karşılaştırma, kabul, düzeltme veya ret |
+| [CNEX Cut](https://www.cnexcut.com/assistant) | Claude Desktop / Claude Code (MCP) | Diyalog arama, klip sıralama ve altyazı | — | Değişiklikleri anında görme ve geri alma |
+| [Kadr](https://kadr.uk/en/) | Claude Code / Codex | Kanal ayarlarıyla otomatik senaryo ve kurgu | — | Dışa aktarmadan önce elle düzenleme |
+| [MakeMyClip](https://github.com/MakeMyClip/editor/blob/main/README.md) | Claude / Codex (MCP) | Metinden kurgu, sessizlik kesme ve altyazı | — | Tarayıcıda düzenleme ve geri alma |
+| [ButterCut](https://buttercut.io/) | Claude | Çekimleri sınıflandırma ve kaba kurgu | — | Premiere, Final Cut veya Resolve’da tamamlama |
+
+Ürün adları resmi kaynaklara yönlendirir. Çizgi, özelliğin ilgili kaynakta doğrulanamadığı anlamına gelir. Kontrol tarihi 2027-01-02.
+
+<a id="subscription"></a>
 
 ## Neden mevcut aboneliğinizi kullanmalısınız?
 
@@ -33,16 +71,6 @@ Kota tamamen kullanıldığında grafiğe göre her abonelik doları OpenCode Go
 [Adam Holter](https://x.com/AdamHoltererer/status/2124931049327083971) · Priors (Nov 23) · [Flavio Copes](https://flaviocopes.com/best-value-ai-subscription/)
 
 En düşük değer OpenCode Go Plus için 5×. Bazı tahminlerde başka modellerin fiyatları kullanılmıştır. Gerçek düzenleme maliyeti modele ve kullanıma bağlıdır.
-
-<div align="center">
-
-![Solda özgün video, sağda kurgu var. Altı saniyelik yolculuğun yalnızca 2 ile 4. saniyeler arasındaki bölümü gece geçiyor.](assets/sail.gif)
-
-*Solda özgün video, sağda kurgu var. Altı saniyelik yolculuğun yalnızca 2 ile 4. saniyeler arasındaki bölümü gece geçiyor. ZIP içindeki Night.mp4 ile yapay zekâya video ürettirmeden deneyebilirsiniz.*
-
-**[Örneği indir · ZIP](assets/sample/Sail.zip)**　·　[Sonucu izle · MP4](assets/sample/Sail-edit.mp4)　·　[Kullanım kılavuzu](guides/tr.md)
-
-</div>
 
 ## Bu talimatı deneyin
 

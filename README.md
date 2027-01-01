@@ -2,11 +2,13 @@
 
 **English** | [한국어](i18n/README_ko.md) | [简体中文](i18n/README_zh.md) | [Русский](i18n/README_ru.md) | [日本語](i18n/README_ja.md) | [Español](i18n/README_es.md) | [Português](i18n/README_pt.md) | [Français](i18n/README_fr.md) | [Deutsch](i18n/README_de.md) | [Tiếng Việt](i18n/README_vi.md) | [বাংলা](i18n/README_bn.md) | [Türkçe](i18n/README_tr.md)
 
-**Edit a shot with the AI subscription you already pay for.**
+**Remake a video with the AI subscription you already have.**
 
-rea-video-gui is a visual video editor for monthly AI plans. Pick a time range, sketch on a frame, and turn just the selected layers into a request for your desktop assistant. The editor needs no API key.
+Keep the original cut rhythm while changing a character or an action. Draw what should change and what should stay, compare the takes, then composite only the area you approve.
 
 [**v0.4.8**](https://github.com/foldablezombie/rea-video-gui/releases/tag/v0.4.8) · [macOS (Apple Silicon)](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.8/rea-video-gui-0.4.8-macos-arm64.zip) · [Windows x64](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.8/rea-video-gui-0.4.8-windows-x64.zip) · [Linux x64](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.8/rea-video-gui-0.4.8-linux-x64.tar.gz)
+
+[**Compare AI video editors**](README.md#compare) · [Why use your existing AI subscription?](README.md#subscription)
 
 </div>
 
@@ -15,6 +17,42 @@ The easiest way to install is to send this line to an AI agent that can install 
 ```text
 Install https://github.com/foldablezombie/rea-video-gui and both skills listed in its README.
 ```
+
+<div align="center">
+
+![Original on the left, edit on the right. In this six-second clip, only the shot from 2 to 4 seconds changes to night.](i18n/assets/sail.gif)
+
+*Original on the left, edit on the right. In this six-second clip, only the shot from 2 to 4 seconds changes to night. Try it locally with the included Night.mp4 clip, no AI generation required.*
+
+**[Download sample · ZIP](i18n/assets/sample/Sail.zip)**　·　[Watch the result · MP4](i18n/assets/sample/Sail-edit.mp4)　·　[User guide](i18n/guides/en.md)　·　[Roadmap (한국어)](ROADMAP.md)
+
+</div>
+
+## How to change one shot
+
+1. **Find the cut.** Review the shots and motion that [REA Video](https://github.com/JuneYaooo/rea-video) identified. In the sailing example, select just the two seconds from 0:02 to 0:04.
+2. **Mark the change.** Paint the sky and protect the boat. Copy the request for the checked layers into a desktop AI app that can read your project folder. The editor needs no API key.
+3. **Review the result.** Request a keyframe through [Capsule Cinema](https://github.com/JuneYaooo/capsule-cinema) before generating video. When the clip arrives, compare the source, current edit and candidate side by side. Choose **Review masks → Approve masked area** to composite just the sky.
+
+> Standard video approval replaces the full frame throughout the selected range. For a partial change, check the protected area and anchor frames in **Review masks** before approving the selected region.
+
+<a id="compare"></a>
+
+## Compare AI video editors
+
+| Product | AI connection | Main workflow | Drawing on a frame | Review and apply |
+| --- | --- | --- | --- | --- |
+| [**rea-video-gui**](AGENTS.md) | Codex Desktop / Claude Code · Copy request | Analyze source shots, change cast or actions | Separate pointers, shapes, edit and protection masks | Review a keyframe, then approve a region excluding protected areas |
+| [Agentcut](https://github.com/deifos/Agentcut/blob/main/README.md) | Claude Code / Codex | Analyze and rebuild edits with Style Spy | Pencil on the preview | Compare reference frames with the edit side by side |
+| [Scarlet](https://github.com/Forward-Future/scarlet/blob/main/README.md) | Claude Code / Codex / Gemini | Dialogue editing and style extraction (alpha) | Draw, box or point on a frame or range | Compare before and after, then keep, revise or reject |
+| [CNEX Cut](https://www.cnexcut.com/assistant) | Claude Desktop / Claude Code (MCP) | Find dialogue, arrange clips and add captions | — | See changes live on the timeline and undo them |
+| [Kadr](https://kadr.uk/en/) | Claude Code / Codex | Automate scripts and edits with channel presets | — | Edit the project manually before rendering |
+| [MakeMyClip](https://github.com/MakeMyClip/editor/blob/main/README.md) | Claude / Codex (MCP) | Edit by transcript, cut silence and add captions | — | Adjust or undo edits on a browser timeline |
+| [ButterCut](https://buttercut.io/) | Claude | Log footage and assemble rough cuts | — | Finish in Premiere, Final Cut or Resolve |
+
+Product names link to official documentation. A dash means the feature was not documented in the linked source. Checked 2027-01-02.
+
+<a id="subscription"></a>
 
 ## Why use your existing AI subscription?
 
@@ -33,16 +71,6 @@ For each dollar of subscription fees, the chart estimates **$10** of API usage o
 [Adam Holter](https://x.com/AdamHoltererer/status/2124931049327083971) · Priors (Nov 23) · [Flavio Copes](https://flaviocopes.com/best-value-ai-subscription/)
 
 OpenCode Go Plus comes in at 5× for the same V4.1 Flash model as the 10× plan. Some estimates use another model’s rates. Actual editing and generation costs depend on usage and provider.
-
-<div align="center">
-
-![Original on the left, edit on the right. In this six-second clip, only the shot from 2 to 4 seconds changes to night.](i18n/assets/sail.gif)
-
-*Original on the left, edit on the right. In this six-second clip, only the shot from 2 to 4 seconds changes to night. Try it locally with the included Night.mp4 clip, no AI generation required.*
-
-**[Download sample · ZIP](i18n/assets/sample/Sail.zip)**　·　[Watch the result · MP4](i18n/assets/sample/Sail-edit.mp4)　·　[User guide](i18n/guides/en.md)　·　[Roadmap (한국어)](ROADMAP.md)
-
-</div>
 
 ## Try a shot edit
 

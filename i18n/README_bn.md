@@ -2,11 +2,13 @@
 
 [English](../README.md) | [한국어](README_ko.md) | [简体中文](README_zh.md) | [Русский](README_ru.md) | [日本語](README_ja.md) | [Español](README_es.md) | [Português](README_pt.md) | [Français](README_fr.md) | [Deutsch](README_de.md) | [Tiếng Việt](README_vi.md) | **বাংলা** | [Türkçe](README_tr.md)
 
-**আপনার বর্তমান এআই সাবস্ক্রিপশন দিয়ে পছন্দের দৃশ্য সম্পাদনা করুন।**
+**বর্তমান এআই সাবস্ক্রিপশন দিয়ে ভিডিওটি নতুন করে তৈরি করুন।**
 
-rea-video-gui মাসিক এআই প্ল্যানের সঙ্গে ব্যবহারের জন্য একটি গ্রাফিক্যাল ভিডিও এডিটর। সময়সীমা বেছে নিয়ে ফ্রেমে আঁকুন। শুধু নির্বাচিত লেয়ার ও নির্দেশ অনুরোধে যুক্ত হবে। এডিটরে API কী লাগে না।
+মূল সম্পাদনার ছন্দ রেখে চরিত্র বা কাজ বদলান। কোথায় পরিবর্তন চান আর কী সুরক্ষিত রাখতে চান তা এঁকে দেখান। ফলাফল তুলনা করে শুধু অনুমোদিত অংশটি জুড়ুন।
 
 [**v0.4.8**](https://github.com/foldablezombie/rea-video-gui/releases/tag/v0.4.8) · [macOS (Apple Silicon)](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.8/rea-video-gui-0.4.8-macos-arm64.zip) · [Windows x64](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.8/rea-video-gui-0.4.8-windows-x64.zip) · [Linux x64](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.8/rea-video-gui-0.4.8-linux-x64.tar.gz)
+
+[**এআই ভিডিও এডিটরের তুলনা**](README_bn.md#compare) · [বর্তমান সাবস্ক্রিপশন কেন ব্যবহার করবেন?](README_bn.md#subscription)
 
 </div>
 
@@ -15,6 +17,42 @@ rea-video-gui মাসিক এআই প্ল্যানের সঙ্গ
 ```text
 আমার কম্পিউটারে https://github.com/foldablezombie/rea-video-gui ইনস্টল করে দাও।
 ```
+
+<div align="center">
+
+![বাঁয়ে মূল ভিডিও, ডানে সম্পাদিত ভিডিও। ছয় সেকেন্ডের নৌযাত্রায় শুধু ২ থেকে ৪ সেকেন্ডের অংশটি রাতের দৃশ্য।](assets/sail.gif)
+
+*বাঁয়ে মূল ভিডিও, ডানে সম্পাদিত ভিডিও। ছয় সেকেন্ডের নৌযাত্রায় শুধু ২ থেকে ৪ সেকেন্ডের অংশটি রাতের দৃশ্য। নমুনা ZIP-এ থাকা Night.mp4 দিয়ে এআই দিয়ে ভিডিও তৈরি না করেই চেষ্টা করতে পারবেন।*
+
+**[নমুনা ডাউনলোড · ZIP](assets/sample/Sail.zip)**　·　[ফলাফল দেখুন · MP4](assets/sample/Sail-edit.mp4)　·　[ব্যবহারবিধি](guides/bn.md)
+
+</div>
+
+## একটি শট বদলানোর উপায়
+
+1. **শট খুঁজুন।** [REA Video](https://github.com/JuneYaooo/rea-video) যে শট ও গতি শনাক্ত করেছে তা দেখুন। নৌকার উদাহরণে ২ থেকে ৪ সেকেন্ড বেছে নিন।
+2. **এলাকা চিহ্নিত করুন।** আকাশ রং করুন এবং নৌকা সুরক্ষিত রাখুন। নির্বাচিত লেয়ারের অনুরোধ এমন ডেস্কটপ এআই অ্যাপে পেস্ট করুন যা প্রকল্পের ফোল্ডার পড়তে পারে। এডিটরে API কী লাগে না।
+3. **ফলাফল দেখুন।** ভিডিও তৈরির আগে [Capsule Cinema](https://github.com/JuneYaooo/capsule-cinema)-কে একটি কিফ্রেম দিতে বলুন। মূল ভিডিও, বর্তমান সম্পাদনা ও প্রস্তাবিত ক্লিপ পাশাপাশি দেখুন। মাস্ক পরীক্ষা করে শুধু আকাশ অনুমোদন করুন। **মাস্ক পর্যালোচনা → নির্বাচিত অংশ অনুমোদন**
+
+> সাধারণ ভিডিও অনুমোদনে নির্বাচিত সময়ের পুরো ফ্রেম বদলে যায়। আংশিক পরিবর্তনের জন্য অনুমোদনের আগে সুরক্ষিত এলাকা ও অ্যাঙ্কর ফ্রেম পরীক্ষা করুন।
+
+<a id="compare"></a>
+
+## এআই ভিডিও এডিটরের তুলনা
+
+| পণ্য | এআই সংযোগ | প্রধান কাজ | ফ্রেমে আঁকা | পর্যালোচনা ও প্রয়োগ |
+| --- | --- | --- | --- | --- |
+| [**rea-video-gui**](../AGENTS.md) | Codex Desktop / Claude Code · ডেস্কটপ এজেন্টে অনুরোধ | শট বিশ্লেষণ, চরিত্র ও কাজ পরিবর্তন | লক্ষ্য, আকৃতি, সম্পাদনা ও সুরক্ষার মাস্ক | কিফ্রেম দেখে সুরক্ষিত অংশ বাদ দিয়ে এলাকা অনুমোদন |
+| [Agentcut](https://github.com/deifos/Agentcut/blob/main/README.md) | Claude Code / Codex | Style Spy দিয়ে সম্পাদনা বিশ্লেষণ ও পুনর্গঠন | প্রিভিউতে পেনসিল | রেফারেন্স ও সম্পাদনা পাশাপাশি দেখা |
+| [Scarlet](https://github.com/Forward-Future/scarlet/blob/main/README.md) | Claude Code / Codex / Gemini | সংলাপ সম্পাদনা ও স্টাইল শনাক্তকরণ (আলফা) | ফ্রেম বা অংশে আঁকা ও বাক্স দেওয়া | তুলনা, রাখা, সংশোধন বা বাতিল |
+| [CNEX Cut](https://www.cnexcut.com/assistant) | Claude Desktop / Claude Code (MCP) | সংলাপ খোঁজা, ক্লিপ সাজানো ও সাবটাইটেল | — | টাইমলাইনে দেখা ও আগের অবস্থায় ফেরা |
+| [Kadr](https://kadr.uk/en/) | Claude Code / Codex | চ্যানেলের সেটিং অনুযায়ী স্বয়ংক্রিয় স্ক্রিপ্ট ও সম্পাদনা | — | রেন্ডারের আগে নিজে সম্পাদনা |
+| [MakeMyClip](https://github.com/MakeMyClip/editor/blob/main/README.md) | Claude / Codex (MCP) | প্রতিলিপি থেকে সম্পাদনা, নীরবতা কাটা ও সাবটাইটেল | — | ব্রাউজারে পরিবর্তন ও পূর্বাবস্থায় ফেরা |
+| [ButterCut](https://buttercut.io/) | Claude | ফুটেজ সাজানো ও প্রাথমিক সম্পাদনা | — | Premiere, Final Cut বা Resolve-এ শেষ করা |
+
+পণ্যের নামে ক্লিক করলে অফিসিয়াল নথি খুলবে। ড্যাশ মানে নথিতে সুবিধাটি নিশ্চিত করা যায়নি। যাচাইয়ের তারিখ 2027-01-02.
+
+<a id="subscription"></a>
 
 ## বর্তমান সাবস্ক্রিপশন কেন ব্যবহার করবেন?
 
@@ -33,16 +71,6 @@ rea-video-gui মাসিক এআই প্ল্যানের সঙ্গ
 [Adam Holter](https://x.com/AdamHoltererer/status/2124931049327083971) · Priors (Nov 23) · [Flavio Copes](https://flaviocopes.com/best-value-ai-subscription/)
 
 সর্বনিম্ন অনুপাত OpenCode Go Plus-এ ৫ গুণ। কিছু হিসাব অন্য মডেলের দাম ধরে করা। সম্পাদনার প্রকৃত খরচ মডেল ও ব্যবহারের ওপর নির্ভর করে।
-
-<div align="center">
-
-![বাঁয়ে মূল ভিডিও, ডানে সম্পাদিত ভিডিও। ছয় সেকেন্ডের নৌযাত্রায় শুধু ২ থেকে ৪ সেকেন্ডের অংশটি রাতের দৃশ্য।](assets/sail.gif)
-
-*বাঁয়ে মূল ভিডিও, ডানে সম্পাদিত ভিডিও। ছয় সেকেন্ডের নৌযাত্রায় শুধু ২ থেকে ৪ সেকেন্ডের অংশটি রাতের দৃশ্য। নমুনা ZIP-এ থাকা Night.mp4 দিয়ে এআই দিয়ে ভিডিও তৈরি না করেই চেষ্টা করতে পারবেন।*
-
-**[নমুনা ডাউনলোড · ZIP](assets/sample/Sail.zip)**　·　[ফলাফল দেখুন · MP4](assets/sample/Sail-edit.mp4)　·　[ব্যবহারবিধি](guides/bn.md)
-
-</div>
 
 ## এই নির্দেশটি দিয়ে দেখুন
 

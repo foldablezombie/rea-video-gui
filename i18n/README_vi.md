@@ -2,11 +2,13 @@
 
 [English](../README.md) | [한국어](README_ko.md) | [简体中文](README_zh.md) | [Русский](README_ru.md) | [日本語](README_ja.md) | [Español](README_es.md) | [Português](README_pt.md) | [Français](README_fr.md) | [Deutsch](README_de.md) | **Tiếng Việt** | [বাংলা](README_bn.md) | [Türkçe](README_tr.md)
 
-**Chỉnh từng cảnh bằng gói AI bạn đang dùng.**
+**Làm lại video bằng gói AI bạn đang dùng.**
 
-rea-video-gui là trình chỉnh sửa video có giao diện đồ họa dành cho gói AI hằng tháng. Chọn đoạn và vẽ trên khung hình. Yêu cầu chỉ gồm các lớp đã đánh dấu và chỉ dẫn của bạn. Không cần nhập khóa API.
+Đổi nhân vật hoặc hành động mà vẫn giữ nhịp dựng. Đánh dấu phần cần sửa và phần cần bảo vệ, so sánh các bản rồi chỉ ghép vùng bạn duyệt.
 
 [**v0.4.8**](https://github.com/foldablezombie/rea-video-gui/releases/tag/v0.4.8) · [macOS (Apple Silicon)](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.8/rea-video-gui-0.4.8-macos-arm64.zip) · [Windows x64](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.8/rea-video-gui-0.4.8-windows-x64.zip) · [Linux x64](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.8/rea-video-gui-0.4.8-linux-x64.tar.gz)
+
+[**So sánh các trình chỉnh sửa video bằng AI**](README_vi.md#compare) · [Vì sao nên dùng gói AI hiện tại?](README_vi.md#subscription)
 
 </div>
 
@@ -15,6 +17,42 @@ rea-video-gui là trình chỉnh sửa video có giao diện đồ họa dành c
 ```text
 Hãy cài https://github.com/foldablezombie/rea-video-gui trên máy của tôi.
 ```
+
+<div align="center">
+
+![Bên trái là bản gốc, bên phải là bản dựng. Trong sáu giây thuyền lướt trên biển, chỉ đoạn từ giây 2 đến giây 4 chuyển sang ban đêm.](assets/sail.gif)
+
+*Bên trái là bản gốc, bên phải là bản dựng. Trong sáu giây thuyền lướt trên biển, chỉ đoạn từ giây 2 đến giây 4 chuyển sang ban đêm. Dùng tệp Night.mp4 trong gói ZIP để thử mà không cần tạo video bằng AI.*
+
+**[Tải ví dụ · ZIP](assets/sample/Sail.zip)**　·　[Xem thành phẩm · MP4](assets/sample/Sail-edit.mp4)　·　[Hướng dẫn](guides/vi.md)
+
+</div>
+
+## Cách thay đổi một cảnh
+
+1. **Tìm cảnh.** Kiểm tra các cảnh và chuyển động [REA Video](https://github.com/JuneYaooo/rea-video) đã phân tích. Trong ví dụ thuyền buồm, chọn từ giây 2 đến giây 4.
+2. **Đánh dấu.** Tô bầu trời và bảo vệ con thuyền. Dán yêu cầu của các lớp đã chọn vào ứng dụng AI trên máy có quyền đọc thư mục dự án. Trình chỉnh sửa không cần khóa API.
+3. **Duyệt kết quả.** Yêu cầu [Capsule Cinema](https://github.com/JuneYaooo/capsule-cinema) tạo khung hình chính trước khi tạo video. So sánh bản gốc, bản dựng và bản đề xuất cạnh nhau. Kiểm tra mặt nạ và chỉ duyệt vùng trời. **Kiểm tra mặt nạ → Duyệt vùng chọn**
+
+> Duyệt video thông thường thay toàn bộ khung hình trong đoạn đã chọn. Khi chỉ sửa một phần, hãy kiểm tra vùng bảo vệ và các khung hình neo trước khi duyệt vùng.
+
+<a id="compare"></a>
+
+## So sánh các trình chỉnh sửa video bằng AI
+
+| Sản phẩm | Kết nối AI | Tác vụ chính | Vẽ trên khung hình | Kiểm tra và áp dụng |
+| --- | --- | --- | --- | --- |
+| [**rea-video-gui**](../AGENTS.md) | Codex Desktop / Claude Code · Gửi yêu cầu cho tác nhân trên máy | Phân tích cảnh, đổi nhân vật và hành động | Đối tượng, hình dạng, mặt nạ sửa và bảo vệ | Kiểm tra khung hình chính rồi duyệt vùng đã loại trừ phần bảo vệ |
+| [Agentcut](https://github.com/deifos/Agentcut/blob/main/README.md) | Claude Code / Codex | Phân tích và dựng lại bằng Style Spy | Bút chì trên bản xem trước | So sánh bản tham chiếu và bản dựng cạnh nhau |
+| [Scarlet](https://github.com/Forward-Future/scarlet/blob/main/README.md) | Claude Code / Codex / Gemini | Dựng hội thoại, trích xuất phong cách (alpha) | Vẽ và khoanh trên khung hình hoặc đoạn | So sánh, giữ, sửa lại hoặc từ chối |
+| [CNEX Cut](https://www.cnexcut.com/assistant) | Claude Desktop / Claude Code (MCP) | Tìm lời thoại, xếp đoạn và thêm phụ đề | — | Xem ngay trên dòng thời gian và hoàn tác |
+| [Kadr](https://kadr.uk/en/) | Claude Code / Codex | Tự động viết kịch bản và dựng theo cấu hình kênh | — | Chỉnh dự án trước khi kết xuất |
+| [MakeMyClip](https://github.com/MakeMyClip/editor/blob/main/README.md) | Claude / Codex (MCP) | Dựng theo bản chép lời, cắt khoảng lặng, phụ đề | — | Chỉnh hoặc hoàn tác trong trình duyệt |
+| [ButterCut](https://buttercut.io/) | Claude | Phân loại tư liệu và dựng thô | — | Hoàn thiện trong Premiere, Final Cut hoặc Resolve |
+
+Tên sản phẩm dẫn đến tài liệu chính thức. Dấu gạch ngang nghĩa là nguồn chưa xác nhận tính năng. Ngày kiểm tra 2027-01-02.
+
+<a id="subscription"></a>
 
 ## Vì sao nên dùng gói AI hiện tại?
 
@@ -33,16 +71,6 @@ Khi dùng hết hạn mức, biểu đồ ước tính mỗi đô la thuê bao t
 [Adam Holter](https://x.com/AdamHoltererer/status/2124931049327083971) · Priors (Nov 23) · [Flavio Copes](https://flaviocopes.com/best-value-ai-subscription/)
 
 Mức thấp nhất là 5× với OpenCode Go Plus. Một số ước tính dùng giá của mô hình khác. Chi phí chỉnh sửa phụ thuộc vào mô hình và mức sử dụng.
-
-<div align="center">
-
-![Bên trái là bản gốc, bên phải là bản dựng. Trong sáu giây thuyền lướt trên biển, chỉ đoạn từ giây 2 đến giây 4 chuyển sang ban đêm.](assets/sail.gif)
-
-*Bên trái là bản gốc, bên phải là bản dựng. Trong sáu giây thuyền lướt trên biển, chỉ đoạn từ giây 2 đến giây 4 chuyển sang ban đêm. Dùng tệp Night.mp4 trong gói ZIP để thử mà không cần tạo video bằng AI.*
-
-**[Tải ví dụ · ZIP](assets/sample/Sail.zip)**　·　[Xem thành phẩm · MP4](assets/sample/Sail-edit.mp4)　·　[Hướng dẫn](guides/vi.md)
-
-</div>
 
 ## Thử yêu cầu sau
 

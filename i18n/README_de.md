@@ -2,11 +2,13 @@
 
 [English](../README.md) | [한국어](README_ko.md) | [简体中文](README_zh.md) | [Русский](README_ru.md) | [日本語](README_ja.md) | [Español](README_es.md) | [Português](README_pt.md) | [Français](README_fr.md) | **Deutsch** | [Tiếng Việt](README_vi.md) | [বাংলা](README_bn.md) | [Türkçe](README_tr.md)
 
-**Bearbeite einzelne Einstellungen mit deinem bestehenden KI-Abo.**
+**Gestalte Videos mit deinem bestehenden KI-Abo neu.**
 
-rea-video-gui ist ein grafischer Videoeditor für monatliche KI-Abos. Wähle einen Zeitraum und zeichne ins Bild. Nur die markierten Ebenen und deine Anweisungen kommen in den Auftrag. Im Editor brauchst du keinen API-Schlüssel.
+Ändere Figuren oder Bewegungen und behalte den Schnittrhythmus bei. Markiere, was sich ändern darf und was geschützt bleibt. Vergleiche die Varianten und übernimm nur den freigegebenen Bereich.
 
 [**v0.4.8**](https://github.com/foldablezombie/rea-video-gui/releases/tag/v0.4.8) · [macOS (Apple Silicon)](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.8/rea-video-gui-0.4.8-macos-arm64.zip) · [Windows x64](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.8/rea-video-gui-0.4.8-windows-x64.zip) · [Linux x64](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.8/rea-video-gui-0.4.8-linux-x64.tar.gz)
+
+[**KI-Videoeditoren im Vergleich**](README_de.md#compare) · [Warum dein bestehendes KI-Abo nutzen?](README_de.md#subscription)
 
 </div>
 
@@ -15,6 +17,42 @@ Sende diese Zeile an einen KI-Agenten, der auf deinem Rechner Software installie
 ```text
 Installiere https://github.com/foldablezombie/rea-video-gui auf meinem Rechner.
 ```
+
+<div align="center">
+
+![Links das Original, rechts der Schnitt. Von den sechs Sekunden auf See sind nur die Sekunden 2 bis 4 bei Nacht zu sehen.](assets/sail.gif)
+
+*Links das Original, rechts der Schnitt. Von den sechs Sekunden auf See sind nur die Sekunden 2 bis 4 bei Nacht zu sehen. Mit Night.mp4 aus der ZIP-Datei kannst du den Schnitt ohne KI-Generierung ausprobieren.*
+
+**[Beispiel herunterladen · ZIP](assets/sample/Sail.zip)**　·　[Ergebnis ansehen · MP4](assets/sample/Sail-edit.mp4)　·　[Handbuch](guides/de.md)
+
+</div>
+
+## Eine einzelne Einstellung ändern
+
+1. **Schnitt finden.** Prüfe die von [REA Video](https://github.com/JuneYaooo/rea-video) erkannten Einstellungen und Bewegungen. Wähle beim Segelboot die Sekunden 2 bis 4.
+2. **Änderung markieren.** Male den Himmel an und schütze das Boot. Kopiere den Auftrag für die markierten Ebenen in eine KI-Desktop-App mit Zugriff auf den Projektordner. Der Editor braucht keinen API-Schlüssel.
+3. **Ergebnis prüfen.** Fordere vor der Videogenerierung ein Schlüsselbild über [Capsule Cinema](https://github.com/JuneYaooo/capsule-cinema) an. Vergleiche Original, Schnitt und Vorschlag nebeneinander. Prüfe die Masken und gib nur den Himmel frei. **Masken prüfen → Auswahl freigeben**
+
+> Die normale Videofreigabe ersetzt das ganze Bild im ausgewählten Zeitraum. Prüfe für Teiländerungen den Schutzbereich und die Ankerbilder, bevor du die Auswahl freigibst.
+
+<a id="compare"></a>
+
+## KI-Videoeditoren im Vergleich
+
+| Produkt | KI-Anbindung | Schwerpunkt | Zeichnen im Bild | Prüfen und übernehmen |
+| --- | --- | --- | --- | --- |
+| [**rea-video-gui**](../AGENTS.md) | Codex Desktop / Claude Code · Auftrag an Desktop-Agenten | Einstellungen analysieren, Figuren und Aktionen ändern | Ziel, Form, Bearbeitungs- und Schutzmasken | Schlüsselbild prüfen und Bereich außerhalb der Schutzmaske freigeben |
+| [Agentcut](https://github.com/deifos/Agentcut/blob/main/README.md) | Claude Code / Codex | Analyse und Nachbau mit Style Spy | Stift in der Vorschau | Referenz und Schnitt nebeneinander vergleichen |
+| [Scarlet](https://github.com/Forward-Future/scarlet/blob/main/README.md) | Claude Code / Codex / Gemini | Dialogschnitt und Stilextraktion (Alpha) | Zeichnen und Einrahmen in Bild oder Zeitraum | Vergleichen, behalten, überarbeiten oder ablehnen |
+| [CNEX Cut](https://www.cnexcut.com/assistant) | Claude Desktop / Claude Code (MCP) | Dialogsuche, Clipanordnung und Untertitel | — | Änderungen live sehen und rückgängig machen |
+| [Kadr](https://kadr.uk/en/) | Claude Code / Codex | Skripte und Schnitt pro Kanal automatisieren | — | Projekt vor dem Rendern anpassen |
+| [MakeMyClip](https://github.com/MakeMyClip/editor/blob/main/README.md) | Claude / Codex (MCP) | Transkriptschnitt, Pausen und Untertitel | — | Im Browser anpassen oder rückgängig machen |
+| [ButterCut](https://buttercut.io/) | Claude | Material sichten und Rohschnitt erstellen | — | In Premiere, Final Cut oder Resolve fertigstellen |
+
+Die Produktnamen führen zu den offiziellen Quellen. Ein Strich bedeutet, dass die Quelle die Funktion nicht bestätigt. Stand 2027-01-02.
+
+<a id="subscription"></a>
 
 ## Warum dein bestehendes KI-Abo nutzen?
 
@@ -33,16 +71,6 @@ Bei voller Nutzung entspricht ein Dollar Abogebühr laut Grafik 10 Dollar API-Nu
 [Adam Holter](https://x.com/AdamHoltererer/status/2124931049327083971) · Priors (Nov 23) · [Flavio Copes](https://flaviocopes.com/best-value-ai-subscription/)
 
 Der niedrigste Wert liegt bei 5× für OpenCode Go Plus. Einige Schätzungen verwenden die Preise anderer Modelle. Die tatsächlichen Schnittkosten hängen vom Modell und der Nutzung ab.
-
-<div align="center">
-
-![Links das Original, rechts der Schnitt. Von den sechs Sekunden auf See sind nur die Sekunden 2 bis 4 bei Nacht zu sehen.](assets/sail.gif)
-
-*Links das Original, rechts der Schnitt. Von den sechs Sekunden auf See sind nur die Sekunden 2 bis 4 bei Nacht zu sehen. Mit Night.mp4 aus der ZIP-Datei kannst du den Schnitt ohne KI-Generierung ausprobieren.*
-
-**[Beispiel herunterladen · ZIP](assets/sample/Sail.zip)**　·　[Ergebnis ansehen · MP4](assets/sample/Sail-edit.mp4)　·　[Handbuch](guides/de.md)
-
-</div>
 
 ## Probier diese Anweisung aus
 

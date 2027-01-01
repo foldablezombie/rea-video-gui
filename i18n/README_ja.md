@@ -2,11 +2,13 @@
 
 [English](../README.md) | [한국어](README_ko.md) | [简体中文](README_zh.md) | [Русский](README_ru.md) | **日本語** | [Español](README_es.md) | [Português](README_pt.md) | [Français](README_fr.md) | [Deutsch](README_de.md) | [Tiếng Việt](README_vi.md) | [বাংলা](README_bn.md) | [Türkçe](README_tr.md)
 
-**契約中の AI アプリで、映像の指定した部分だけを編集。**
+**契約中の AI アプリで動画をリメイク。**
 
-rea-video-gui は月額制の AI アプリと使える動画編集 GUI です。区間を選んでフレームに描き込むと、選択したレイヤーと指示だけを依頼文にまとめます。エディターに API キーは不要です。
+元のカットのリズムを保ちながら、配役や動きを変更。変える場所と残す場所を描き分け、候補を比較して承認した領域だけを合成できます。
 
 [**v0.4.8**](https://github.com/foldablezombie/rea-video-gui/releases/tag/v0.4.8) · [macOS (Apple Silicon)](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.8/rea-video-gui-0.4.8-macos-arm64.zip) · [Windows x64](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.8/rea-video-gui-0.4.8-windows-x64.zip) · [Linux x64](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.8/rea-video-gui-0.4.8-linux-x64.tar.gz)
+
+[**AI 動画編集ツールの比較**](README_ja.md#compare) · [契約中の AI アプリを使う理由](README_ja.md#subscription)
 
 </div>
 
@@ -15,6 +17,42 @@ rea-video-gui は月額制の AI アプリと使える動画編集 GUI です。
 ```text
 https://github.com/foldablezombie/rea-video-gui をインストールして。
 ```
+
+<div align="center">
+
+![左が原版、右が編集版です。6秒間のうち、2〜4秒だけを夜のシーンに差し替えました。](assets/sail.gif)
+
+*左が原版、右が編集版です。6秒間のうち、2〜4秒だけを夜のシーンに差し替えました。 サンプル ZIP 内の Night.mp4 を使えば、AI で動画を生成せずに試せます。*
+
+**[サンプルを入手 · ZIP](assets/sample/Sail.zip)**　·　[完成動画 · MP4](assets/sample/Sail-edit.mp4)　·　[使い方](guides/ja.md)
+
+</div>
+
+## 1 カットだけ変える手順
+
+1. **カットを探す** · [REA Video](https://github.com/JuneYaooo/rea-video) が分析したカットと動きを確認します。帆船の例では 2〜4 秒だけを選びます。
+2. **範囲を示す** · 空を塗り、船を保護します。選択したレイヤーの依頼文をプロジェクトフォルダーにアクセスできるデスクトップ AI アプリに貼り付けます。エディターに API キーは不要です。
+3. **結果を確認する** · [Capsule Cinema](https://github.com/JuneYaooo/capsule-cinema) に動画生成前のキーフレームを依頼します。元動画、編集版、候補を並べて比較し、マスクを確認して空の領域だけを承認します。 **マスクを確認 → 選択範囲を承認**
+
+> 通常の動画承認では選択区間の画面全体が置き換わります。部分変更にはマスクの確認画面で保護領域と基準フレームを確認し、選択領域だけを承認してください。
+
+<a id="compare"></a>
+
+## AI 動画編集ツールの比較
+
+| 製品 | AI との接続 | 主な用途 | 画面への描き込み | 確認と反映 |
+| --- | --- | --- | --- | --- |
+| [**rea-video-gui**](../AGENTS.md) | Codex Desktop / Claude Code · デスクトップエージェントに依頼 | 元動画の分析、配役や動きの変更 | 対象、形状、編集マスク、保護マスク | キーフレームを確認し、保護部分を除いて領域を承認 |
+| [Agentcut](https://github.com/deifos/Agentcut/blob/main/README.md) | Claude Code / Codex | Style Spy で編集を分析、再構成 | プレビューに鉛筆で描画 | 参照フレームと編集版を並べて比較 |
+| [Scarlet](https://github.com/Forward-Future/scarlet/blob/main/README.md) | Claude Code / Codex / Gemini | 会話の編集、スタイル抽出（アルファ版） | フレームや区間に線、枠、指示マーク | 前後を比較し、採用、修正、却下 |
+| [CNEX Cut](https://www.cnexcut.com/assistant) | Claude Desktop / Claude Code (MCP) | 台詞検索、クリップ配置、字幕 | — | タイムラインで即時確認、取り消し |
+| [Kadr](https://kadr.uk/en/) | Claude Code / Codex | チャンネルごとの設定で台本や編集を自動化 | — | レンダリング前に手動で調整 |
+| [MakeMyClip](https://github.com/MakeMyClip/editor/blob/main/README.md) | Claude / Codex (MCP) | 文字起こし編集、無音削除、字幕 | — | ブラウザーのタイムラインで修正、取り消し |
+| [ButterCut](https://buttercut.io/) | Claude | 素材整理とラフカット | — | Premiere、Final Cut、Resolve で仕上げ |
+
+製品名から公式資料を開けます。横線は参照先で機能を確認できなかったことを示します。確認日 2027-01-02.
+
+<a id="subscription"></a>
 
 ## 契約中の AI アプリを使う理由
 
@@ -33,16 +71,6 @@ https://github.com/foldablezombie/rea-video-gui をインストールして。
 [Adam Holter](https://x.com/AdamHoltererer/status/2124931049327083971) · Priors (Nov 23) · [Flavio Copes](https://flaviocopes.com/best-value-ai-subscription/)
 
 表全体では OpenCode Go Plus の 5 倍を含めて **5〜77 倍**です。一部は別モデルの単価で計算しています。契約枠を使い切った場合の推定値で、実際の編集費用はモデルと使用量に左右されます。
-
-<div align="center">
-
-![左が原版、右が編集版です。6秒間のうち、2〜4秒だけを夜のシーンに差し替えました。](assets/sail.gif)
-
-*左が原版、右が編集版です。6秒間のうち、2〜4秒だけを夜のシーンに差し替えました。 サンプル ZIP 内の Night.mp4 を使えば、AI で動画を生成せずに試せます。*
-
-**[サンプルを入手 · ZIP](assets/sample/Sail.zip)**　·　[完成動画 · MP4](assets/sample/Sail-edit.mp4)　·　[使い方](guides/ja.md)
-
-</div>
 
 ## こんな指示を試してみましょう
 

@@ -2,11 +2,13 @@
 
 [English](../README.md) | [한국어](README_ko.md) | [简体中文](README_zh.md) | [Русский](README_ru.md) | [日本語](README_ja.md) | [Español](README_es.md) | [Português](README_pt.md) | **Français** | [Deutsch](README_de.md) | [Tiếng Việt](README_vi.md) | [বাংলা](README_bn.md) | [Türkçe](README_tr.md)
 
-**Retouchez un plan avec votre abonnement IA actuel.**
+**Recréez une vidéo avec votre abonnement IA actuel.**
 
-rea-video-gui est un éditeur vidéo graphique conçu pour les abonnements IA mensuels. Sélectionnez un passage et dessinez sur une image. Seuls les calques cochés et vos consignes figurent dans la demande. Aucune clé API à saisir.
+Changez un personnage ou un geste en gardant le rythme du montage. Dessinez les zones à modifier et à protéger, comparez les prises et intégrez uniquement la zone approuvée.
 
 [**v0.4.8**](https://github.com/foldablezombie/rea-video-gui/releases/tag/v0.4.8) · [macOS (Apple Silicon)](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.8/rea-video-gui-0.4.8-macos-arm64.zip) · [Windows x64](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.8/rea-video-gui-0.4.8-windows-x64.zip) · [Linux x64](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.8/rea-video-gui-0.4.8-linux-x64.tar.gz)
+
+[**Comparatif des éditeurs vidéo IA**](README_fr.md#compare) · [Pourquoi utiliser votre abonnement actuel ?](README_fr.md#subscription)
 
 </div>
 
@@ -15,6 +17,42 @@ Pour installer le logiciel, envoyez cette ligne à un agent IA capable d’insta
 ```text
 Installe https://github.com/foldablezombie/rea-video-gui sur mon ordinateur.
 ```
+
+<div align="center">
+
+![À gauche, la vidéo d’origine. À droite, le montage. Sur les six secondes de navigation, seule la séquence de 2 à 4 secondes passe en nuit.](assets/sail.gif)
+
+*À gauche, la vidéo d’origine. À droite, le montage. Sur les six secondes de navigation, seule la séquence de 2 à 4 secondes passe en nuit. Le fichier Night.mp4 fourni dans le ZIP permet de tester le montage sans générer de vidéo par IA.*
+
+**[Télécharger l’exemple · ZIP](assets/sample/Sail.zip)**　·　[Voir le résultat · MP4](assets/sample/Sail-edit.mp4)　·　[Guide pratique](guides/fr.md)
+
+</div>
+
+## Modifier un seul plan
+
+1. **Repérez le plan.** Vérifiez le découpage et les mouvements relevés par [REA Video](https://github.com/JuneYaooo/rea-video). Pour le voilier, sélectionnez le passage de 2 à 4 secondes.
+2. **Délimitez la retouche.** Peignez le ciel et protégez le bateau. Collez la demande des calques cochés dans une application IA de bureau ayant accès au dossier du projet. L’éditeur ne demande aucune clé API.
+3. **Vérifiez le résultat.** Demandez une image clé à [Capsule Cinema](https://github.com/JuneYaooo/capsule-cinema) avant la génération vidéo. Comparez la source, le montage et la proposition côte à côte. Vérifiez les masques et approuvez uniquement le ciel. **Vérifier les masques → Approuver la zone**
+
+> L’approbation vidéo standard remplace toute l’image sur la plage choisie. Pour une retouche locale, vérifiez la zone protégée et les images d’ancrage avant d’approuver la zone sélectionnée.
+
+<a id="compare"></a>
+
+## Comparatif des éditeurs vidéo IA
+
+| Produit | Connexion IA | Usage principal | Dessin sur l’image | Contrôle et application |
+| --- | --- | --- | --- | --- |
+| [**rea-video-gui**](../AGENTS.md) | Codex Desktop / Claude Code · Demande à un agent de bureau | Analyse des plans, changement de personnages ou de gestes | Cible, forme, masques de retouche et de protection | Vérifier l’image clé et approuver la zone hors protections |
+| [Agentcut](https://github.com/deifos/Agentcut/blob/main/README.md) | Claude Code / Codex | Analyse et reconstruction avec Style Spy | Crayon sur l’aperçu | Comparer les images de référence au montage |
+| [Scarlet](https://github.com/Forward-Future/scarlet/blob/main/README.md) | Claude Code / Codex / Gemini | Montage de dialogues, extraction de style (alpha) | Dessins et cadres sur une image ou une plage | Comparer puis garder, réviser ou rejeter |
+| [CNEX Cut](https://www.cnexcut.com/assistant) | Claude Desktop / Claude Code (MCP) | Recherche de dialogues, montage et sous-titres | — | Voir les changements en direct et les annuler |
+| [Kadr](https://kadr.uk/en/) | Claude Code / Codex | Scripts et montage automatisés par chaîne | — | Modifier le projet avant le rendu |
+| [MakeMyClip](https://github.com/MakeMyClip/editor/blob/main/README.md) | Claude / Codex (MCP) | Montage par transcription, silences et sous-titres | — | Modifier et annuler dans le navigateur |
+| [ButterCut](https://buttercut.io/) | Claude | Dérushage et premier montage | — | Finaliser dans Premiere, Final Cut ou Resolve |
+
+Les noms ouvrent les sources officielles. Un tiret indique une fonction sans confirmation dans la source citée. Vérification du 2027-01-02.
+
+<a id="subscription"></a>
 
 ## Pourquoi utiliser votre abonnement actuel ?
 
@@ -33,16 +71,6 @@ Le montage et la comparaison en local ne nécessitent aucun compte. Les limites 
 [Adam Holter](https://x.com/AdamHoltererer/status/2124931049327083971) · Priors (Nov 23) · [Flavio Copes](https://flaviocopes.com/best-value-ai-subscription/)
 
 Le minimum est de 5× pour OpenCode Go Plus. Certains calculs reprennent les tarifs d’autres modèles. Le coût de montage dépend du modèle et de votre usage.
-
-<div align="center">
-
-![À gauche, la vidéo d’origine. À droite, le montage. Sur les six secondes de navigation, seule la séquence de 2 à 4 secondes passe en nuit.](assets/sail.gif)
-
-*À gauche, la vidéo d’origine. À droite, le montage. Sur les six secondes de navigation, seule la séquence de 2 à 4 secondes passe en nuit. Le fichier Night.mp4 fourni dans le ZIP permet de tester le montage sans générer de vidéo par IA.*
-
-**[Télécharger l’exemple · ZIP](assets/sample/Sail.zip)**　·　[Voir le résultat · MP4](assets/sample/Sail-edit.mp4)　·　[Guide pratique](guides/fr.md)
-
-</div>
 
 ## Essayez cette consigne
 

@@ -2,11 +2,13 @@
 
 [English](../README.md) | **한국어** | [简体中文](README_zh.md) | [Русский](README_ru.md) | [日本語](README_ja.md) | [Español](README_es.md) | [Português](README_pt.md) | [Français](README_fr.md) | [Deutsch](README_de.md) | [Tiếng Việt](README_vi.md) | [বাংলা](README_bn.md) | [Türkçe](README_tr.md)
 
-**이미 구독하는 AI 앱으로, 영상에서 원하는 부분만 수정하세요.**
+**이미 구독하는 AI로 영상을 리메이크하세요.**
 
-rea-video-gui는 월 구독 중인 AI 앱과 함께 쓰는 영상 편집 GUI입니다. 타임라인에서 구간을 고르고 프레임에 그리면 선택한 레이어와 지시만 요청문에 담습니다. 편집기에 API 키를 입력할 필요가 없습니다.
+원본의 컷과 리듬을 살리면서 배역이나 동작을 바꾸세요. 프레임에 바꿀 곳과 지킬 곳을 표시하고, 결과를 비교한 뒤 승인한 영역만 합성할 수 있습니다.
 
 [**v0.4.8**](https://github.com/foldablezombie/rea-video-gui/releases/tag/v0.4.8) · [macOS (Apple Silicon)](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.8/rea-video-gui-0.4.8-macos-arm64.zip) · [Windows x64](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.8/rea-video-gui-0.4.8-windows-x64.zip) · [Linux x64](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.8/rea-video-gui-0.4.8-linux-x64.tar.gz)
+
+[**AI 영상 편집 도구 비교**](README_ko.md#compare) · [왜 기존 AI 구독을 활용하나요?](README_ko.md#subscription)
 
 </div>
 
@@ -15,6 +17,42 @@ rea-video-gui는 월 구독 중인 AI 앱과 함께 쓰는 영상 편집 GUI입�
 ```text
 https://github.com/foldablezombie/rea-video-gui 설치해줘. README에 있는 두 스킬도 같이 설치해줘.
 ```
+
+<div align="center">
+
+![왼쪽은 원본, 오른쪽은 편집본입니다. 6초 중 2–4초에만 밤 장면을 넣었습니다.](assets/sail.gif)
+
+*왼쪽은 원본, 오른쪽은 편집본입니다. 6초 중 2–4초에만 밤 장면을 넣었습니다. 예제 ZIP에 든 Night.mp4로 AI 생성 없이 따라 할 수 있습니다.*
+
+**[예제 다운로드 · ZIP](assets/sample/Sail.zip)**　·　[완성 영상 · MP4](assets/sample/Sail-edit.mp4)　·　[사용 가이드](guides/ko.md)　·　[개발 로드맵](../ROADMAP.md)
+
+</div>
+
+## 한 컷만 바꾸는 방법
+
+1. **원본 분석** · [REA Video](https://github.com/JuneYaooo/rea-video)가 찾아낸 컷과 움직임을 타임라인에서 확인합니다. 예제에서는 배가 지나가는 2~4초만 선택합니다.
+2. **수정 범위 지정** · 하늘을 칠하고 배는 보호 영역으로 표시합니다. 선택한 레이어의 지시를 복사해 프로젝트 폴더를 읽을 수 있는 AI 앱에 붙여 넣습니다. 편집기에 API 키를 입력할 필요가 없습니다.
+3. **결과 승인** · [Capsule Cinema](https://github.com/JuneYaooo/capsule-cinema)로 영상 제작 전에 키프레임부터 요청합니다. 영상 후보가 도착하면 원본·편집본·후보를 나란히 비교하고 **마스크 검수 → 선택 영역 승인**으로 하늘만 합성합니다.
+
+> 일반 영상 승인은 선택 구간의 화면 전체를 교체합니다. 일부만 바꾸려면 마스크 검수에서 보호 영역과 기준 프레임을 확인한 뒤 **선택 영역 승인**을 사용하세요.
+
+<a id="compare"></a>
+
+## AI 영상 편집 도구 비교
+
+| 제품 | AI 연결 | 주요 작업 | 프레임 위 스케치 | 결과 검토와 반영 |
+| --- | --- | --- | --- | --- |
+| [**rea-video-gui**](../AGENTS.md) | Codex Desktop / Claude Code · 요청문 복사 | 원본 컷 분석, 배역·동작 변경 | 대상 지목, 모양 참고, 수정·보호 마스크 | 키프레임 확인 후 보호 영역을 제외하고 선택 영역만 승인 |
+| [Agentcut](https://github.com/deifos/Agentcut/blob/main/README.md) | Claude Code / Codex | Style Spy로 편집 스타일 분석·재구성 | 프리뷰에 연필로 표시 | 참조 프레임과 결과를 나란히 비교 |
+| [Scarlet](https://github.com/Forward-Future/scarlet/blob/main/README.md) | Claude Code / Codex / Gemini | 대화 편집, 스타일 추출(알파) | 프레임·구간에 선, 상자, 포인터 표시 | 수정 전후 비교 후 유지·재수정·반려 |
+| [CNEX Cut](https://www.cnexcut.com/assistant) | Claude Desktop / Claude Code (MCP) | 대사 검색, 컷 배치, 자막 | — | 타임라인에서 바로 확인하고 실행 취소 |
+| [Kadr](https://kadr.uk/en/) | Claude Code / Codex | 채널별 설정으로 대본부터 편집까지 자동화 | — | 렌더링 전 프로젝트를 직접 수정 |
+| [MakeMyClip](https://github.com/MakeMyClip/editor/blob/main/README.md) | Claude / Codex (MCP) | 대본 기반 편집, 무음 제거, 자막 | — | 브라우저 타임라인에서 수정·실행 취소 |
+| [ButterCut](https://buttercut.io/) | Claude | 촬영본 분류와 가편집 | — | Premiere, Final Cut 또는 Resolve에서 마무리 |
+
+제품명을 누르면 공식 문서가 열립니다. — 표시는 해당 문서에서 기능을 확인하지 못했다는 뜻입니다. 비교 기준일 2027-01-02.
+
+<a id="subscription"></a>
 
 ## 왜 기존 AI 구독을 활용하나요?
 
@@ -33,16 +71,6 @@ AI 기능을 API 키로만 연결하는 편집기에서는 같은 장면을 다�
 [Adam Holter](https://x.com/AdamHoltererer/status/2124931049327083971) · Priors (Nov 23) · [Flavio Copes](https://flaviocopes.com/best-value-ai-subscription/)
 
 같은 V4.1 Flash의 Go Plus는 5배입니다. 일부 항목은 다른 모델의 단가로 추정했습니다. 표는 AI 구독의 이용 한도를 API 요금으로 환산한 자료입니다. 실제 영상 제작비와 절감액은 사용량과 생성 서비스에 따라 달라집니다.
-
-<div align="center">
-
-![왼쪽은 원본, 오른쪽은 편집본입니다. 6초 중 2–4초에만 밤 장면을 넣었습니다.](assets/sail.gif)
-
-*왼쪽은 원본, 오른쪽은 편집본입니다. 6초 중 2–4초에만 밤 장면을 넣었습니다. 예제 ZIP에 든 Night.mp4로 AI 생성 없이 따라 할 수 있습니다.*
-
-**[예제 다운로드 · ZIP](assets/sample/Sail.zip)**　·　[완성 영상 · MP4](assets/sample/Sail-edit.mp4)　·　[사용 가이드](guides/ko.md)　·　[개발 로드맵](../ROADMAP.md)
-
-</div>
 
 ## 이렇게 요청해 보세요
 

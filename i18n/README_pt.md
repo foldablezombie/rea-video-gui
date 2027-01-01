@@ -2,11 +2,13 @@
 
 [English](../README.md) | [한국어](README_ko.md) | [简体中文](README_zh.md) | [Русский](README_ru.md) | [日本語](README_ja.md) | [Español](README_es.md) | **Português** | [Français](README_fr.md) | [Deutsch](README_de.md) | [Tiếng Việt](README_vi.md) | [বাংলা](README_bn.md) | [Türkçe](README_tr.md)
 
-**Edite uma cena com a assinatura de IA que você já tem.**
+**Recrie um vídeo com a assinatura de IA que você já tem.**
 
-O rea-video-gui é um editor visual para planos mensais de IA. Selecione um trecho e desenhe no quadro. Só as camadas marcadas e as instruções entram no pedido. O editor dispensa chave de API.
+Troque um personagem ou uma ação mantendo o ritmo da edição. Marque o que mudar e o que proteger, compare as versões e combine apenas a área aprovada.
 
 [**v0.4.8**](https://github.com/foldablezombie/rea-video-gui/releases/tag/v0.4.8) · [macOS (Apple Silicon)](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.8/rea-video-gui-0.4.8-macos-arm64.zip) · [Windows x64](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.8/rea-video-gui-0.4.8-windows-x64.zip) · [Linux x64](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.8/rea-video-gui-0.4.8-linux-x64.tar.gz)
+
+[**Comparação de editores de vídeo com IA**](README_pt.md#compare) · [Por que aproveitar sua assinatura?](README_pt.md#subscription)
 
 </div>
 
@@ -15,6 +17,42 @@ Para instalar, envie esta linha a um agente de IA que possa instalar programas n
 ```text
 Instale https://github.com/foldablezombie/rea-video-gui no meu computador.
 ```
+
+<div align="center">
+
+![À esquerda, o original. À direita, a edição. Dos seis segundos de navegação, só o trecho de 2 a 4 segundos vira noite.](assets/sail.gif)
+
+*À esquerda, o original. À direita, a edição. Dos seis segundos de navegação, só o trecho de 2 a 4 segundos vira noite. O ZIP inclui Night.mp4 para você testar sem gerar vídeo com IA.*
+
+**[Baixar exemplo · ZIP](assets/sample/Sail.zip)**　·　[Ver resultado · MP4](assets/sample/Sail-edit.mp4)　·　[Guia de uso](guides/pt.md)
+
+</div>
+
+## Como mudar uma única cena
+
+1. **Encontre a cena.** Confira os cortes e movimentos identificados pelo [REA Video](https://github.com/JuneYaooo/rea-video). No exemplo do veleiro, selecione o trecho de 2 a 4 segundos.
+2. **Marque a mudança.** Pinte o céu e proteja o barco. Cole o pedido das camadas marcadas em um aplicativo de IA para desktop com acesso à pasta do projeto. O editor dispensa chave de API.
+3. **Confira o resultado.** Peça um quadro-chave ao [Capsule Cinema](https://github.com/JuneYaooo/capsule-cinema) antes de gerar o vídeo. Compare o original, a edição e a proposta lado a lado. Revise as máscaras e aprove apenas o céu. **Revisar máscaras → Aprovar área**
+
+> A aprovação normal substitui o quadro inteiro no trecho selecionado. Para mudanças parciais, confira a área protegida e os quadros de referência antes de aprovar a área.
+
+<a id="compare"></a>
+
+## Comparação de editores de vídeo com IA
+
+| Produto | Conexão com IA | Uso principal | Desenho no quadro | Revisão e aplicação |
+| --- | --- | --- | --- | --- |
+| [**rea-video-gui**](../AGENTS.md) | Codex Desktop / Claude Code · Pedido a um agente de desktop | Análise de cenas, troca de elenco e ações | Alvo, forma e máscaras de edição e proteção | Conferir o quadro-chave e aprovar a área excluindo as partes protegidas |
+| [Agentcut](https://github.com/deifos/Agentcut/blob/main/README.md) | Claude Code / Codex | Análise e reconstrução com Style Spy | Lápis na prévia | Comparar a referência e a edição lado a lado |
+| [Scarlet](https://github.com/Forward-Future/scarlet/blob/main/README.md) | Claude Code / Codex / Gemini | Diálogos e extração de estilo (alfa) | Desenhos e caixas por quadro ou trecho | Comparar, manter, revisar ou rejeitar |
+| [CNEX Cut](https://www.cnexcut.com/assistant) | Claude Desktop / Claude Code (MCP) | Buscar falas, organizar clipes e legendar | — | Ver as mudanças ao vivo e desfazer |
+| [Kadr](https://kadr.uk/en/) | Claude Code / Codex | Automatizar roteiros e edições por canal | — | Ajustar o projeto antes da renderização |
+| [MakeMyClip](https://github.com/MakeMyClip/editor/blob/main/README.md) | Claude / Codex (MCP) | Editar pela transcrição, cortar silêncios e legendar | — | Ajustar ou desfazer no navegador |
+| [ButterCut](https://buttercut.io/) | Claude | Catalogar material e montar o primeiro corte | — | Finalizar no Premiere, Final Cut ou Resolve |
+
+Os nomes levam às fontes oficiais. Um traço indica que a fonte não confirma o recurso. Consulta em 2027-01-02.
+
+<a id="subscription"></a>
 
 ## Por que aproveitar sua assinatura?
 
@@ -33,16 +71,6 @@ Com uso total da cota, o gráfico estima US$ 10 de uso de API por dólar de assi
 [Adam Holter](https://x.com/AdamHoltererer/status/2124931049327083971) · Priors (Nov 23) · [Flavio Copes](https://flaviocopes.com/best-value-ai-subscription/)
 
 O mínimo é 5× no OpenCode Go Plus. Algumas estimativas usam preços de outros modelos. O custo de edição depende do modelo e do uso.
-
-<div align="center">
-
-![À esquerda, o original. À direita, a edição. Dos seis segundos de navegação, só o trecho de 2 a 4 segundos vira noite.](assets/sail.gif)
-
-*À esquerda, o original. À direita, a edição. Dos seis segundos de navegação, só o trecho de 2 a 4 segundos vira noite. O ZIP inclui Night.mp4 para você testar sem gerar vídeo com IA.*
-
-**[Baixar exemplo · ZIP](assets/sample/Sail.zip)**　·　[Ver resultado · MP4](assets/sample/Sail-edit.mp4)　·　[Guia de uso](guides/pt.md)
-
-</div>
 
 ## Experimente esta instrução
 

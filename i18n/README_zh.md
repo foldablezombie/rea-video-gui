@@ -2,11 +2,13 @@
 
 [English](../README.md) | [한국어](README_ko.md) | **简体中文** | [Русский](README_ru.md) | [日本語](README_ja.md) | [Español](README_es.md) | [Português](README_pt.md) | [Français](README_fr.md) | [Deutsch](README_de.md) | [Tiếng Việt](README_vi.md) | [বাংলা](README_bn.md) | [Türkçe](README_tr.md)
 
-**用已订阅的 AI 应用，只改视频中选定的部分。**
+**用已订阅的 AI 应用翻拍视频。**
 
-rea-video-gui 是配合包月 AI 应用使用的图形化视频编辑器。选定时间段，在画面上标注，编辑器会把勾选的图层和说明整理成请求，无需填写 API 密钥。
+保留原片的剪辑节奏，替换角色或动作。在画面上标出修改区和保护区，对比结果后只合成你批准的区域。
 
 [**v0.4.8**](https://github.com/foldablezombie/rea-video-gui/releases/tag/v0.4.8) · [macOS (Apple Silicon)](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.8/rea-video-gui-0.4.8-macos-arm64.zip) · [Windows x64](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.8/rea-video-gui-0.4.8-windows-x64.zip) · [Linux x64](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.8/rea-video-gui-0.4.8-linux-x64.tar.gz)
+
+[**AI 视频编辑工具对比**](README_zh.md#compare) · [为什么使用现有的 AI 订阅？](README_zh.md#subscription)
 
 </div>
 
@@ -15,6 +17,42 @@ rea-video-gui 是配合包月 AI 应用使用的图形化视频编辑器。选�
 ```text
 请帮我安装 https://github.com/foldablezombie/rea-video-gui
 ```
+
+<div align="center">
+
+![左边是原片，右边是剪辑版。六秒的航行画面中，只有第 2 到第 4 秒换成了夜景。](assets/sail.gif)
+
+*左边是原片，右边是剪辑版。六秒的航行画面中，只有第 2 到第 4 秒换成了夜景。 示例 ZIP 内含 Night.mp4，无需调用 AI 即可试剪。*
+
+**[下载示例 · ZIP](assets/sample/Sail.zip)**　·　[查看成片 · MP4](assets/sample/Sail-edit.mp4)　·　[使用指南](guides/zh.md)
+
+</div>
+
+## 只改一个镜头
+
+1. **找到镜头** · 查看 [REA Video](https://github.com/JuneYaooo/rea-video) 分析的镜头和动作。以帆船视频为例，只选第 2 到第 4 秒。
+2. **标记范围** · 涂出天空，保护帆船。将勾选图层的请求复制到能读取项目文件夹的桌面 AI 应用。编辑器无需 API 密钥。
+3. **审核结果** · 请 [Capsule Cinema](https://github.com/JuneYaooo/capsule-cinema) 先提供关键帧，再生成视频。并排查看原片、当前版本和候选片段，检查蒙版后只批准天空区域。 **检查蒙版 → 批准选区**
+
+> 常规视频批准会替换所选时段的整个画面。局部修改时，请先在蒙版审核中检查保护区和锚点帧，再批准所选区域。
+
+<a id="compare"></a>
+
+## AI 视频编辑工具对比
+
+| 产品 | AI 连接方式 | 主要用途 | 画面标注 | 审核与应用 |
+| --- | --- | --- | --- | --- |
+| [**rea-video-gui**](../AGENTS.md) | Codex Desktop / Claude Code · 向桌面智能体发送请求 | 分析原片，替换角色或动作 | 区分指向、形状、修改和保护蒙版 | 审核关键帧，排除保护区后批准所选区域 |
+| [Agentcut](https://github.com/deifos/Agentcut/blob/main/README.md) | Claude Code / Codex | 用 Style Spy 分析并重建剪辑 | 在预览中用铅笔标注 | 并排对比参考帧和编辑结果 |
+| [Scarlet](https://github.com/Forward-Future/scarlet/blob/main/README.md) | Claude Code / Codex / Gemini | 对白剪辑、风格提取（Alpha） | 在帧或区间内画线、框选、指示 | 对比前后，保留、修改或拒绝 |
+| [CNEX Cut](https://www.cnexcut.com/assistant) | Claude Desktop / Claude Code (MCP) | 检索对白、排列片段、加字幕 | — | 实时查看时间线并撤销 |
+| [Kadr](https://kadr.uk/en/) | Claude Code / Codex | 用频道预设自动编写脚本和剪辑 | — | 渲染前手动修改项目 |
+| [MakeMyClip](https://github.com/MakeMyClip/editor/blob/main/README.md) | Claude / Codex (MCP) | 按转录稿剪辑、去除静音、加字幕 | — | 在浏览器时间线上修改或撤销 |
+| [ButterCut](https://buttercut.io/) | Claude | 整理素材并粗剪 | — | 在 Premiere、Final Cut 或 Resolve 中完成 |
+
+点击产品名可查看官方文档。横线表示所引文档未说明此功能。核对日期 2027-01-02.
+
+<a id="subscription"></a>
 
 ## 为什么使用现有的 AI 订阅？
 
@@ -33,16 +71,6 @@ rea-video-gui 是配合包月 AI 应用使用的图形化视频编辑器。选�
 [Adam Holter](https://x.com/AdamHoltererer/status/2124931049327083971) · Priors (Nov 23) · [Flavio Copes](https://flaviocopes.com/best-value-ai-subscription/)
 
 全表范围为 **5–77 倍**，最低为 OpenCode Go Plus 的 5 倍。部分数值借用了其他模型的价格。这些是用满套餐额度时的估算，实际剪辑成本取决于模型和用量。
-
-<div align="center">
-
-![左边是原片，右边是剪辑版。六秒的航行画面中，只有第 2 到第 4 秒换成了夜景。](assets/sail.gif)
-
-*左边是原片，右边是剪辑版。六秒的航行画面中，只有第 2 到第 4 秒换成了夜景。 示例 ZIP 内含 Night.mp4，无需调用 AI 即可试剪。*
-
-**[下载示例 · ZIP](assets/sample/Sail.zip)**　·　[查看成片 · MP4](assets/sample/Sail-edit.mp4)　·　[使用指南](guides/zh.md)
-
-</div>
 
 ## 试试这条指令
 
