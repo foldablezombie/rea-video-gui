@@ -2,19 +2,37 @@
 
 [English](../README.md) | [한국어](README_ko.md) | [简体中文](README_zh.md) | [Русский](README_ru.md) | [日本語](README_ja.md) | [Español](README_es.md) | [Português](README_pt.md) | [Français](README_fr.md) | [Deutsch](README_de.md) | [Tiếng Việt](README_vi.md) | **বাংলা** | [Türkçe](README_tr.md)
 
-**ভিডিওতে কী বদলাতে চান তা এঁকে দেখান, তারপর আপনার পরিচিত এআই অ্যাপে নির্দেশ পাঠান।**
+**আপনার বর্তমান এআই সাবস্ক্রিপশন দিয়ে পছন্দের দৃশ্য সম্পাদনা করুন।**
 
-ভিডিও খুলে সময়সীমা বেছে নিন এবং ফ্রেমে দাগ দিন। rea-video-gui শুধু নির্বাচিত পরিবর্তনগুলো নিয়ে অনুরোধ তৈরি করে। এখানে কোনো API কী লাগে না।
+rea-video-gui মাসিক এআই প্ল্যানের সঙ্গে ব্যবহারের জন্য একটি গ্রাফিক্যাল ভিডিও এডিটর। সময়সীমা বেছে নিয়ে ফ্রেমে আঁকুন। শুধু নির্বাচিত লেয়ার ও নির্দেশ অনুরোধে যুক্ত হবে। এডিটরে API কী লাগে না।
 
 [**v0.4.8**](https://github.com/foldablezombie/rea-video-gui/releases/tag/v0.4.8) · [macOS (Apple Silicon)](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.8/rea-video-gui-0.4.8-macos-arm64.zip) · [Windows x64](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.8/rea-video-gui-0.4.8-windows-x64.zip) · [Linux x64](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.8/rea-video-gui-0.4.8-linux-x64.tar.gz)
 
 </div>
 
-## আগেই এআই অ্যাপের সাবস্ক্রিপশন নিয়েছেন?
+আপনার কম্পিউটারে সফটওয়্যার ইনস্টল করতে পারে এমন এআই এজেন্টকে এই লাইনটি পাঠান।
 
-একই দৃশ্য বারবার বিশ্লেষণ ও সংশোধন করলে **এপিআই (API) ব্যবহারের খরচ এআই অ্যাপের মাসিক সাবস্ক্রিপশন ছাড়িয়ে যেতে পারে।** আপনার সাবস্ক্রিপশনে কাজটি করা গেলে এবং ব্যবহারের কোটা বাকি থাকলে আলাদা API খরচ ছাড়াই একাধিক সংস্করণ পরীক্ষা করতে পারবেন।
+```text
+আমার কম্পিউটারে https://github.com/foldablezombie/rea-video-gui ইনস্টল করে দাও।
+```
+
+## বর্তমান সাবস্ক্রিপশন কেন ব্যবহার করবেন?
+
+যেসব এডিটরে এআই ব্যবহারের একমাত্র উপায় ব্যবহারভিত্তিক API কী, সেখানে প্রতিবার সংশোধনে খরচ বাড়তে পারে। **rea-video-gui থেকে অনুরোধটি ডেস্কটপ এআই অ্যাপে পেস্ট করুন এবং একই টাইমলাইনে ফলাফল তুলনা করুন।** প্ল্যানের কোটার মধ্যে কাজ হলে আলাদা API ফি দিতে হয় না।
 
 নিজের কম্পিউটারে সম্পাদনা ও তুলনার জন্য অ্যাকাউন্ট লাগে না। এআই অ্যাপের সীমা প্রযোজ্য থাকে এবং ভিডিও তৈরিতে আলাদা খরচ হতে পারে।
+
+### প্রতি ডলার সাবস্ক্রিপশনের আনুমানিক API মূল্য · কয়েকটি প্ল্যানের উদাহরণ 10–77×
+
+পুরো কোটা ব্যবহার করলে চার্ট অনুযায়ী সাবস্ক্রিপশনের প্রতি ডলারে OpenCode Go-তে ১০ এবং Claude Max 5x-এ ৭৭ ডলারের সমপরিমাণ API ব্যবহার করা যায়। ChatGPT Plus-এর অনুপাত ১৫ গুণ ও Google AI Pro-এর ২১ গুণ।
+
+<p align="center">
+  <img src="assets/ai-subscription-api-comparison.jpg" width="400" alt="প্রতি ডলার সাবস্ক্রিপশনের আনুমানিক API মূল্য">
+</p>
+
+[Adam Holter](https://x.com/AdamHoltererer/status/2124931049327083971) · Priors (Nov 23) · [Flavio Copes](https://flaviocopes.com/best-value-ai-subscription/)
+
+সর্বনিম্ন অনুপাত OpenCode Go Plus-এ ৫ গুণ। কিছু হিসাব অন্য মডেলের দাম ধরে করা। সম্পাদনার প্রকৃত খরচ মডেল ও ব্যবহারের ওপর নির্ভর করে।
 
 <div align="center">
 
@@ -35,6 +53,26 @@
 **এজেন্টকে অনুরোধ** → **সম্পাদনার অনুরোধ** → **কপি**
 
 ## ইনস্টল ও চালু করা
+
+### এআই দিয়ে পুরো কাজের জন্য আবশ্যক দুটি স্কিল
+
+- **[REA Video](https://github.com/JuneYaooo/rea-video)** · শট ও গতি বিশ্লেষণ করে `VIDEO.md` তৈরি করে।
+- **[Capsule Cinema](https://github.com/JuneYaooo/capsule-cinema)** · বিশ্লেষণ ও নির্দেশ থেকে প্রোডাকশন রেসিপি বানিয়ে কিফ্রেম ও ক্লিপ প্রস্তুত করে।
+
+বিশ্লেষণ থেকে প্রযোজনা পর্যন্ত কাজের জন্য দুটিই ইনস্টল করুন। এগুলো ছাড়াও স্থানীয়ভাবে MP4 খুলতে, তুলনা করতে ও তৈরি ক্লিপ জোড়া দিতে পারবেন।
+
+### এআই এজেন্ট দিয়ে ইনস্টল
+
+```text
+আমার কম্পিউটারে https://github.com/foldablezombie/rea-video-gui ইনস্টল করে দাও।
+আমার সিস্টেমের সর্বশেষ উপযুক্ত সংস্করণ, নিচের দুটি স্কিল ও প্রয়োজনীয় সফটওয়্যার, FFmpeg এবং FFprobe ইনস্টল করো। কোনো অর্থপ্রদত্ত জেনারেশন না চালিয়ে ইনস্টলেশন পরীক্ষা করো।
+https://github.com/JuneYaooo/rea-video
+https://github.com/JuneYaooo/capsule-cinema
+```
+
+এজেন্টটি পুরোপুরি বন্ধ করে আবার খুলুন এবং দুটি স্কিল পাওয়া যাচ্ছে কি না দেখুন।
+
+### নিজে ইনস্টল করুন
 
 [GitHub Releases](https://github.com/foldablezombie/rea-video-gui/releases) থেকে আপনার সিস্টেমের জন্য আর্কাইভটি ডাউনলোড করে পুরোটা আনজিপ করুন। চালু করার ফাইল ও সব ফোল্ডার একসঙ্গে রাখুন। FFprobe সহ [FFmpeg](https://ffmpeg.org/download.html) ইনস্টল করে দুটি কমান্ডই PATH-এ যোগ করুন।
 

@@ -2,19 +2,37 @@
 
 [English](../README.md) | [한국어](README_ko.md) | [简体中文](README_zh.md) | **Русский** | [日本語](README_ja.md) | [Español](README_es.md) | [Português](README_pt.md) | [Français](README_fr.md) | [Deutsch](README_de.md) | [Tiếng Việt](README_vi.md) | [বাংলা](README_bn.md) | [Türkçe](README_tr.md)
 
-**Отметьте нужный фрагмент на видео и передайте правки своему ИИ-ассистенту.**
+**Редактируйте нужный фрагмент с вашей подпиской на ИИ.**
 
-Выберите отрезок видео и нарисуйте правку прямо на кадре. rea-video-gui соберёт в запрос только выбранные изменения. Ключ API не нужен.
+rea-video-gui — графический видеоредактор для работы с месячной подпиской на ИИ. Выберите отрезок и нарисуйте пометки на кадре. В запрос войдут только отмеченные слои и указания. Ключ API в редакторе не нужен.
 
 [**v0.4.8**](https://github.com/foldablezombie/rea-video-gui/releases/tag/v0.4.8) · [macOS (Apple Silicon)](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.8/rea-video-gui-0.4.8-macos-arm64.zip) · [Windows x64](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.8/rea-video-gui-0.4.8-windows-x64.zip) · [Linux x64](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.8/rea-video-gui-0.4.8-linux-x64.tar.gz)
 
 </div>
 
-## У вас уже есть подписка на ИИ?
+Для установки отправьте эту строку ИИ-агенту с правом устанавливать программы на компьютере.
 
-При многократном анализе и правке одного кадра **расходы на API могут превысить стоимость месячной подписки на ИИ-приложение.** Если ваш тариф поддерживает такую задачу и лимит ещё не исчерпан, можно проверить несколько вариантов без отдельной платы за API.
+```text
+Установи https://github.com/foldablezombie/rea-video-gui на мой компьютер.
+```
+
+## Зачем использовать свою подписку?
+
+Если редактор работает только через ключ API с оплатой по объёму, каждая правка может увеличить счёт. **С rea-video-gui вы вставляете запрос в настольное приложение ИИ и сравниваете результат на той же шкале времени.** За работу в рамках тарифа отдельно платить за API не нужно.
 
 Для локального монтажа и сравнения аккаунт не нужен. Лимиты подписки сохраняются, а за генерацию видео может взиматься отдельная плата.
+
+### Оценка стоимости API на доллар подписки · Примеры тарифов 10–77×
+
+При полном использовании лимита один доллар подписки эквивалентен примерно 10 долларам API у OpenCode Go и 77 у Claude Max 5x. Для ChatGPT Plus оценка составляет 15×, для Google AI Pro — 21×.
+
+<p align="center">
+  <img src="assets/ai-subscription-api-comparison.jpg" width="400" alt="Оценка стоимости API на доллар подписки">
+</p>
+
+[Adam Holter](https://x.com/AdamHoltererer/status/2124931049327083971) · Priors (Nov 23) · [Flavio Copes](https://flaviocopes.com/best-value-ai-subscription/)
+
+Минимум на графике — 5× у OpenCode Go Plus. В части расчётов использованы цены других моделей. Стоимость монтажа зависит от модели и объёма работы.
 
 <div align="center">
 
@@ -35,6 +53,26 @@
 **Запрос агенту** → **Запрос правок** → **Копировать**
 
 ## Установка и запуск
+
+### Два обязательных навыка для полного цикла с ИИ
+
+- **[REA Video](https://github.com/JuneYaooo/rea-video)** · Анализирует планы и движение, создаёт `VIDEO.md`.
+- **[Capsule Cinema](https://github.com/JuneYaooo/capsule-cinema)** · Превращает анализ и указания в рецепт производства, готовит ключевые кадры и клипы.
+
+Установите оба навыка для работы от анализа до производства. Локально открывать MP4, сравнивать и собирать готовые клипы можно без них.
+
+### Установка через ИИ-агента
+
+```text
+Установи https://github.com/foldablezombie/rea-video-gui на мой компьютер.
+Установи последнюю версию для моей ОС, два навыка ниже с зависимостями, FFmpeg и FFprobe. Проверь установку без платной генерации.
+https://github.com/JuneYaooo/rea-video
+https://github.com/JuneYaooo/capsule-cinema
+```
+
+Полностью закройте и снова запустите агента. Убедитесь, что он видит оба навыка.
+
+### Установка вручную
 
 Скачайте архив для вашей системы из [GitHub Releases](https://github.com/foldablezombie/rea-video-gui/releases). Распакуйте его целиком и оставьте программу рядом с папками из архива. Установите [FFmpeg](https://ffmpeg.org/download.html) с FFprobe и добавьте обе программы в PATH.
 

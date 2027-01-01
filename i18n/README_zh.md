@@ -2,19 +2,37 @@
 
 [English](../README.md) | [한국어](README_ko.md) | **简体中文** | [Русский](README_ru.md) | [日本語](README_ja.md) | [Español](README_es.md) | [Português](README_pt.md) | [Français](README_fr.md) | [Deutsch](README_de.md) | [Tiếng Việt](README_vi.md) | [বাংলা](README_bn.md) | [Türkçe](README_tr.md)
 
-**在画面上标出要改的地方，交给你常用的 AI 助手。**
+**用已订阅的 AI 应用，只改视频中选定的部分。**
 
-打开视频，选定时间范围，画出修改意图。rea-video-gui 只整理你选中的修改项，无需填写 API 密钥。
+rea-video-gui 是配合包月 AI 应用使用的图形化视频编辑器。选定时间段，在画面上标注，编辑器会把勾选的图层和说明整理成请求，无需填写 API 密钥。
 
 [**v0.4.8**](https://github.com/foldablezombie/rea-video-gui/releases/tag/v0.4.8) · [macOS (Apple Silicon)](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.8/rea-video-gui-0.4.8-macos-arm64.zip) · [Windows x64](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.8/rea-video-gui-0.4.8-windows-x64.zip) · [Linux x64](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.8/rea-video-gui-0.4.8-linux-x64.tar.gz)
 
 </div>
 
-## 已经订阅了 AI 应用？
+最简单的安装方式是把下面这句话发给能在本机安装软件的 AI 智能体。
 
-反复分析和修改同一镜头时，**按量计费的 API 费用可能超过 AI 应用的月费**。如果你订阅的 AI 应用支持这项任务且额度充足，就可以在套餐内尝试多个方案，省去额外的 API 费用。
+```text
+请帮我安装 https://github.com/foldablezombie/rea-video-gui
+```
+
+## 为什么使用现有的 AI 订阅？
+
+如果编辑器只能通过按量收费的 API 密钥接入 AI，反复分析和修改就会累积费用。**在 rea-video-gui 中，你可以把请求粘贴到已订阅的桌面 AI 应用，再回到同一时间线比较结果。** 任务在剩余额度内时，无需另付 API 费用。
 
 本地编辑和对比无需账号。AI 应用仍有用量限制，生成视频可能另收费。
+
+### 用满订阅额度时，费用相差多少？ · 部分套餐示例 10–77×
+
+每 1 美元订阅费对应的 API 用量，OpenCode Go 估计为 **10 美元**，Claude Max 5x 为 **77 美元**。ChatGPT Plus 为 15 倍，Google AI Pro 为 21 倍。
+
+<p align="center">
+  <img src="assets/ai-subscription-api-comparison.jpg" width="400" alt="用满订阅额度时，费用相差多少？">
+</p>
+
+[Adam Holter](https://x.com/AdamHoltererer/status/2124931049327083971) · Priors (Nov 23) · [Flavio Copes](https://flaviocopes.com/best-value-ai-subscription/)
+
+全表范围为 **5–77 倍**，最低为 OpenCode Go Plus 的 5 倍。部分数值借用了其他模型的价格。这些是用满套餐额度时的估算，实际剪辑成本取决于模型和用量。
 
 <div align="center">
 
@@ -35,6 +53,26 @@
 **智能体请求** → **准备修改** → **复制**
 
 ## 安装与启动
+
+### 完整 AI 翻拍流程必需的两个技能
+
+- **[REA Video](https://github.com/JuneYaooo/rea-video)** · 分析原片的镜头和动作，生成 `VIDEO.md`。
+- **[Capsule Cinema](https://github.com/JuneYaooo/capsule-cinema)** · 把分析和修改要求整理成制作配方，制作关键帧和片段。
+
+从分析到制作需要同时安装这两个技能。只在本地打开 MP4、对比画面或拼接已有片段时无需安装。
+
+### 通过 AI 智能体安装
+
+```text
+请帮我安装 https://github.com/foldablezombie/rea-video-gui
+请安装适合我系统的最新发行版、下列两个技能及其依赖、FFmpeg 和 FFprobe。检查安装结果，不要执行付费生成。
+https://github.com/JuneYaooo/rea-video
+https://github.com/JuneYaooo/capsule-cinema
+```
+
+安装后彻底退出并重启智能体，确认它能识别两个技能。
+
+### 手动安装
 
 从 [GitHub Releases](https://github.com/foldablezombie/rea-video-gui/releases) 下载适合你系统的压缩包，完整解压并将启动程序和附带的文件夹放在一起。请安装 [FFmpeg](https://ffmpeg.org/download.html)，确保在 PATH 中可以找到 ffmpeg 和 ffprobe。
 

@@ -2,19 +2,37 @@
 
 [English](../README.md) | [한국어](README_ko.md) | [简体中文](README_zh.md) | [Русский](README_ru.md) | [日本語](README_ja.md) | [Español](README_es.md) | [Português](README_pt.md) | [Français](README_fr.md) | **Deutsch** | [Tiếng Việt](README_vi.md) | [বাংলা](README_bn.md) | [Türkçe](README_tr.md)
 
-**Markiere im Bild, was sich ändern soll, und übergib den Auftrag an deine gewohnte KI-App.**
+**Bearbeite einzelne Einstellungen mit deinem bestehenden KI-Abo.**
 
-Öffne ein Video, wähle den Abschnitt und zeichne die Änderung ein. rea-video-gui fasst die ausgewählten Änderungen zusammen. Du brauchst dafür keinen API-Schlüssel.
+rea-video-gui ist ein grafischer Videoeditor für monatliche KI-Abos. Wähle einen Zeitraum und zeichne ins Bild. Nur die markierten Ebenen und deine Anweisungen kommen in den Auftrag. Im Editor brauchst du keinen API-Schlüssel.
 
 [**v0.4.8**](https://github.com/foldablezombie/rea-video-gui/releases/tag/v0.4.8) · [macOS (Apple Silicon)](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.8/rea-video-gui-0.4.8-macos-arm64.zip) · [Windows x64](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.8/rea-video-gui-0.4.8-windows-x64.zip) · [Linux x64](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.8/rea-video-gui-0.4.8-linux-x64.tar.gz)
 
 </div>
 
-## Du hast schon ein KI-Abo?
+Sende diese Zeile an einen KI-Agenten, der auf deinem Rechner Software installieren kann.
 
-Wenn du eine Einstellung immer wieder analysierst und überarbeitest, **kann die API mehr kosten als ein Monatsabo für eine KI-App.** Unterstützt dein Abo die Aufgabe und hast du noch Kontingent, kannst du mehrere Varianten ohne zusätzliche API-Kosten testen.
+```text
+Installiere https://github.com/foldablezombie/rea-video-gui auf meinem Rechner.
+```
+
+## Warum dein bestehendes KI-Abo nutzen?
+
+Wenn ein Editor nur kostenpflichtige API-Schlüssel unterstützt, kann jede Überarbeitung die Rechnung erhöhen. **Mit rea-video-gui fügst du den Auftrag in deine KI-Desktop-App ein und vergleichst das Ergebnis auf derselben Zeitleiste.** Für Aufgaben innerhalb deines Kontingents fallen keine zusätzlichen API-Gebühren an.
 
 Für den lokalen Schnitt und Vergleich brauchst du kein Konto. Die Grenzen deines Abos gelten weiterhin. Für die Videoerzeugung können zusätzliche Kosten anfallen.
+
+### Geschätzter API-Gegenwert pro Dollar Abogebühr · Beispieltarife 10–77×
+
+Bei voller Nutzung entspricht ein Dollar Abogebühr laut Grafik 10 Dollar API-Nutzung bei OpenCode Go und 77 Dollar bei Claude Max 5x. ChatGPT Plus erreicht 15× und Google AI Pro 21×.
+
+<p align="center">
+  <img src="assets/ai-subscription-api-comparison.jpg" width="400" alt="Geschätzter API-Gegenwert pro Dollar Abogebühr">
+</p>
+
+[Adam Holter](https://x.com/AdamHoltererer/status/2124931049327083971) · Priors (Nov 23) · [Flavio Copes](https://flaviocopes.com/best-value-ai-subscription/)
+
+Der niedrigste Wert liegt bei 5× für OpenCode Go Plus. Einige Schätzungen verwenden die Preise anderer Modelle. Die tatsächlichen Schnittkosten hängen vom Modell und der Nutzung ab.
 
 <div align="center">
 
@@ -35,6 +53,26 @@ Wähle den Abschnitt, beschreibe die Änderung und prüfe die angekreuzten Ebene
 **Agentenanfrage** → **Änderungen anfordern** → **Kopieren**
 
 ## Installation und Start
+
+### Zwei erforderliche Skills für den gesamten KI-Workflow
+
+- **[REA Video](https://github.com/JuneYaooo/rea-video)** · Analysiert Einstellungen und Bewegungen und erstellt `VIDEO.md`.
+- **[Capsule Cinema](https://github.com/JuneYaooo/capsule-cinema)** · Erstellt aus Analyse und Anweisungen ein Produktionsrezept und bereitet Schlüsselbilder und Clips vor.
+
+Für den Ablauf von der Analyse bis zur Produktion brauchst du beide Skills. MP4-Dateien kannst du auch ohne sie lokal öffnen, vergleichen und vorhandene Clips zusammenfügen.
+
+### Installation per KI-Agent
+
+```text
+Installiere https://github.com/foldablezombie/rea-video-gui auf meinem Rechner.
+Installiere die neueste Version für mein System, die beiden folgenden Skills mit ihren Abhängigkeiten sowie FFmpeg und FFprobe. Prüfe die Installation ohne kostenpflichtige Generierung.
+https://github.com/JuneYaooo/rea-video
+https://github.com/JuneYaooo/capsule-cinema
+```
+
+Beende den Agenten vollständig, starte ihn neu und prüfe, ob er beide Skills erkennt.
+
+### Manuelle Installation
 
 Lade das Archiv für dein System von [GitHub Releases](https://github.com/foldablezombie/rea-video-gui/releases) herunter. Entpacke es vollständig und lass die Startdatei und die enthaltenen Ordner zusammen. Installiere [FFmpeg](https://ffmpeg.org/download.html) mit FFprobe und füge beide Programme zum PATH hinzu.
 

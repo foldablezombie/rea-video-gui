@@ -2,19 +2,37 @@
 
 [English](../README.md) | [한국어](README_ko.md) | [简体中文](README_zh.md) | [Русский](README_ru.md) | [日本語](README_ja.md) | [Español](README_es.md) | [Português](README_pt.md) | [Français](README_fr.md) | [Deutsch](README_de.md) | [Tiếng Việt](README_vi.md) | [বাংলা](README_bn.md) | **Türkçe**
 
-**Değişecek yeri videonun üzerinde işaretleyin ve talebi kullandığınız yapay zekâ uygulamasına aktarın.**
+**Mevcut yapay zekâ aboneliğinizle istediğiniz sahneyi düzenleyin.**
 
-Videoyu açın, aralığı seçin ve kare üzerine çizin. rea-video-gui yalnızca seçtiğiniz düzenlemeleri talebe ekler. API anahtarı gerekmez.
+rea-video-gui, aylık yapay zekâ abonelikleriyle çalışan görsel bir video düzenleyicisidir. Aralığı seçip kareye çizin. Yalnızca işaretli katmanlar ve talimatlarınız talebe eklenir. Düzenleyici API anahtarı gerektirmez.
 
 [**v0.4.8**](https://github.com/foldablezombie/rea-video-gui/releases/tag/v0.4.8) · [macOS (Apple Silicon)](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.8/rea-video-gui-0.4.8-macos-arm64.zip) · [Windows x64](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.8/rea-video-gui-0.4.8-windows-x64.zip) · [Linux x64](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.8/rea-video-gui-0.4.8-linux-x64.tar.gz)
 
 </div>
 
-## Zaten bir yapay zekâ aboneliğiniz var mı?
+Kurulum için bilgisayarınıza yazılım yükleyebilen bir yapay zekâ aracısına şu satırı gönderin.
 
-Aynı sahneyi tekrar tekrar analiz edip düzenlediğinizde **API maliyeti bir yapay zekâ uygulamasının aylık abonelik ücretini aşabilir.** Aboneliğiniz bu işlemi destekliyorsa ve kotanız varsa ayrıca API ücreti ödemeden birkaç sürüm deneyebilirsiniz.
+```text
+https://github.com/foldablezombie/rea-video-gui projesini bilgisayarıma kur.
+```
+
+## Neden mevcut aboneliğinizi kullanmalısınız?
+
+Yalnızca kullanıma göre ücretlendirilen API anahtarlarını destekleyen düzenleyicilerde her düzeltme ek ücret getirebilir. **rea-video-gui ile talebi masaüstü yapay zekâ uygulamanıza yapıştırıp sonucu aynı zaman çizelgesinde karşılaştırırsınız.** Kota dahilindeki işler için ek API ücreti ödemezsiniz.
 
 Yerel düzenleme ve karşılaştırma için hesap gerekmez. Abonelik sınırları geçerlidir ve video üretimi ek ücrete tabi olabilir.
+
+### Aboneliğe ödenen dolar başına tahmini API değeri · Örnek planlar 10–77×
+
+Kota tamamen kullanıldığında grafiğe göre her abonelik doları OpenCode Go için 10, Claude Max 5x için 77 dolarlık API kullanımına denk gelir. ChatGPT Plus için oran 15×, Google AI Pro için 21×.
+
+<p align="center">
+  <img src="assets/ai-subscription-api-comparison.jpg" width="400" alt="Aboneliğe ödenen dolar başına tahmini API değeri">
+</p>
+
+[Adam Holter](https://x.com/AdamHoltererer/status/2124931049327083971) · Priors (Nov 23) · [Flavio Copes](https://flaviocopes.com/best-value-ai-subscription/)
+
+En düşük değer OpenCode Go Plus için 5×. Bazı tahminlerde başka modellerin fiyatları kullanılmıştır. Gerçek düzenleme maliyeti modele ve kullanıma bağlıdır.
 
 <div align="center">
 
@@ -35,6 +53,26 @@ Aralığı seçin, talimatı yazın ve işaretli katmanları kontrol edin. Taleb
 **Aracı isteği** → **Düzenleme iste** → **Kopyala**
 
 ## Kurulum ve başlatma
+
+### Tüm yapay zekâ iş akışı için gereken iki beceri
+
+- **[REA Video](https://github.com/JuneYaooo/rea-video)** · Planları ve hareketi analiz ederek `VIDEO.md` oluşturur.
+- **[Capsule Cinema](https://github.com/JuneYaooo/capsule-cinema)** · Analizi ve talimatları üretim tarifine dönüştürür, ana kare ve klipleri hazırlar.
+
+Analizden üretime kadar tüm adımlar için iki beceriyi de kurun. Bunlar olmadan da MP4 dosyalarını yerel olarak açabilir, karşılaştırabilir ve mevcut klipleri birleştirebilirsiniz.
+
+### Yapay zekâ aracısıyla kurulum
+
+```text
+https://github.com/foldablezombie/rea-video-gui projesini bilgisayarıma kur.
+İşletim sistemime uygun son sürümü, aşağıdaki iki beceriyi ve bağımlılıklarını, FFmpeg ile FFprobe'u kur. Ücretli üretim başlatmadan kurulumu doğrula.
+https://github.com/JuneYaooo/rea-video
+https://github.com/JuneYaooo/capsule-cinema
+```
+
+Aracıyı tamamen kapatıp yeniden açın ve iki beceriyi de tanıdığından emin olun.
+
+### Elle kurulum
 
 [GitHub Releases](https://github.com/foldablezombie/rea-video-gui/releases) üzerinden sisteminize uygun arşivi indirin. Tamamını çıkarın ve çalıştırma dosyasını klasörlerle birlikte tutun. [FFmpeg](https://ffmpeg.org/download.html) ile FFprobe’u kurun ve her iki komutu da PATH’e ekleyin.
 

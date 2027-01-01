@@ -2,19 +2,37 @@
 
 [English](../README.md) | [한국어](README_ko.md) | [简体中文](README_zh.md) | [Русский](README_ru.md) | **日本語** | [Español](README_es.md) | [Português](README_pt.md) | [Français](README_fr.md) | [Deutsch](README_de.md) | [Tiếng Việt](README_vi.md) | [বাংলা](README_bn.md) | [Türkçe](README_tr.md)
 
-**直したい箇所を映像に描き込み、いつもの AI アプリに渡せます。**
+**契約中の AI アプリで、映像の指定した部分だけを編集。**
 
-動画を開き、区間を選んで修正箇所に印を付けます。rea-video-gui は選んだ修正だけを依頼文にまとめます。API キーの設定は不要です。
+rea-video-gui は月額制の AI アプリと使える動画編集 GUI です。区間を選んでフレームに描き込むと、選択したレイヤーと指示だけを依頼文にまとめます。エディターに API キーは不要です。
 
 [**v0.4.8**](https://github.com/foldablezombie/rea-video-gui/releases/tag/v0.4.8) · [macOS (Apple Silicon)](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.8/rea-video-gui-0.4.8-macos-arm64.zip) · [Windows x64](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.8/rea-video-gui-0.4.8-windows-x64.zip) · [Linux x64](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.8/rea-video-gui-0.4.8-linux-x64.tar.gz)
 
 </div>
 
-## すでに AI アプリを契約している方へ
+最も簡単な方法は、パソコンにソフトをインストールできる AI エージェントに次の一文を送ることです。
 
-同じカットの分析や修正を繰り返すと、**従量制の API 料金が AI アプリの月額料金を上回ることがあります**。契約中の AI アプリがその作業に対応し、利用枠に余裕があれば、別途 API 料金を払わずに複数の案を試せます。
+```text
+https://github.com/foldablezombie/rea-video-gui をインストールして。
+```
+
+## 契約中の AI アプリを使う理由
+
+従量課金の API キーでしか AI を利用できないエディターでは、分析や修正を繰り返すと料金が増えます。**rea-video-gui では、依頼文を契約中のデスクトップ AI アプリに貼り付け、同じタイムラインで結果を比較できます**。契約の利用枠で済む作業に別途 API 料金はかかりません。
 
 ローカルでの編集と比較にアカウントは不要です。AI アプリの利用上限は適用され、動画生成には別料金がかかる場合があります。
+
+### 利用枠を使い切ると API 料金に換算していくら？ · プラン別の例 10–77×
+
+月額料金 1 ドルあたりの API 利用額は、OpenCode Go で **10 ドル**、Claude Max 5x で **77 ドル**と推定されています。ChatGPT Plus は 15 倍、Google AI Pro は 21 倍です。
+
+<p align="center">
+  <img src="assets/ai-subscription-api-comparison.jpg" width="400" alt="利用枠を使い切ると API 料金に換算していくら？">
+</p>
+
+[Adam Holter](https://x.com/AdamHoltererer/status/2124931049327083971) · Priors (Nov 23) · [Flavio Copes](https://flaviocopes.com/best-value-ai-subscription/)
+
+表全体では OpenCode Go Plus の 5 倍を含めて **5〜77 倍**です。一部は別モデルの単価で計算しています。契約枠を使い切った場合の推定値で、実際の編集費用はモデルと使用量に左右されます。
 
 <div align="center">
 
@@ -35,6 +53,26 @@
 **エージェントに依頼** → **修正を依頼** → **コピー**
 
 ## インストールと起動
+
+### AI リメイクの全工程に必要な 2 つのスキル
+
+- **[REA Video](https://github.com/JuneYaooo/rea-video)** · 元動画のカットや動きを分析して `VIDEO.md` を作成します。
+- **[Capsule Cinema](https://github.com/JuneYaooo/capsule-cinema)** · 分析結果と修正指示を制作レシピにまとめ、キーフレームとクリップを制作します。
+
+分析から制作まで行うには両方が必要です。ローカルでの MP4 の表示、比較、既存クリップの結合は両方とも未導入でも可能です。
+
+### AI エージェントでインストール
+
+```text
+https://github.com/foldablezombie/rea-video-gui をインストールして。
+この OS 用の最新リリース、下の 2 つのスキルと依存ツール、FFmpeg と FFprobe をインストールして。課金される生成は実行せず、動作を確認して。
+https://github.com/JuneYaooo/rea-video
+https://github.com/JuneYaooo/capsule-cinema
+```
+
+インストール後はエージェントを完全に終了して再起動し、両方のスキルが認識されているか確認してください。
+
+### 手動インストール
 
 [GitHub Releases](https://github.com/foldablezombie/rea-video-gui/releases) からお使いの OS 用のファイルをダウンロードしてすべて展開し、実行ファイルと同梱フォルダーを一緒に保管してください。[FFmpeg](https://ffmpeg.org/download.html) をインストールし、ffmpeg と ffprobe の両方に PATH を通してください。
 

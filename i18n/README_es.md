@@ -2,19 +2,37 @@
 
 [English](../README.md) | [한국어](README_ko.md) | [简体中文](README_zh.md) | [Русский](README_ru.md) | [日本語](README_ja.md) | **Español** | [Português](README_pt.md) | [Français](README_fr.md) | [Deutsch](README_de.md) | [Tiếng Việt](README_vi.md) | [বাংলা](README_bn.md) | [Türkçe](README_tr.md)
 
-**Marca el cambio sobre el vídeo y pásalo a tu asistente de IA habitual.**
+**Edita un plano con la suscripción de IA que ya tienes.**
 
-Abre un vídeo, elige un tramo y dibuja sobre el fotograma. rea-video-gui prepara una solicitud con los cambios seleccionados sin pedirte una clave de API.
+rea-video-gui es un editor visual para planes mensuales de IA. Selecciona un tramo y dibuja sobre un fotograma. Solo las capas marcadas y tus instrucciones pasan a la solicitud. El editor no necesita clave de API.
 
 [**v0.4.8**](https://github.com/foldablezombie/rea-video-gui/releases/tag/v0.4.8) · [macOS (Apple Silicon)](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.8/rea-video-gui-0.4.8-macos-arm64.zip) · [Windows x64](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.8/rea-video-gui-0.4.8-windows-x64.zip) · [Linux x64](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.8/rea-video-gui-0.4.8-linux-x64.tar.gz)
 
 </div>
 
-## ¿Ya pagas una suscripción de IA?
+Para instalarlo, envía esta línea a un agente de IA que pueda instalar programas en tu equipo.
 
-Si analizas y retocas un plano muchas veces, **el uso de la API puede costar más que la suscripción mensual a una aplicación de IA.** Si tu suscripción admite esa tarea y aún tienes cuota disponible, puedes probar varias versiones sin pagar la API por separado.
+```text
+Instala https://github.com/foldablezombie/rea-video-gui en mi equipo.
+```
+
+## ¿Por qué aprovechar tu suscripción?
+
+Si un editor solo admite una clave de API de pago por uso, cada revisión puede sumar costes. **Con rea-video-gui pegas la solicitud en tu aplicación de IA de escritorio y comparas el resultado en la misma línea de tiempo.** Las tareas cubiertas por tu cuota no generan cargos adicionales de API.
 
 La edición y la comparación locales no requieren cuenta. Se mantienen los límites de tu plan y generar vídeo puede tener un coste adicional.
+
+### Valor estimado en API por dólar de suscripción · Ejemplos de planes 10–77×
+
+Con la cuota agotada, la gráfica estima 10 dólares de uso de API por dólar de suscripción para OpenCode Go y 77 para Claude Max 5x. ChatGPT Plus alcanza 15× y Google AI Pro, 21×.
+
+<p align="center">
+  <img src="assets/ai-subscription-api-comparison.jpg" width="400" alt="Valor estimado en API por dólar de suscripción">
+</p>
+
+[Adam Holter](https://x.com/AdamHoltererer/status/2124931049327083971) · Priors (Nov 23) · [Flavio Copes](https://flaviocopes.com/best-value-ai-subscription/)
+
+El mínimo es 5× en OpenCode Go Plus. Algunos cálculos usan precios de otros modelos. El coste real de edición depende del uso y del modelo.
 
 <div align="center">
 
@@ -35,6 +53,26 @@ Selecciona el tramo, escribe la instrucción y revisa las capas marcadas. Pega e
 **Pedir al agente** → **Preparar cambios** → **Copiar**
 
 ## Instalación y arranque
+
+### Dos habilidades necesarias para el flujo completo de IA
+
+- **[REA Video](https://github.com/JuneYaooo/rea-video)** · Analiza los planos y el movimiento y crea `VIDEO.md`.
+- **[Capsule Cinema](https://github.com/JuneYaooo/capsule-cinema)** · Convierte el análisis y las instrucciones en una receta de producción y prepara fotogramas clave y clips.
+
+Instala ambas para pasar del análisis a la producción. Puedes abrir MP4, comparar y montar clips existentes en local sin ellas.
+
+### Instalación mediante un agente de IA
+
+```text
+Instala https://github.com/foldablezombie/rea-video-gui en mi equipo.
+Instala la última versión para mi sistema, las dos habilidades siguientes y sus dependencias, FFmpeg y FFprobe. Comprueba la instalación sin ejecutar tareas de generación de pago.
+https://github.com/JuneYaooo/rea-video
+https://github.com/JuneYaooo/capsule-cinema
+```
+
+Cierra el agente por completo, vuelve a abrirlo y comprueba que reconoce ambas habilidades.
+
+### Instalación manual
 
 Descarga el archivo de tu sistema en [GitHub Releases](https://github.com/foldablezombie/rea-video-gui/releases). Extráelo por completo y deja el ejecutable junto a las carpetas incluidas. Instala [FFmpeg](https://ffmpeg.org/download.html) con FFprobe y añade ambos comandos al PATH.
 

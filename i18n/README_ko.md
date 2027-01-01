@@ -2,19 +2,37 @@
 
 [English](../README.md) | **한국어** | [简体中文](README_zh.md) | [Русский](README_ru.md) | [日本語](README_ja.md) | [Español](README_es.md) | [Português](README_pt.md) | [Français](README_fr.md) | [Deutsch](README_de.md) | [Tiếng Việt](README_vi.md) | [বাংলা](README_bn.md) | [Türkçe](README_tr.md)
 
-**바꿀 곳을 영상에 표시하고, 쓰고 있는 AI 앱에 수정을 요청하세요.**
+**이미 구독하는 AI 앱으로, 영상에서 원하는 부분만 수정하세요.**
 
-구간과 레이어를 고르면 rea-video-gui가 스케치와 지시를 하나의 요청으로 정리합니다. 편집에 API 키가 필요 없습니다.
+rea-video-gui는 월 구독 중인 AI 앱과 함께 쓰는 영상 편집 GUI입니다. 타임라인에서 구간을 고르고 프레임에 그리면 선택한 레이어와 지시만 요청문에 담습니다. 편집기에 API 키를 입력할 필요가 없습니다.
 
 [**v0.4.8**](https://github.com/foldablezombie/rea-video-gui/releases/tag/v0.4.8) · [macOS (Apple Silicon)](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.8/rea-video-gui-0.4.8-macos-arm64.zip) · [Windows x64](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.8/rea-video-gui-0.4.8-windows-x64.zip) · [Linux x64](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.8/rea-video-gui-0.4.8-linux-x64.tar.gz)
 
 </div>
 
-## 이미 AI 앱을 구독 중이라면?
+**가장 쉬운 설치 방법** · PC에서 프로그램 설치 권한이 있는 AI 에이전트에게 아래 한 줄을 보내세요.
 
-같은 컷을 여러 번 분석하고 수정하다 보면 **API 사용료가 AI 앱 월 구독료보다 커질 수 있습니다.** 이미 구독 중인 앱에서 해당 작업을 지원하고 이용 한도가 남아 있다면, 추가 API 비용 없이 여러 시안을 검토할 수 있습니다.
+```text
+https://github.com/foldablezombie/rea-video-gui 설치해줘. README에 있는 두 스킬도 같이 설치해줘.
+```
+
+## 왜 기존 AI 구독을 활용하나요?
+
+AI 기능을 API 키로만 연결하는 편집기에서는 같은 장면을 다시 분석하거나 수정을 요청할 때마다 사용료가 쌓일 수 있습니다. **rea-video-gui에서는 구독 중인 AI 데스크톱 앱에 요청문을 붙여 넣고 결과를 같은 구간에서 비교합니다.** 해당 작업이 구독 한도에 포함되면 별도 API 비용이 들지 않습니다.
 
 로컬 편집과 비교에는 계정이 필요 없습니다. AI 앱의 사용 한도는 그대로 적용되며 영상 생성에는 별도 크레딧이나 비용이 들 수 있습니다.
+
+### 구독 한도를 모두 썼을 때의 API 환산액 · 요금제별 예시 10~77배
+
+아래 표에서 구독료 1달러당 API 사용액은 OpenCode Go(V4.1 Flash) 10달러, ChatGPT Plus 15달러, Google AI Pro 21달러, Claude Max 5x 77달러로 추정됩니다.
+
+<p align="center">
+  <img src="assets/ai-subscription-api-comparison.jpg" width="400" alt="구독 한도를 모두 썼을 때의 API 환산액">
+</p>
+
+[Adam Holter](https://x.com/AdamHoltererer/status/2124931049327083971) · Priors (Nov 23) · [Flavio Copes](https://flaviocopes.com/best-value-ai-subscription/)
+
+같은 V4.1 Flash의 Go Plus는 5배입니다. 일부 항목은 다른 모델의 단가로 추정했습니다. 표는 AI 구독의 이용 한도를 API 요금으로 환산한 자료입니다. 실제 영상 제작비와 절감액은 사용량과 생성 서비스에 따라 달라집니다.
 
 <div align="center">
 
@@ -37,6 +55,28 @@
 프로젝트 폴더를 읽을 수 있는 AI 데스크톱 앱에 `request.json` 경로가 포함된 요청문을 붙여 넣고 전송하세요. 복사 단계에서는 외부로 전송되지 않습니다.
 
 ## 설치와 실행
+
+### AI 리메이크 필수 스킬
+
+- **[REA Video](https://github.com/JuneYaooo/rea-video)** · 원본의 컷과 움직임을 분석하고 `VIDEO.md`를 만듭니다.
+- **[Capsule Cinema](https://github.com/JuneYaooo/capsule-cinema)** · 분석과 수정 지시를 제작 레시피로 정리하고 키프레임과 클립 제작을 진행합니다.
+
+원본 분석부터 새 클립 제작까지 진행하려면 두 스킬을 모두 설치하세요. 기존 MP4를 열어 비교하고 준비한 클립을 조립하는 로컬 작업은 두 스킬 없이도 가능합니다.
+
+### AI 에이전트로 한 번에 설치하기
+
+```text
+https://github.com/foldablezombie/rea-video-gui 설치해줘.
+내 운영체제에 맞는 최신 릴리스를 사용해 줘.
+아래 두 스킬과 각 스킬에 필요한 도구, FFmpeg와 FFprobe도 설치해 줘.
+유료 생성 없이 정상 동작을 확인해 줘.
+https://github.com/JuneYaooo/rea-video
+https://github.com/JuneYaooo/capsule-cinema
+```
+
+설치가 끝나면 에이전트를 완전히 종료한 뒤 다시 열어 두 스킬을 인식하는지 확인하세요.
+
+### 직접 설치하기
 
 [GitHub Releases](https://github.com/foldablezombie/rea-video-gui/releases)에서 운영체제에 맞는 압축 파일을 받아 전부 풀고, 실행 파일과 동봉된 폴더를 함께 두세요. [FFmpeg](https://ffmpeg.org/download.html)를 설치하고 터미널에서 `ffmpeg`와 `ffprobe`를 모두 실행할 수 있도록 PATH를 설정하세요.
 
@@ -124,7 +164,7 @@
 
 ## AI 에이전트에게 전달하기
 
-일반 MP4만 있어도 시작할 수 있습니다. [REA Video](https://github.com/JuneYaooo/rea-video) 분석이 있다면 `VIDEO.md`와 원본이 있는 패키지를 여세요. [Capsule Cinema](https://github.com/JuneYaooo/capsule-cinema)는 새 클립이 필요할 때 별도로 연동할 수 있습니다.
+일반 MP4만 있어도 시작할 수 있습니다. [REA Video](https://github.com/JuneYaooo/rea-video) 분석이 있다면 `VIDEO.md`와 원본이 있는 패키지를 여세요. [Capsule Cinema](https://github.com/JuneYaooo/capsule-cinema)는 이 분석과 수정 지시를 바탕으로 새 클립을 제작하는 단계에서 사용합니다.
 
 | 01 · 분석 | 02 · 연출 지시 | 03 · 제작 | 04 · 조립 및 검수 |
 | --- | --- | --- | --- |

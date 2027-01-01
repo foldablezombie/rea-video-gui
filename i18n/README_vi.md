@@ -2,19 +2,37 @@
 
 [English](../README.md) | [한국어](README_ko.md) | [简体中文](README_zh.md) | [Русский](README_ru.md) | [日本語](README_ja.md) | [Español](README_es.md) | [Português](README_pt.md) | [Français](README_fr.md) | [Deutsch](README_de.md) | **Tiếng Việt** | [বাংলা](README_bn.md) | [Türkçe](README_tr.md)
 
-**Đánh dấu chỗ cần sửa trên video rồi gửi yêu cầu cho trợ lý AI bạn đang dùng.**
+**Chỉnh từng cảnh bằng gói AI bạn đang dùng.**
 
-Mở video, chọn đoạn cần sửa và vẽ lên khung hình. rea-video-gui chỉ tổng hợp những thay đổi bạn chọn và không yêu cầu khóa API.
+rea-video-gui là trình chỉnh sửa video có giao diện đồ họa dành cho gói AI hằng tháng. Chọn đoạn và vẽ trên khung hình. Yêu cầu chỉ gồm các lớp đã đánh dấu và chỉ dẫn của bạn. Không cần nhập khóa API.
 
 [**v0.4.8**](https://github.com/foldablezombie/rea-video-gui/releases/tag/v0.4.8) · [macOS (Apple Silicon)](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.8/rea-video-gui-0.4.8-macos-arm64.zip) · [Windows x64](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.8/rea-video-gui-0.4.8-windows-x64.zip) · [Linux x64](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.8/rea-video-gui-0.4.8-linux-x64.tar.gz)
 
 </div>
 
-## Bạn đã đăng ký một gói AI?
+Để cài đặt, hãy gửi dòng sau cho tác nhân AI có quyền cài phần mềm trên máy.
 
-Khi bạn phân tích và chỉnh sửa một cảnh nhiều lần, **phí API có thể vượt quá giá thuê bao ứng dụng AI hằng tháng.** Nếu gói AI của bạn hỗ trợ tác vụ đó và vẫn còn hạn mức, bạn có thể thử nhiều phương án mà không phải trả thêm phí API.
+```text
+Hãy cài https://github.com/foldablezombie/rea-video-gui trên máy của tôi.
+```
+
+## Vì sao nên dùng gói AI hiện tại?
+
+Nếu trình chỉnh sửa chỉ hỗ trợ khóa API tính phí theo mức sử dụng, mỗi lần sửa có thể tốn thêm tiền. **Với rea-video-gui, bạn dán yêu cầu vào ứng dụng AI trên máy và so sánh kết quả trên cùng dòng thời gian.** Tác vụ trong hạn mức gói không tốn thêm phí API.
 
 Bạn không cần tài khoản để chỉnh sửa và so sánh trên máy. Hạn mức của gói AI vẫn áp dụng và việc tạo video có thể tính phí riêng.
+
+### Giá trị API ước tính trên mỗi đô la phí thuê bao · Ví dụ về các gói 10–77×
+
+Khi dùng hết hạn mức, biểu đồ ước tính mỗi đô la thuê bao tương đương 10 đô la API với OpenCode Go và 77 đô la với Claude Max 5x. ChatGPT Plus đạt 15× và Google AI Pro đạt 21×.
+
+<p align="center">
+  <img src="assets/ai-subscription-api-comparison.jpg" width="400" alt="Giá trị API ước tính trên mỗi đô la phí thuê bao">
+</p>
+
+[Adam Holter](https://x.com/AdamHoltererer/status/2124931049327083971) · Priors (Nov 23) · [Flavio Copes](https://flaviocopes.com/best-value-ai-subscription/)
+
+Mức thấp nhất là 5× với OpenCode Go Plus. Một số ước tính dùng giá của mô hình khác. Chi phí chỉnh sửa phụ thuộc vào mô hình và mức sử dụng.
 
 <div align="center">
 
@@ -35,6 +53,26 @@ Chọn đoạn, nhập chỉ dẫn và kiểm tra các lớp đã đánh dấu. 
 **Yêu cầu tác nhân** → **Chuẩn bị sửa** → **Sao chép**
 
 ## Cài đặt và khởi chạy
+
+### Hai kỹ năng bắt buộc cho toàn bộ quy trình AI
+
+- **[REA Video](https://github.com/JuneYaooo/rea-video)** · Phân tích cảnh và chuyển động, tạo `VIDEO.md`.
+- **[Capsule Cinema](https://github.com/JuneYaooo/capsule-cinema)** · Chuyển phân tích và chỉ dẫn thành công thức sản xuất, chuẩn bị khung hình chính và đoạn phim.
+
+Cài cả hai để làm từ phân tích đến sản xuất. Bạn có thể mở MP4, so sánh và ghép các đoạn phim có sẵn trên máy mà không cần hai kỹ năng này.
+
+### Cài bằng tác nhân AI
+
+```text
+Hãy cài https://github.com/foldablezombie/rea-video-gui trên máy của tôi.
+Hãy cài bản phát hành mới nhất cho hệ điều hành của tôi, hai kỹ năng bên dưới cùng các thành phần phụ thuộc, FFmpeg và FFprobe. Kiểm tra cài đặt mà không chạy tác vụ tạo nội dung có phí.
+https://github.com/JuneYaooo/rea-video
+https://github.com/JuneYaooo/capsule-cinema
+```
+
+Thoát hẳn rồi mở lại tác nhân và kiểm tra xem nó có nhận cả hai kỹ năng không.
+
+### Cài thủ công
 
 Tải gói phù hợp với hệ điều hành từ [GitHub Releases](https://github.com/foldablezombie/rea-video-gui/releases). Giải nén toàn bộ và giữ tệp chạy cùng các thư mục đi kèm. Cài [FFmpeg](https://ffmpeg.org/download.html) kèm FFprobe và thêm cả hai lệnh vào PATH.
 
