@@ -2,13 +2,15 @@
 
 [English](../README.md) | [한국어](README_ko.md) | [简体中文](README_zh.md) | [Русский](README_ru.md) | [日本語](README_ja.md) | [Español](README_es.md) | **Português** | [Français](README_fr.md) | [Deutsch](README_de.md) | [Tiếng Việt](README_vi.md) | [বাংলা](README_bn.md) | [Türkçe](README_tr.md)
 
-**Recrie um vídeo com a assinatura de IA que você já tem.**
+**Uma interface gráfica dedicada ao [REA Video](https://github.com/JuneYaooo/rea-video) e ao [Capsule Cinema](https://github.com/JuneYaooo/capsule-cinema)**
 
-Troque um personagem ou uma ação mantendo o ritmo da edição. Marque o que mudar e o que proteger, compare as versões e combine apenas a área aprovada.
+[![rea-video-gui 0.4.8 · Comparação do original e do clipe noturno com as faixas de objetos e ação de 2 a 4 segundos](assets/editor-pt.png)](assets/editor-pt.png)
+
+Recrie um vídeo com a assinatura de IA que você já tem. Este editor independente abre a análise do REA Video na linha do tempo. Marque o que alterar e o que proteger e envie as instruções ao Capsule Cinema pelo agente de IA do computador.
 
 [**v0.4.8**](https://github.com/foldablezombie/rea-video-gui/releases/tag/v0.4.8) · [macOS (Apple Silicon)](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.8/rea-video-gui-0.4.8-macos-arm64.zip) · [Windows x64](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.8/rea-video-gui-0.4.8-windows-x64.zip) · [Linux x64](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.8/rea-video-gui-0.4.8-linux-x64.tar.gz)
 
-[**Comparação de editores de vídeo com IA**](README_pt.md#compare) · [Por que aproveitar sua assinatura?](README_pt.md#subscription)
+[**Comparação de editores de vídeo com IA**](README_pt.md#compare) · [Por que aproveitar sua assinatura?](README_pt.md#subscription) · [Guia visual](README_pt.md#walkthrough)
 
 </div>
 
@@ -19,10 +21,6 @@ Instale https://github.com/foldablezombie/rea-video-gui no meu computador.
 ```
 
 <div align="center">
-
-![À esquerda, o original. À direita, a edição. Dos seis segundos de navegação, só o trecho de 2 a 4 segundos vira noite.](assets/sail.gif)
-
-*À esquerda, o original. À direita, a edição. Dos seis segundos de navegação, só o trecho de 2 a 4 segundos vira noite. O ZIP inclui Night.mp4 para você testar sem gerar vídeo com IA.*
 
 **[Baixar exemplo · ZIP](assets/sample/Sail.zip)**　·　[Ver resultado · MP4](assets/sample/Sail-edit.mp4)　·　[Guia de uso](guides/pt.md)
 
@@ -40,17 +38,19 @@ Instale https://github.com/foldablezombie/rea-video-gui no meu computador.
 
 ## Comparação de editores de vídeo com IA
 
-| Produto | Conexão com IA | Uso principal | Desenho no quadro | Revisão e aplicação |
-| --- | --- | --- | --- | --- |
-| [**rea-video-gui**](../AGENTS.md) | Codex Desktop / Claude Code · Pedido a um agente de desktop | Análise de cenas, troca de elenco e ações | Alvo, forma e máscaras de edição e proteção | Conferir o quadro-chave e aprovar a área excluindo as partes protegidas |
-| [Agentcut](https://github.com/deifos/Agentcut/blob/main/README.md) | Claude Code / Codex | Análise e reconstrução com Style Spy | Lápis na prévia | Comparar a referência e a edição lado a lado |
-| [Scarlet](https://github.com/Forward-Future/scarlet/blob/main/README.md) | Claude Code / Codex / Gemini | Diálogos e extração de estilo (alfa) | Desenhos e caixas por quadro ou trecho | Comparar, manter, revisar ou rejeitar |
-| [CNEX Cut](https://www.cnexcut.com/assistant) | Claude Desktop / Claude Code (MCP) | Buscar falas, organizar clipes e legendar | — | Ver as mudanças ao vivo e desfazer |
-| [Kadr](https://kadr.uk/en/) | Claude Code / Codex | Automatizar roteiros e edições por canal | — | Ajustar o projeto antes da renderização |
-| [MakeMyClip](https://github.com/MakeMyClip/editor/blob/main/README.md) | Claude / Codex (MCP) | Editar pela transcrição, cortar silêncios e legendar | — | Ajustar ou desfazer no navegador |
-| [ButterCut](https://buttercut.io/) | Claude | Catalogar material e montar o primeiro corte | — | Finalizar no Premiere, Final Cut ou Resolve |
+**Integração direta** · O editor abre o pacote `VIDEO.md` do REA Video e usa o Capsule Cinema instalado para verificar `remake/jobs.json` sem gerar vídeos. O suporte ao mesmo agente de IA por si só não confirma a integração.
 
-Os nomes levam às fontes oficiais. Um traço indica que a fonte não confirma o recurso. Consulta em 2027-01-02.
+| Produto | REA Video | Capsule Cinema | Conexão com IA | Uso principal | Desenho no quadro | Revisão e aplicação |
+| --- | :---: | :---: | --- | --- | --- | --- |
+| [**rea-video-gui**](../AGENTS.md) | [✓ `VIDEO.md`](../app/projects.py) | [✓ `jobs.json`](../app/planning.py) | Codex Desktop / Claude Code · Pedido a um agente de desktop | Análise de cenas, troca de elenco e ações | Alvo, forma e máscaras de edição e proteção | Conferir o quadro-chave e aprovar a área excluindo as partes protegidas |
+| [Agentcut](https://github.com/deifos/Agentcut/blob/main/README.md) | Não confirmado | Não confirmado | Claude Code / Codex | Análise e reconstrução com Style Spy | Lápis na prévia | Comparar a referência e a edição lado a lado |
+| [Scarlet](https://github.com/Forward-Future/scarlet/blob/main/README.md) | Não confirmado | Não confirmado | Claude Code / Codex / Gemini | Diálogos e extração de estilo (alfa) | Desenhos e caixas por quadro ou trecho | Comparar, manter, revisar ou rejeitar |
+| [CNEX Cut](https://www.cnexcut.com/assistant) | Não confirmado | Não confirmado | Claude Desktop / Claude Code (MCP) | Buscar falas, organizar clipes e legendar | — | Ver as mudanças ao vivo e desfazer |
+| [Kadr](https://kadr.uk/en/) | Não confirmado | Não confirmado | Claude Code / Codex | Automatizar roteiros e edições por canal | — | Ajustar o projeto antes da renderização |
+| [MakeMyClip](https://github.com/MakeMyClip/editor/blob/main/README.md) | Não confirmado | Não confirmado | Claude / Codex (MCP) | Editar pela transcrição, cortar silêncios e legendar | — | Ajustar ou desfazer no navegador |
+| [ButterCut](https://buttercut.io/) | Não confirmado | Não confirmado | Claude | Catalogar material e montar o primeiro corte | — | Finalizar no Premiere, Final Cut ou Resolve |
+
+Os nomes levam às fontes oficiais. “Não confirmado” ou um traço indica que a fonte não confirma o recurso. Consulta em 2027-01-02.
 
 <a id="subscription"></a>
 
@@ -72,13 +72,27 @@ Com uso total da cota, o gráfico estima US$ 10 de uso de API por dólar de assi
 
 O mínimo é 5× no OpenCode Go Plus. Algumas estimativas usam preços de outros modelos. O custo de edição depende do modelo e do uso.
 
+<a id="walkthrough"></a>
+
 ## Experimente esta instrução
 
-> Entre 2 e 4 segundos, troque apenas o céu por um céu noturno. Mantenha o rumo do barco e o enquadramento. Mostre um quadro-chave antes de gerar o vídeo.
+**[Baixar exemplo · ZIP](assets/sample/Sail.zip)** → `Daylight` → **Open water** · 2–4 s
 
-Selecione o trecho, escreva a instrução e confira as camadas marcadas. Cole o pedido e o caminho de `request.json` em um assistente de desktop com acesso à pasta do projeto e envie a mensagem. Copiar não envia nada.
+Clique em **◎ Apontar** abaixo do vídeo e circule o sol. O círculo identifica o alvo. Não é preciso preenchê-lo.
+
+**O que substituir** · Sol　→　**Substituir por** · Lua crescente
+
+> Troque o sol por uma lua crescente e acrescente estrelas. Mantenha o rumo do barco.
+
+[![Apontar · Sol → Lua crescente · 2–4 s](assets/sketch-pt.png)](assets/sketch-pt.png)
+
+Marque apenas a camada desejada e clique em **Pedir ao agente**. Confira a instrução e o trecho de 2 a 4 s. Clique em **Preparar alterações**. As alterações pendentes serão salvas como versão.
+
+[![Revisar pedido · Sol → Lua crescente · 2–4 s](assets/review-pt.png)](assets/review-pt.png)
 
 **Pedir ao agente** → **Preparar alterações** → **Copiar**
+
+Selecione o trecho, escreva a instrução e confira as camadas marcadas. Cole o pedido e o caminho de `request.json` em um assistente de desktop com acesso à pasta do projeto e envie a mensagem. Copiar não envia nada.
 
 ## Instalação e execução
 
@@ -114,10 +128,17 @@ Baixe o arquivo do seu sistema em [GitHub Releases](https://github.com/foldablez
 2. Selecione **02 Open water** à esquerda. Em `Cena`, preencha `Objetos` e `Ação` como no exemplo abaixo.
    - **P1** · Lua crescente e estrelas
    - **M1** · Mantenha o rumo do veleiro. Mude apenas o segundo plano para a noite.
+
+   [![Cena · Open water · 2–4 s · Objetos / Ação](assets/scene-pt.png)](assets/scene-pt.png)
+
 3. Em `Trocar vídeo/áudio` → `Trocar vídeo`, escolha `Night.mp4` do ZIP. Use `Comparar` para conferir se o veleiro está na mesma posição nas duas imagens.
 4. Clique em `Salvar versão` para guardar as instruções. Para criar o MP4, escolha `Trocar vídeo/áudio` → `Renderizar e verificar`.
 
-![Comparação do original e do clipe noturno com as faixas de objetos e ação de 2 a 4 segundos](assets/editor-pt.png)
+Clique em **Multifaixa** embaixo e em **Comparar** acima do vídeo. O original fica à esquerda e a substituição à direita.
+
+![À esquerda, o original. À direita, a edição. Dos seis segundos de navegação, só o trecho de 2 a 4 segundos vira noite.](assets/sail.gif)
+
+*À esquerda, o original. À direita, a edição. Dos seis segundos de navegação, só o trecho de 2 a 4 segundos vira noite. O ZIP inclui Night.mp4 para você testar sem gerar vídeo com IA.*
 
 **Verificação do exemplo**　960 × 540 · 24 fps · [Relatório de verificação](assets/sample/check.json)
 

@@ -2,13 +2,15 @@
 
 [English](../README.md) | [한국어](README_ko.md) | **简体中文** | [Русский](README_ru.md) | [日本語](README_ja.md) | [Español](README_es.md) | [Português](README_pt.md) | [Français](README_fr.md) | [Deutsch](README_de.md) | [Tiếng Việt](README_vi.md) | [বাংলা](README_bn.md) | [Türkçe](README_tr.md)
 
-**用已订阅的 AI 应用翻拍视频。**
+**适用于 [REA Video](https://github.com/JuneYaooo/rea-video) 和 [Capsule Cinema](https://github.com/JuneYaooo/capsule-cinema) 的专用图形界面**
 
-保留原片的剪辑节奏，替换角色或动作。在画面上标出修改区和保护区，对比结果后只合成你批准的区域。
+[![rea-video-gui 0.4.8 · 编辑器并排显示原片与替换片段，下方的道具和动作轨覆盖第 2 至第 4 秒](assets/editor-zh.png)](assets/editor-zh.png)
+
+用已订阅的 AI 应用翻拍视频。 rea-video-gui 是独立开发的编辑器。在时间线上打开 REA Video 的镜头分析，标出要修改和保护的区域，再通过桌面 AI 智能体将制作要求交给 Capsule Cinema。
 
 [**v0.4.8**](https://github.com/foldablezombie/rea-video-gui/releases/tag/v0.4.8) · [macOS (Apple Silicon)](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.8/rea-video-gui-0.4.8-macos-arm64.zip) · [Windows x64](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.8/rea-video-gui-0.4.8-windows-x64.zip) · [Linux x64](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.8/rea-video-gui-0.4.8-linux-x64.tar.gz)
 
-[**AI 视频编辑工具对比**](README_zh.md#compare) · [为什么使用现有的 AI 订阅？](README_zh.md#subscription)
+[**AI 视频编辑工具对比**](README_zh.md#compare) · [为什么使用现有的 AI 订阅？](README_zh.md#subscription) · [看图操作](README_zh.md#walkthrough)
 
 </div>
 
@@ -19,10 +21,6 @@
 ```
 
 <div align="center">
-
-![左边是原片，右边是剪辑版。六秒的航行画面中，只有第 2 到第 4 秒换成了夜景。](assets/sail.gif)
-
-*左边是原片，右边是剪辑版。六秒的航行画面中，只有第 2 到第 4 秒换成了夜景。 示例 ZIP 内含 Night.mp4，无需调用 AI 即可试剪。*
 
 **[下载示例 · ZIP](assets/sample/Sail.zip)**　·　[查看成片 · MP4](assets/sample/Sail-edit.mp4)　·　[使用指南](guides/zh.md)
 
@@ -40,17 +38,19 @@
 
 ## AI 视频编辑工具对比
 
-| 产品 | AI 连接方式 | 主要用途 | 画面标注 | 审核与应用 |
-| --- | --- | --- | --- | --- |
-| [**rea-video-gui**](../AGENTS.md) | Codex Desktop / Claude Code · 向桌面智能体发送请求 | 分析原片，替换角色或动作 | 区分指向、形状、修改和保护蒙版 | 审核关键帧，排除保护区后批准所选区域 |
-| [Agentcut](https://github.com/deifos/Agentcut/blob/main/README.md) | Claude Code / Codex | 用 Style Spy 分析并重建剪辑 | 在预览中用铅笔标注 | 并排对比参考帧和编辑结果 |
-| [Scarlet](https://github.com/Forward-Future/scarlet/blob/main/README.md) | Claude Code / Codex / Gemini | 对白剪辑、风格提取（Alpha） | 在帧或区间内画线、框选、指示 | 对比前后，保留、修改或拒绝 |
-| [CNEX Cut](https://www.cnexcut.com/assistant) | Claude Desktop / Claude Code (MCP) | 检索对白、排列片段、加字幕 | — | 实时查看时间线并撤销 |
-| [Kadr](https://kadr.uk/en/) | Claude Code / Codex | 用频道预设自动编写脚本和剪辑 | — | 渲染前手动修改项目 |
-| [MakeMyClip](https://github.com/MakeMyClip/editor/blob/main/README.md) | Claude / Codex (MCP) | 按转录稿剪辑、去除静音、加字幕 | — | 在浏览器时间线上修改或撤销 |
-| [ButterCut](https://buttercut.io/) | Claude | 整理素材并粗剪 | — | 在 Premiere、Final Cut 或 Resolve 中完成 |
+**直接集成** · 编辑器能打开 REA Video 的 `VIDEO.md` 分析包，并调用已安装的 Capsule Cinema 预检 `remake/jobs.json`，无需生成视频。仅支持相同的 AI 智能体不足以确认直接集成。
 
-点击产品名可查看官方文档。横线表示所引文档未说明此功能。核对日期 2027-01-02.
+| 产品 | REA Video | Capsule Cinema | AI 连接方式 | 主要用途 | 画面标注 | 审核与应用 |
+| --- | :---: | :---: | --- | --- | --- | --- |
+| [**rea-video-gui**](../AGENTS.md) | [✓ `VIDEO.md`](../app/projects.py) | [✓ `jobs.json`](../app/planning.py) | Codex Desktop / Claude Code · 向桌面智能体发送请求 | 分析原片，替换角色或动作 | 区分指向、形状、修改和保护蒙版 | 审核关键帧，排除保护区后批准所选区域 |
+| [Agentcut](https://github.com/deifos/Agentcut/blob/main/README.md) | 未确认 | 未确认 | Claude Code / Codex | 用 Style Spy 分析并重建剪辑 | 在预览中用铅笔标注 | 并排对比参考帧和编辑结果 |
+| [Scarlet](https://github.com/Forward-Future/scarlet/blob/main/README.md) | 未确认 | 未确认 | Claude Code / Codex / Gemini | 对白剪辑、风格提取（Alpha） | 在帧或区间内画线、框选、指示 | 对比前后，保留、修改或拒绝 |
+| [CNEX Cut](https://www.cnexcut.com/assistant) | 未确认 | 未确认 | Claude Desktop / Claude Code (MCP) | 检索对白、排列片段、加字幕 | — | 实时查看时间线并撤销 |
+| [Kadr](https://kadr.uk/en/) | 未确认 | 未确认 | Claude Code / Codex | 用频道预设自动编写脚本和剪辑 | — | 渲染前手动修改项目 |
+| [MakeMyClip](https://github.com/MakeMyClip/editor/blob/main/README.md) | 未确认 | 未确认 | Claude / Codex (MCP) | 按转录稿剪辑、去除静音、加字幕 | — | 在浏览器时间线上修改或撤销 |
+| [ButterCut](https://buttercut.io/) | 未确认 | 未确认 | Claude | 整理素材并粗剪 | — | 在 Premiere、Final Cut 或 Resolve 中完成 |
+
+点击产品名可查看官方文档。“未确认”和横线表示所引文档未说明此功能。核对日期 2027-01-02.
 
 <a id="subscription"></a>
 
@@ -72,13 +72,27 @@
 
 全表范围为 **5–77 倍**，最低为 OpenCode Go Plus 的 5 倍。部分数值借用了其他模型的价格。这些是用满套餐额度时的估算，实际剪辑成本取决于模型和用量。
 
+<a id="walkthrough"></a>
+
 ## 试试这条指令
 
-> 只把第 2 到第 4 秒的天空改成夜空。保持船的航向和相机构图。生成视频前先给我看一张关键帧。
+**[下载示例 · ZIP](assets/sample/Sail.zip)** → `Daylight` → **Open water** · 2–4 s
 
-选定区间并写下指令，确认勾选的图层。将复制的指令和 `request.json` 路径粘贴到能读取项目文件夹的桌面 AI 应用中，再发送。仅复制不会上传文件。
+点击视频下方的 **◎ 指示**，圈出太阳。圆圈只指示目标，无需涂满。
+
+**替换前** · 太阳　→　**替换为** · 新月
+
+> 把太阳换成一弯新月，在夜空中加上星星。保持帆船的形状和航向。
+
+[![指示 · 太阳 → 新月 · 2–4 s](assets/sketch-zh.png)](assets/sketch-zh.png)
+
+只勾选要发送的图层，点击 **智能体请求**。确认只有一项修改，时间为 2.00–4.00 秒，检查指令后点击 **准备修改**。未保存的修改会保存为一个版本。
+
+[![检查请求 · 太阳 → 新月 · 2–4 s](assets/review-zh.png)](assets/review-zh.png)
 
 **智能体请求** → **准备修改** → **复制**
+
+选定区间并写下指令，确认勾选的图层。将复制的指令和 `request.json` 路径粘贴到能读取项目文件夹的桌面 AI 应用中，再发送。仅复制不会上传文件。
 
 ## 安装与启动
 
@@ -114,10 +128,17 @@ https://github.com/JuneYaooo/capsule-cinema
 2. 在左侧选中 **02 Open water**，在`场景`的`道具`和`动作`栏填入下方示例。
    - **P1** · 弯月和星星
    - **M1** · 保持帆船的航向，只把中间的镜头换成夜景。
+
+   [![场景 · Open water · 2–4 s · 道具 / 动作](assets/scene-zh.png)](assets/scene-zh.png)
+
 3. 选择`替换音视频` → `替换视频`，载入压缩包里的 `Night.mp4`。用`对比`检查两侧帆船的位置是否一致。
 4. 点击`保存版本`保存制作指令。要输出 MP4，请选择`替换音视频` → `合成并检查`。
 
-![编辑器并排显示原片与替换片段，下方的道具和动作轨覆盖第 2 至第 4 秒](assets/editor-zh.png)
+点击底部的 **多轨**，在视频上方选择 **对比**。左边是原片，右边是替换片段。
+
+![左边是原片，右边是剪辑版。六秒的航行画面中，只有第 2 到第 4 秒换成了夜景。](assets/sail.gif)
+
+*左边是原片，右边是剪辑版。六秒的航行画面中，只有第 2 到第 4 秒换成了夜景。 示例 ZIP 内含 Night.mp4，无需调用 AI 即可试剪。*
 
 **示例检验结果**　960 × 540 · 24 fps · [检查报告](assets/sample/check.json)
 

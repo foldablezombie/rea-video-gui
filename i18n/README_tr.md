@@ -2,13 +2,15 @@
 
 [English](../README.md) | [한국어](README_ko.md) | [简体中文](README_zh.md) | [Русский](README_ru.md) | [日本語](README_ja.md) | [Español](README_es.md) | [Português](README_pt.md) | [Français](README_fr.md) | [Deutsch](README_de.md) | [Tiếng Việt](README_vi.md) | [বাংলা](README_bn.md) | **Türkçe**
 
-**Mevcut yapay zekâ aboneliğinizle videoyu yeniden oluşturun.**
+**[REA Video](https://github.com/JuneYaooo/rea-video) ve [Capsule Cinema](https://github.com/JuneYaooo/capsule-cinema) için özel grafik arayüz**
 
-Kurgu ritmini koruyarak karakterleri veya hareketleri değiştirin. Değişecek ve korunacak yerleri çizin, sürümleri karşılaştırın ve yalnızca onayladığınız alanı birleştirin.
+[![rea-video-gui 0.4.8 · Özgün görüntü ve gece planının karşılaştırması ile 2–4 saniye arasındaki aksesuar ve hareket kanalları](assets/editor-tr.png)](assets/editor-tr.png)
+
+Mevcut yapay zekâ aboneliğinizle videoyu yeniden oluşturun. Bağımsız olarak geliştirilen bu düzenleyicide REA Video tarafından analiz edilen planları zaman çizelgesinde açın. Değişecek ve korunacak alanları işaretleyip talimatları masaüstü yapay zekâ aracınız üzerinden Capsule Cinema’ya iletin.
 
 [**v0.4.8**](https://github.com/foldablezombie/rea-video-gui/releases/tag/v0.4.8) · [macOS (Apple Silicon)](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.8/rea-video-gui-0.4.8-macos-arm64.zip) · [Windows x64](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.8/rea-video-gui-0.4.8-windows-x64.zip) · [Linux x64](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.8/rea-video-gui-0.4.8-linux-x64.tar.gz)
 
-[**Yapay zekâ destekli video düzenleyicileri**](README_tr.md#compare) · [Neden mevcut aboneliğinizi kullanmalısınız?](README_tr.md#subscription)
+[**Yapay zekâ destekli video düzenleyicileri**](README_tr.md#compare) · [Neden mevcut aboneliğinizi kullanmalısınız?](README_tr.md#subscription) · [Görsel kılavuz](README_tr.md#walkthrough)
 
 </div>
 
@@ -19,10 +21,6 @@ https://github.com/foldablezombie/rea-video-gui projesini bilgisayarıma kur.
 ```
 
 <div align="center">
-
-![Solda özgün video, sağda kurgu var. Altı saniyelik yolculuğun yalnızca 2 ile 4. saniyeler arasındaki bölümü gece geçiyor.](assets/sail.gif)
-
-*Solda özgün video, sağda kurgu var. Altı saniyelik yolculuğun yalnızca 2 ile 4. saniyeler arasındaki bölümü gece geçiyor. ZIP içindeki Night.mp4 ile yapay zekâya video ürettirmeden deneyebilirsiniz.*
 
 **[Örneği indir · ZIP](assets/sample/Sail.zip)**　·　[Sonucu izle · MP4](assets/sample/Sail-edit.mp4)　·　[Kullanım kılavuzu](guides/tr.md)
 
@@ -40,17 +38,19 @@ https://github.com/foldablezombie/rea-video-gui projesini bilgisayarıma kur.
 
 ## Yapay zekâ destekli video düzenleyicileri
 
-| Ürün | Yapay zekâ bağlantısı | Temel işlev | Kareye çizim | İnceleme ve uygulama |
-| --- | --- | --- | --- | --- |
-| [**rea-video-gui**](../AGENTS.md) | Codex Desktop / Claude Code · Masaüstü aracısına istek | Plan analizi, karakter ve hareket değişikliği | Hedef, şekil, düzenleme ve koruma maskeleri | Ana kareyi inceleyip korunan kısım dışındaki alanı onaylama |
-| [Agentcut](https://github.com/deifos/Agentcut/blob/main/README.md) | Claude Code / Codex | Style Spy ile kurgu analizi ve yeniden oluşturma | Önizlemede kalem | Referans ve kurguyu yan yana karşılaştırma |
-| [Scarlet](https://github.com/Forward-Future/scarlet/blob/main/README.md) | Claude Code / Codex / Gemini | Diyalog düzenleme ve stil çıkarma (alfa) | Kareye veya aralığa çizim ve kutu ekleme | Karşılaştırma, kabul, düzeltme veya ret |
-| [CNEX Cut](https://www.cnexcut.com/assistant) | Claude Desktop / Claude Code (MCP) | Diyalog arama, klip sıralama ve altyazı | — | Değişiklikleri anında görme ve geri alma |
-| [Kadr](https://kadr.uk/en/) | Claude Code / Codex | Kanal ayarlarıyla otomatik senaryo ve kurgu | — | Dışa aktarmadan önce elle düzenleme |
-| [MakeMyClip](https://github.com/MakeMyClip/editor/blob/main/README.md) | Claude / Codex (MCP) | Metinden kurgu, sessizlik kesme ve altyazı | — | Tarayıcıda düzenleme ve geri alma |
-| [ButterCut](https://buttercut.io/) | Claude | Çekimleri sınıflandırma ve kaba kurgu | — | Premiere, Final Cut veya Resolve’da tamamlama |
+**Doğrudan entegrasyon** · Düzenleyici REA Video’nun `VIDEO.md` paketini açar ve bilgisayarda kurulu Capsule Cinema ile video üretmeden `remake/jobs.json` dosyasını denetler. Aynı yapay zekâ aracısını desteklemek tek başına entegrasyonu doğrulamaz.
 
-Ürün adları resmi kaynaklara yönlendirir. Çizgi, özelliğin ilgili kaynakta doğrulanamadığı anlamına gelir. Kontrol tarihi 2027-01-02.
+| Ürün | REA Video | Capsule Cinema | Yapay zekâ bağlantısı | Temel işlev | Kareye çizim | İnceleme ve uygulama |
+| --- | :---: | :---: | --- | --- | --- | --- |
+| [**rea-video-gui**](../AGENTS.md) | [✓ `VIDEO.md`](../app/projects.py) | [✓ `jobs.json`](../app/planning.py) | Codex Desktop / Claude Code · Masaüstü aracısına istek | Plan analizi, karakter ve hareket değişikliği | Hedef, şekil, düzenleme ve koruma maskeleri | Ana kareyi inceleyip korunan kısım dışındaki alanı onaylama |
+| [Agentcut](https://github.com/deifos/Agentcut/blob/main/README.md) | Doğrulanmadı | Doğrulanmadı | Claude Code / Codex | Style Spy ile kurgu analizi ve yeniden oluşturma | Önizlemede kalem | Referans ve kurguyu yan yana karşılaştırma |
+| [Scarlet](https://github.com/Forward-Future/scarlet/blob/main/README.md) | Doğrulanmadı | Doğrulanmadı | Claude Code / Codex / Gemini | Diyalog düzenleme ve stil çıkarma (alfa) | Kareye veya aralığa çizim ve kutu ekleme | Karşılaştırma, kabul, düzeltme veya ret |
+| [CNEX Cut](https://www.cnexcut.com/assistant) | Doğrulanmadı | Doğrulanmadı | Claude Desktop / Claude Code (MCP) | Diyalog arama, klip sıralama ve altyazı | — | Değişiklikleri anında görme ve geri alma |
+| [Kadr](https://kadr.uk/en/) | Doğrulanmadı | Doğrulanmadı | Claude Code / Codex | Kanal ayarlarıyla otomatik senaryo ve kurgu | — | Dışa aktarmadan önce elle düzenleme |
+| [MakeMyClip](https://github.com/MakeMyClip/editor/blob/main/README.md) | Doğrulanmadı | Doğrulanmadı | Claude / Codex (MCP) | Metinden kurgu, sessizlik kesme ve altyazı | — | Tarayıcıda düzenleme ve geri alma |
+| [ButterCut](https://buttercut.io/) | Doğrulanmadı | Doğrulanmadı | Claude | Çekimleri sınıflandırma ve kaba kurgu | — | Premiere, Final Cut veya Resolve’da tamamlama |
+
+Ürün adları resmi kaynaklara yönlendirir. “Doğrulanmadı” veya çizgi, özelliğin ilgili kaynakta doğrulanamadığı anlamına gelir. Kontrol tarihi 2027-01-02.
 
 <a id="subscription"></a>
 
@@ -72,13 +72,27 @@ Kota tamamen kullanıldığında grafiğe göre her abonelik doları OpenCode Go
 
 En düşük değer OpenCode Go Plus için 5×. Bazı tahminlerde başka modellerin fiyatları kullanılmıştır. Gerçek düzenleme maliyeti modele ve kullanıma bağlıdır.
 
+<a id="walkthrough"></a>
+
 ## Bu talimatı deneyin
 
-> Yalnızca 2. ve 4. saniyeler arasında gökyüzünü geceye çevir. Teknenin rotasını ve kadrajı koru. Videoyu üretmeden önce bir ana kare göster.
+**[Örneği indir · ZIP](assets/sample/Sail.zip)** → `Daylight` → **Open water** · 2–4 s
 
-Aralığı seçin, talimatı yazın ve işaretli katmanları kontrol edin. Talebi ve `request.json` yolunu proje klasörünü okuyabilen masaüstü uygulamasına yapıştırıp gönderin. Yalnızca kopyalamak veri göndermez.
+Videonun altındaki **◎ Göster** aracını seçin ve güneşi daire içine alın. Daire hedefi gösterir, içini boyamanız gerekmez.
+
+**Değiştirilecek öğe** · Güneş　→　**Yeni öğe** · Hilal
+
+> Güneşi hilalle değiştir ve yıldızlar ekle. Teknenin rotasını koru.
+
+[![Göster · Güneş → Hilal · 2–4 s](assets/sketch-tr.png)](assets/sketch-tr.png)
+
+Yalnızca göndereceğiniz katmanı işaretleyip **Aracı isteği** düğmesine basın. Talimatı ve 2–4 saniye aralığını kontrol edip **Düzenleme iste** seçin. Bekleyen değişiklikler sürüm olarak kaydedilir.
+
+[![İsteği incele · Güneş → Hilal · 2–4 s](assets/review-tr.png)](assets/review-tr.png)
 
 **Aracı isteği** → **Düzenleme iste** → **Kopyala**
+
+Aralığı seçin, talimatı yazın ve işaretli katmanları kontrol edin. Talebi ve `request.json` yolunu proje klasörünü okuyabilen masaüstü uygulamasına yapıştırıp gönderin. Yalnızca kopyalamak veri göndermez.
 
 ## Kurulum ve başlatma
 
@@ -114,10 +128,17 @@ Aracıyı tamamen kapatıp yeniden açın ve iki beceriyi de tanıdığından em
 2. Soldan **02 Open water** planını seçin. `Sahne` sekmesinde `Aksesuar` ve `Hareket` alanlarını aşağıdaki gibi doldurun.
    - **P1** · Hilal ve yıldızlar
    - **M1** · Teknenin rotasını koru. Sadece ortadaki planı geceye çevir.
+
+   [![Sahne · Open water · 2–4 s · Aksesuar / Hareket](assets/scene-tr.png)](assets/scene-tr.png)
+
 3. `Video/ses değiştir` → `Videoyu değiştir` ile arşivdeki `Night.mp4` dosyasını seçin. `Karşılaştır` görünümünde teknenin iki görüntüde de aynı konumda olduğunu kontrol edin.
 4. Talimatları kaydetmek için `Sürümü kaydet` düğmesine basın. MP4 çıktısı için `Video/ses değiştir` → `Oluştur ve denetle` yolunu izleyin.
 
-![Özgün görüntü ve gece planının karşılaştırması ile 2–4 saniye arasındaki aksesuar ve hareket kanalları](assets/editor-tr.png)
+Altta **Çoklu iz**, videonun üzerinde **Karşılaştır** seçin. Solda orijinal, sağda yeni klip görünür.
+
+![Solda özgün video, sağda kurgu var. Altı saniyelik yolculuğun yalnızca 2 ile 4. saniyeler arasındaki bölümü gece geçiyor.](assets/sail.gif)
+
+*Solda özgün video, sağda kurgu var. Altı saniyelik yolculuğun yalnızca 2 ile 4. saniyeler arasındaki bölümü gece geçiyor. ZIP içindeki Night.mp4 ile yapay zekâya video ürettirmeden deneyebilirsiniz.*
 
 **Örnek denetimi**　960 × 540 · 24 fps · [Denetim raporu](assets/sample/check.json)
 

@@ -4,6 +4,38 @@
 
 [English](en.md) · [한국어](ko.md) · [日本語](ja.md) · [简体中文](zh.md) · [Русский](ru.md) · [Español](es.md) · [Português](pt.md) · [Français](fr.md) · **Deutsch** · [Tiếng Việt](vi.md) · [বাংলা](bn.md) · [Türkçe](tr.md)
 
+## Anleitung in Bildern
+
+**[Beispiel herunterladen · ZIP](../assets/sample/Sail.zip)**
+
+### 1 · Open water · 2–4 s
+
+Entpacke die Beispiel-ZIP und ziehe den Ordner **Daylight** ins App-Fenster. Bei mehreren Treffern wähle `Sail.mp4` und klicke auf `Öffnen`.
+
+Wähle links **Open water**. Prüfe unter **Szene** den Bereich von Sekunde 2 bis 4 und trage Requisiten und Aktion ein.
+
+[![Szene · Open water · 2–4 s · Requisiten / Aktion](../assets/scene-de.png)](../assets/scene-de.png)
+
+### 2 · Zeigen
+
+Klicke unter dem Video auf **◎ Zeigen** und kreise die Sonne ein. Der Kreis markiert das Ziel und muss nicht ausgemalt werden.
+
+**Ersetzen von** · Sonne　→　**Ersetzen durch** · Mondsichel
+
+> Ersetze die Sonne durch eine Mondsichel und füge Sterne hinzu. Das Boot soll auf Kurs bleiben.
+
+[![Zeigen · Sonne → Mondsichel · 2–4 s](../assets/sketch-de.png)](../assets/sketch-de.png)
+
+### 3 · Anfrage prüfen
+
+Markiere nur die gewünschte Ebene und wähle **Agentenanfrage**. Prüfe den Auftrag und die Zeitspanne von 2,00 bis 4,00 s. Klicke auf **Änderungen anfordern**. Offene Änderungen werden als Version gespeichert.
+
+[![Anfrage prüfen · Sonne → Mondsichel · 2–4 s](../assets/review-de.png)](../assets/review-de.png)
+
+**Agentenanfrage** → **Änderungen anfordern** → **Kopieren**
+
+Wähle den Abschnitt, beschreibe die Änderung und prüfe die angekreuzten Ebenen. Füge den Auftrag und den Pfad zu `request.json` in eine Desktop-KI mit Zugriff auf den Projektordner ein und sende die Nachricht. Beim Kopieren allein wird nichts gesendet.
+
 ### 0.4.8 · Schnellaktionen `⌘K / Ctrl+K`
 
 Über **☰** öffnen Sie Einstellungen, Besetzung, erweiterte Produktion und Verlauf. Wählen Sie links eine Ebene, markieren Sie das Video mit den Werkzeugen darunter und geben Sie rechts die Anweisung ein. Unter **•••** können Sie Änderungen anwenden oder verwerfen.
@@ -163,9 +195,9 @@ Gib dem Agenten die aktuelle `HANDOFF.md`. Jeder Ordner `exports/<version>/` ent
 
 ## Von der Analyse mit REA Video zum Schnitt mit Capsule Cinema
 
-![Einstellung 11 im direkten Vergleich mit REA-Analyse und mehrspuriger Zeitleiste](../assets/editor.png)
+[![rea-video-gui 0.4.8 · Original und Nachtszene über den Spuren für Requisiten und Handlung von Sekunde 2 bis 4](../assets/editor-de.png)](../assets/editor-de.png)
 
-*v0.1* · Wähle links eine Einstellung aus, um rechts die REA-Analyse zu lesen. Vergleiche die Bilder in der Mitte und lege unten den Zeitbereich fest.
+Klicke unten auf **Mehrspur** und wähle über dem Video **Vergleich**. Links steht das Original, rechts der Ersatz.
 
 1. Führe mit [REA Video](https://github.com/JuneYaooo/rea-video) `rea-video decompose ref.mp4 -o episode/package --lang en` aus. Liegt die Analyse bereits vor, öffne `episode` und wähle REA Video. Bewahre `VIDEO.md`, das passende Originalvideo, `video/shots/` und `breakdown.json` zusammen auf.
 2. Behalte Zeichenstil, Bildausschnitt und Schnittrhythmus bei. Nutze `swaps` für Rollenwechsel im gesamten Film. Ersetze auf P1 von Sekunde 20 bis 29 den Keks durch Shampooschaum. Beschreibe auf M1, wie der Welpe den Schaum reicht und das Schaf der Katze den Kopf massiert. Prüfe die Haltung auf K1.

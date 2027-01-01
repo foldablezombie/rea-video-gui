@@ -4,6 +4,38 @@
 
 **English** · [한국어](ko.md) · [日本語](ja.md) · [简体中文](zh.md) · [Русский](ru.md) · [Español](es.md) · [Português](pt.md) · [Français](fr.md) · [Deutsch](de.md) · [Tiếng Việt](vi.md) · [বাংলা](bn.md) · [Türkçe](tr.md)
 
+## Visual walkthrough
+
+**[Download sample · ZIP](../assets/sample/Sail.zip)**
+
+### 1 · Open water · 2–4 s
+
+Extract the sample ZIP. Drop the **Daylight** folder onto the desktop window. If several matches appear, select `Sail.mp4` and click `Open`.
+
+Select **Open water** on the left. In **Scene**, check that the shot runs from 2 to 4 seconds and enter the props and action.
+
+[![Scene · Open water · 2–4 s · Props / Action](../assets/scene-en.png)](../assets/scene-en.png)
+
+### 2 · Point
+
+Click **◎ Point** under the video and circle the sun. Leave the circle unfilled. Enter the subject, replacement and instruction on the right.
+
+**Replace what** · Sun　→　**Replace with** · Crescent moon
+
+> Replace the sun with a crescent moon and add stars. Keep the boat on course.
+
+[![Point · Sun → Crescent moon · 2–4 s](../assets/sketch-en.png)](../assets/sketch-en.png)
+
+### 3 · Review request
+
+Check only the layer you want to send and choose **Agent request**. Verify **1 edit · 2.00–4.00 s** and the instruction, then choose **Prepare edits**. Pending edits are saved as a version.
+
+[![Review request · Sun → Crescent moon · 2–4 s](../assets/review-en.png)](../assets/review-en.png)
+
+**Agent request** → **Prepare edits** → **Copy**
+
+Paste the prompt, including the path to `request.json`, into a desktop AI assistant that can read your project folder. Review it and press send. Copying alone sends nothing.
+
 ### 0.4.8 · Quick actions `⌘K / Ctrl+K`
 
 Open **☰** for settings, cast, advanced production and history. Choose a layer on the left, mark the video with the tools below it and write instructions in Properties on the right. Use **Text request** for changes that need no drawing. Use **Done** to apply and leave the sketch. **••• → Discard changes** reverts edits since the last apply. [Design notes in Korean](../../DESIGN.md)
@@ -248,9 +280,9 @@ Open a previous version or import JSON via `History`. Saving creates a new versi
 
 ## From REA Video to Capsule Cinema
 
-![The editor with source shot 11 selected, side-by-side previews, the REA inspector and a multitrack timeline.](../assets/editor.png)
+[![rea-video-gui 0.4.8 · Editor comparing the original and replacement above the prop and action tracks at 2–4 seconds](../assets/editor-en.png)](../assets/editor-en.png)
 
-*v0.1* · Select a shot on the left to read its **REA** notes on the right. Use **Compare** to check a replacement against the source and the tracks below to set its range.
+Click **Multitrack** at the bottom and choose **Compare** above the video. The source appears on the left and the replacement on the right.
 
 [REA Video](https://github.com/JuneYaooo/rea-video) identifies shots and measures timing. **rea-video-gui** records your changes against that timeline. You or your agent then pass the files to [Capsule Cinema](https://github.com/JuneYaooo/capsule-cinema) to plan production, assemble clips and check the result. Saving in the editor leaves the analysis package untouched. It never starts a generation job.
 

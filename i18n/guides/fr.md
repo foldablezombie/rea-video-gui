@@ -4,6 +4,38 @@
 
 [English](en.md) · [한국어](ko.md) · [日本語](ja.md) · [简体中文](zh.md) · [Русский](ru.md) · [Español](es.md) · [Português](pt.md) · **Français** · [Deutsch](de.md) · [Tiếng Việt](vi.md) · [বাংলা](bn.md) · [Türkçe](tr.md)
 
+## Guide en images
+
+**[Télécharger l’exemple · ZIP](../assets/sample/Sail.zip)**
+
+### 1 · Open water · 2–4 s
+
+Décompressez le ZIP d’exemple et déposez le dossier **Daylight** dans la fenêtre de l’application. Si plusieurs choix apparaissent, sélectionnez `Sail.mp4` puis `Ouvrir`.
+
+Sélectionnez **Open water** à gauche. Dans **Scène**, vérifiez la plage de 2 à 4 secondes et renseignez les accessoires et l’action.
+
+[![Scène · Open water · 2–4 s · Accessoires / Action](../assets/scene-fr.png)](../assets/scene-fr.png)
+
+### 2 · Cibler
+
+Sous la vidéo, cliquez sur **◎ Cibler** et entourez le soleil. Ce cercle désigne la cible, inutile de le remplir.
+
+**Élément à remplacer** · Soleil　→　**Remplacer par** · Croissant de lune
+
+> Remplace le soleil par un croissant de lune et ajoute des étoiles. Garde le cap du voilier.
+
+[![Cibler · Soleil → Croissant de lune · 2–4 s](../assets/sketch-fr.png)](../assets/sketch-fr.png)
+
+### 3 · Vérifier la demande
+
+Cochez le seul calque à transmettre et cliquez sur **Requête à l’agent**. Vérifiez la consigne et la plage de 2 à 4 s, puis choisissez **Préparer les retouches**. Les modifications en attente sont enregistrées dans une version.
+
+[![Vérifier la demande · Soleil → Croissant de lune · 2–4 s](../assets/review-fr.png)](../assets/review-fr.png)
+
+**Requête à l’agent** → **Préparer les retouches** → **Copier**
+
+Sélectionnez le passage, écrivez votre consigne et vérifiez les calques cochés. Collez la demande et le chemin de `request.json` dans un assistant de bureau qui peut lire le dossier du projet, puis envoyez le message. La copie seule ne transmet rien.
+
 ### 0.4.8 · Actions rapides `⌘K / Ctrl+K`
 
 Le menu **☰** regroupe les réglages, la distribution, la production avancée et l’historique. Choisissez un calque à gauche, annotez la vidéo avec les outils situés dessous et écrivez les consignes à droite. Ouvrez **•••** pour appliquer ou annuler la modification.
@@ -163,9 +195,9 @@ Ouvrez une ancienne version ou importez un JSON dans `Historique`. Enregistrer c
 
 ## De l’analyse REA Video au montage dans Capsule Cinema
 
-![Plan 11 en comparaison côte à côte avec analyse REA et montage multipiste](../assets/editor.png)
+[![rea-video-gui 0.4.8 · Comparaison du plan original et du plan de nuit au-dessus des pistes accessoires et action entre 2 et 4 secondes](../assets/editor-fr.png)](../assets/editor-fr.png)
 
-*v0.1* · Sélectionnez un plan à gauche pour lire son analyse REA à droite. Comparez les images au centre et délimitez la modification sur les pistes du bas.
+Choisissez **Multipiste** en bas et **Comparer** au-dessus de la vidéo. La source est à gauche, le nouveau clip à droite.
 
 1. Avec [REA Video](https://github.com/JuneYaooo/rea-video), exécutez `rea-video decompose ref.mp4 -o episode/package --lang en`. Si l’analyse existe, ouvrez `episode` et choisissez REA Video. Gardez ensemble `VIDEO.md`, la vidéo source correspondante, `video/shots/` et `breakdown.json`.
 2. Conservez le style, le cadrage et le rythme. Réservez `swaps` aux changements de distribution sur tout le film. De 20 à 29 secondes, remplacez le biscuit par de la mousse de shampoing sur P1. Sur M1, précisez que le chiot tend la mousse et que la brebis masse la tête du chat. Vérifiez la pose sur K1.

@@ -2,13 +2,15 @@
 
 **English** | [한국어](i18n/README_ko.md) | [简体中文](i18n/README_zh.md) | [Русский](i18n/README_ru.md) | [日本語](i18n/README_ja.md) | [Español](i18n/README_es.md) | [Português](i18n/README_pt.md) | [Français](i18n/README_fr.md) | [Deutsch](i18n/README_de.md) | [Tiếng Việt](i18n/README_vi.md) | [বাংলা](i18n/README_bn.md) | [Türkçe](i18n/README_tr.md)
 
-**Remake a video with the AI subscription you already have.**
+**A dedicated GUI for [REA Video](https://github.com/JuneYaooo/rea-video) and [Capsule Cinema](https://github.com/JuneYaooo/capsule-cinema)**
 
-Keep the original cut rhythm while changing a character or an action. Draw what should change and what should stay, compare the takes, then composite only the area you approve.
+[![rea-video-gui 0.4.8 · Editor comparing the original and replacement above the prop and action tracks at 2–4 seconds](i18n/assets/editor-en.png)](i18n/assets/editor-en.png)
+
+Use your existing AI subscription to remake a shot while keeping the original pacing. Mark what to change and protect on the REA Video timeline. Send the instructions to Capsule Cinema through your desktop agent, compare takes, and composite only the area you approve.<br><sub>rea-video-gui is developed independently of both projects.</sub>
 
 [**v0.4.8**](https://github.com/foldablezombie/rea-video-gui/releases/tag/v0.4.8) · [macOS (Apple Silicon)](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.8/rea-video-gui-0.4.8-macos-arm64.zip) · [Windows x64](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.8/rea-video-gui-0.4.8-windows-x64.zip) · [Linux x64](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.8/rea-video-gui-0.4.8-linux-x64.tar.gz)
 
-[**Compare AI video editors**](README.md#compare) · [Why use your existing AI subscription?](README.md#subscription)
+[**Compare AI video editors**](README.md#compare) · [Why use your existing AI subscription?](README.md#subscription) · [Visual walkthrough](README.md#walkthrough)
 
 </div>
 
@@ -19,10 +21,6 @@ Install https://github.com/foldablezombie/rea-video-gui and both skills listed i
 ```
 
 <div align="center">
-
-![Original on the left, edit on the right. In this six-second clip, only the shot from 2 to 4 seconds changes to night.](i18n/assets/sail.gif)
-
-*Original on the left, edit on the right. In this six-second clip, only the shot from 2 to 4 seconds changes to night. Try it locally with the included Night.mp4 clip, no AI generation required.*
 
 **[Download sample · ZIP](i18n/assets/sample/Sail.zip)**　·　[Watch the result · MP4](i18n/assets/sample/Sail-edit.mp4)　·　[User guide](i18n/guides/en.md)　·　[Roadmap (한국어)](ROADMAP.md)
 
@@ -40,17 +38,19 @@ Install https://github.com/foldablezombie/rea-video-gui and both skills listed i
 
 ## Compare AI video editors
 
-| Product | AI connection | Main workflow | Drawing on a frame | Review and apply |
-| --- | --- | --- | --- | --- |
-| [**rea-video-gui**](AGENTS.md) | Codex Desktop / Claude Code · Copy request | Analyze source shots, change cast or actions | Separate pointers, shapes, edit and protection masks | Review a keyframe, then approve a region excluding protected areas |
-| [Agentcut](https://github.com/deifos/Agentcut/blob/main/README.md) | Claude Code / Codex | Analyze and rebuild edits with Style Spy | Pencil on the preview | Compare reference frames with the edit side by side |
-| [Scarlet](https://github.com/Forward-Future/scarlet/blob/main/README.md) | Claude Code / Codex / Gemini | Dialogue editing and style extraction (alpha) | Draw, box or point on a frame or range | Compare before and after, then keep, revise or reject |
-| [CNEX Cut](https://www.cnexcut.com/assistant) | Claude Desktop / Claude Code (MCP) | Find dialogue, arrange clips and add captions | — | See changes live on the timeline and undo them |
-| [Kadr](https://kadr.uk/en/) | Claude Code / Codex | Automate scripts and edits with channel presets | — | Edit the project manually before rendering |
-| [MakeMyClip](https://github.com/MakeMyClip/editor/blob/main/README.md) | Claude / Codex (MCP) | Edit by transcript, cut silence and add captions | — | Adjust or undo edits on a browser timeline |
-| [ButterCut](https://buttercut.io/) | Claude | Log footage and assemble rough cuts | — | Finish in Premiere, Final Cut or Resolve |
+**Direct integration** · The editor opens REA Video’s `VIDEO.md` package and can run an installed copy of Capsule Cinema to check `remake/jobs.json` without generating clips. Using the same AI assistant alone does not establish integration.
 
-Product names link to official documentation. A dash means the feature was not documented in the linked source. Checked 2027-01-02.
+| Product | REA Video | Capsule Cinema | AI connection | Main workflow | Drawing on a frame | Review and apply |
+| --- | :---: | :---: | --- | --- | --- | --- |
+| [**rea-video-gui**](AGENTS.md) | [✓ `VIDEO.md`](app/projects.py) | [✓ `jobs.json`](app/planning.py) | Codex Desktop / Claude Code · Copy request | Analyze source shots, change cast or actions | Separate pointers, shapes, edit and protection masks | Review a keyframe, then approve a region excluding protected areas |
+| [Agentcut](https://github.com/deifos/Agentcut/blob/main/README.md) | Unverified | Unverified | Claude Code / Codex | Analyze and rebuild edits with Style Spy | Pencil on the preview | Compare reference frames with the edit side by side |
+| [Scarlet](https://github.com/Forward-Future/scarlet/blob/main/README.md) | Unverified | Unverified | Claude Code / Codex / Gemini | Dialogue editing and style extraction (alpha) | Draw, box or point on a frame or range | Compare before and after, then keep, revise or reject |
+| [CNEX Cut](https://www.cnexcut.com/assistant) | Unverified | Unverified | Claude Desktop / Claude Code (MCP) | Find dialogue, arrange clips and add captions | — | See changes live on the timeline and undo them |
+| [Kadr](https://kadr.uk/en/) | Unverified | Unverified | Claude Code / Codex | Automate scripts and edits with channel presets | — | Edit the project manually before rendering |
+| [MakeMyClip](https://github.com/MakeMyClip/editor/blob/main/README.md) | Unverified | Unverified | Claude / Codex (MCP) | Edit by transcript, cut silence and add captions | — | Adjust or undo edits on a browser timeline |
+| [ButterCut](https://buttercut.io/) | Unverified | Unverified | Claude | Log footage and assemble rough cuts | — | Finish in Premiere, Final Cut or Resolve |
+
+Product names link to official documentation. “Unverified” and “—” mean that the linked source did not confirm the feature. Checked 2027-01-02.
 
 <a id="subscription"></a>
 
@@ -72,11 +72,23 @@ For each dollar of subscription fees, the chart estimates **$10** of API usage o
 
 OpenCode Go Plus comes in at 5× for the same V4.1 Flash model as the 10× plan. Some estimates use another model’s rates. Actual editing and generation costs depend on usage and provider.
 
+<a id="walkthrough"></a>
+
 ## Try a shot edit
 
-> From 2 to 4 seconds, change only the sky to a night sky. Keep the boat on course and the framing unchanged. Show me one keyframe before generating the video.
+**[Download sample · ZIP](i18n/assets/sample/Sail.zip)** → `Daylight` → **Open water** · 2–4 s
 
-Select seconds 2–4, mark the sky, and enter the instruction above. Check the layers you want to include, then copy the request.
+Click **◎ Point** under the video and circle the sun. Leave the circle unfilled. Enter the subject, replacement and instruction on the right.
+
+**Replace what** · Sun　→　**Replace with** · Crescent moon
+
+> Replace the sun with a crescent moon and add stars. Keep the boat on course.
+
+[![Point · Sun → Crescent moon · 2–4 s](i18n/assets/sketch-en.png)](i18n/assets/sketch-en.png)
+
+Check only the layer you want to send and choose **Agent request**. Verify **1 edit · 2.00–4.00 s** and the instruction, then choose **Prepare edits**. Pending edits are saved as a version.
+
+[![Review request · Sun → Crescent moon · 2–4 s](i18n/assets/review-en.png)](i18n/assets/review-en.png)
 
 **Agent request** → **Prepare edits** → **Copy**
 
@@ -117,10 +129,17 @@ Download the archive for your system from [GitHub Releases](https://github.com/f
 2. Select **02 Open water** on the left. In `Scene`, fill in `Props` and `Action` as shown below.
    - **P1** · Crescent moon and stars
    - **M1** · Keep the boat on course. Change only the middle shot to night.
+
+   [![Scene · Open water · 2–4 s · Props / Action](i18n/assets/scene-en.png)](i18n/assets/scene-en.png)
+
 3. Choose `Replace video/audio` → `Replace video` and select `Night.mp4` from the ZIP. Use `Compare` to check that the boat stays in position across both views.
 4. Click `Save version` to save the directions. To make an MP4, choose `Replace video/audio` → `Render & check`.
 
-![Editor comparing the original and replacement above the prop and action tracks at 2–4 seconds](i18n/assets/editor-en.png)
+Click **Multitrack** at the bottom and choose **Compare** above the video. The source appears on the left and the replacement on the right.
+
+![Original on the left, edit on the right. In this six-second clip, only the shot from 2 to 4 seconds changes to night.](i18n/assets/sail.gif)
+
+*Original on the left, edit on the right. In this six-second clip, only the shot from 2 to 4 seconds changes to night. Try it locally with the included Night.mp4 clip, no AI generation required.*
 
 **Sample check**　960 × 540 · 24 fps · [Check report](i18n/assets/sample/check.json)
 

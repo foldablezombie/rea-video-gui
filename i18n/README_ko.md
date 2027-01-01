@@ -2,13 +2,15 @@
 
 [English](../README.md) | **한국어** | [简体中文](README_zh.md) | [Русский](README_ru.md) | [日本語](README_ja.md) | [Español](README_es.md) | [Português](README_pt.md) | [Français](README_fr.md) | [Deutsch](README_de.md) | [Tiếng Việt](README_vi.md) | [বাংলা](README_bn.md) | [Türkçe](README_tr.md)
 
-**이미 구독하는 AI로 영상을 리메이크하세요.**
+**[REA Video](https://github.com/JuneYaooo/rea-video)와 [Capsule Cinema](https://github.com/JuneYaooo/capsule-cinema)를 위한 전용 GUI**
 
-원본의 컷과 리듬을 살리면서 배역이나 동작을 바꾸세요. 프레임에 바꿀 곳과 지킬 곳을 표시하고, 결과를 비교한 뒤 승인한 영역만 합성할 수 있습니다.
+[![rea-video-gui 0.4.8 · 원본과 교체 클립을 나란히 보여 주는 편집기와 2–4초 구간의 소품·동작 트랙](assets/editor-ko.png)](assets/editor-ko.png)
+
+이미 구독하는 AI로 원본의 편집 리듬을 살려 영상을 리메이크하세요. REA Video가 분석한 컷 위에 바꿀 곳과 보호할 곳을 표시하고, AI 에이전트를 통해 Capsule Cinema에 제작을 요청하세요. 결과를 비교해 승인한 영역만 합성할 수 있습니다.<br><sub>rea-video-gui는 두 원본 프로젝트와 별도로 개발한 독립 편집기입니다.</sub>
 
 [**v0.4.8**](https://github.com/foldablezombie/rea-video-gui/releases/tag/v0.4.8) · [macOS (Apple Silicon)](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.8/rea-video-gui-0.4.8-macos-arm64.zip) · [Windows x64](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.8/rea-video-gui-0.4.8-windows-x64.zip) · [Linux x64](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.8/rea-video-gui-0.4.8-linux-x64.tar.gz)
 
-[**AI 영상 편집 도구 비교**](README_ko.md#compare) · [왜 기존 AI 구독을 활용하나요?](README_ko.md#subscription)
+[**AI 영상 편집 도구 비교**](README_ko.md#compare) · [왜 기존 AI 구독을 활용하나요?](README_ko.md#subscription) · [화면으로 따라 하기](README_ko.md#walkthrough)
 
 </div>
 
@@ -19,10 +21,6 @@ https://github.com/foldablezombie/rea-video-gui 설치해줘. README에 있는 �
 ```
 
 <div align="center">
-
-![왼쪽은 원본, 오른쪽은 편집본입니다. 6초 중 2–4초에만 밤 장면을 넣었습니다.](assets/sail.gif)
-
-*왼쪽은 원본, 오른쪽은 편집본입니다. 6초 중 2–4초에만 밤 장면을 넣었습니다. 예제 ZIP에 든 Night.mp4로 AI 생성 없이 따라 할 수 있습니다.*
 
 **[예제 다운로드 · ZIP](assets/sample/Sail.zip)**　·　[완성 영상 · MP4](assets/sample/Sail-edit.mp4)　·　[사용 가이드](guides/ko.md)　·　[개발 로드맵](../ROADMAP.md)
 
@@ -40,17 +38,19 @@ https://github.com/foldablezombie/rea-video-gui 설치해줘. README에 있는 �
 
 ## AI 영상 편집 도구 비교
 
-| 제품 | AI 연결 | 주요 작업 | 프레임 위 스케치 | 결과 검토와 반영 |
-| --- | --- | --- | --- | --- |
-| [**rea-video-gui**](../AGENTS.md) | Codex Desktop / Claude Code · 요청문 복사 | 원본 컷 분석, 배역·동작 변경 | 대상 지목, 모양 참고, 수정·보호 마스크 | 키프레임 확인 후 보호 영역을 제외하고 선택 영역만 승인 |
-| [Agentcut](https://github.com/deifos/Agentcut/blob/main/README.md) | Claude Code / Codex | Style Spy로 편집 스타일 분석·재구성 | 프리뷰에 연필로 표시 | 참조 프레임과 결과를 나란히 비교 |
-| [Scarlet](https://github.com/Forward-Future/scarlet/blob/main/README.md) | Claude Code / Codex / Gemini | 대화 편집, 스타일 추출(알파) | 프레임·구간에 선, 상자, 포인터 표시 | 수정 전후 비교 후 유지·재수정·반려 |
-| [CNEX Cut](https://www.cnexcut.com/assistant) | Claude Desktop / Claude Code (MCP) | 대사 검색, 컷 배치, 자막 | — | 타임라인에서 바로 확인하고 실행 취소 |
-| [Kadr](https://kadr.uk/en/) | Claude Code / Codex | 채널별 설정으로 대본부터 편집까지 자동화 | — | 렌더링 전 프로젝트를 직접 수정 |
-| [MakeMyClip](https://github.com/MakeMyClip/editor/blob/main/README.md) | Claude / Codex (MCP) | 대본 기반 편집, 무음 제거, 자막 | — | 브라우저 타임라인에서 수정·실행 취소 |
-| [ButterCut](https://buttercut.io/) | Claude | 촬영본 분류와 가편집 | — | Premiere, Final Cut 또는 Resolve에서 마무리 |
+**직접 연동** · REA Video의 `VIDEO.md` 패키지를 열고, 설치된 Capsule Cinema로 `remake/jobs.json` 작업 목록을 영상 생성 없이 점검할 수 있습니다. 같은 AI 에이전트를 지원한다는 사실만으로는 직접 연동으로 분류하지 않았습니다.
 
-제품명을 누르면 공식 문서가 열립니다. — 표시는 해당 문서에서 기능을 확인하지 못했다는 뜻입니다. 비교 기준일 2027-01-02.
+| 제품 | REA Video | Capsule Cinema | AI 연결 | 주요 작업 | 프레임 위 스케치 | 결과 검토와 반영 |
+| --- | :---: | :---: | --- | --- | --- | --- |
+| [**rea-video-gui**](../AGENTS.md) | [✓ `VIDEO.md`](../app/projects.py) | [✓ `jobs.json`](../app/planning.py) | Codex Desktop / Claude Code · 요청문 복사 | 원본 컷 분석, 배역·동작 변경 | 대상 지목, 모양 참고, 수정·보호 마스크 | 키프레임 확인 후 보호 영역을 제외하고 선택 영역만 승인 |
+| [Agentcut](https://github.com/deifos/Agentcut/blob/main/README.md) | 미확인 | 미확인 | Claude Code / Codex | Style Spy로 편집 스타일 분석·재구성 | 프리뷰에 연필로 표시 | 참조 프레임과 결과를 나란히 비교 |
+| [Scarlet](https://github.com/Forward-Future/scarlet/blob/main/README.md) | 미확인 | 미확인 | Claude Code / Codex / Gemini | 대화 편집, 스타일 추출(알파) | 프레임·구간에 선, 상자, 포인터 표시 | 수정 전후 비교 후 유지·재수정·반려 |
+| [CNEX Cut](https://www.cnexcut.com/assistant) | 미확인 | 미확인 | Claude Desktop / Claude Code (MCP) | 대사 검색, 컷 배치, 자막 | — | 타임라인에서 바로 확인하고 실행 취소 |
+| [Kadr](https://kadr.uk/en/) | 미확인 | 미확인 | Claude Code / Codex | 채널별 설정으로 대본부터 편집까지 자동화 | — | 렌더링 전 프로젝트를 직접 수정 |
+| [MakeMyClip](https://github.com/MakeMyClip/editor/blob/main/README.md) | 미확인 | 미확인 | Claude / Codex (MCP) | 대본 기반 편집, 무음 제거, 자막 | — | 브라우저 타임라인에서 수정·실행 취소 |
+| [ButterCut](https://buttercut.io/) | 미확인 | 미확인 | Claude | 촬영본 분류와 가편집 | — | Premiere, Final Cut 또는 Resolve에서 마무리 |
+
+제품명을 누르면 공식 문서가 열립니다. ‘미확인’과 ‘—’는 해당 문서에서 기능을 확인하지 못했다는 뜻입니다. 비교 기준일 2027-01-02.
 
 <a id="subscription"></a>
 
@@ -72,11 +72,23 @@ AI 기능을 API 키로만 연결하는 편집기에서는 같은 장면을 다�
 
 같은 V4.1 Flash의 Go Plus는 5배입니다. 일부 항목은 다른 모델의 단가로 추정했습니다. 표는 AI 구독의 이용 한도를 API 요금으로 환산한 자료입니다. 실제 영상 제작비와 절감액은 사용량과 생성 서비스에 따라 달라집니다.
 
+<a id="walkthrough"></a>
+
 ## 이렇게 요청해 보세요
 
-> 2~4초 구간의 하늘만 밤으로 바꿔 줘. 배의 진행 방향과 카메라 구도는 유지해 줘. 영상을 만들기 전에 키프레임 한 장부터 보여 줘.
+**[예제 다운로드 · ZIP](assets/sample/Sail.zip)** → `Daylight` → **Open water** · 2–4 s
 
-2~4초를 선택하고 하늘에 표시한 뒤 위 문장을 적으세요. 전달할 레이어를 체크하고 아래 순서로 요청문을 복사하세요.
+영상 아래 **◎ 대상 지정**을 누르고 해에 동그라미를 그리세요. 원 안을 칠하지 않아도 됩니다. 오른쪽에 교체 전후의 대상과 지시를 입력하세요.
+
+**교체 전** · 해　→　**교체 후** · 초승달
+
+> 해를 초승달로 바꾸고 밤하늘에 별을 넣어 주세요. 배의 모양과 진행 방향은 그대로 유지하세요.
+
+[![대상 지정 · 해 → 초승달 · 2–4 s](assets/sketch-ko.png)](assets/sketch-ko.png)
+
+왼쪽에서 전달할 레이어만 체크한 뒤 **에이전트 요청**을 누르세요. **1건 · 2.00–4.00초**와 수정 지시를 확인하고 **수정 요청 준비**를 누릅니다. 저장 전이면 버전도 함께 저장됩니다.
+
+[![요청 검토 · 해 → 초승달 · 2–4 s](assets/review-ko.png)](assets/review-ko.png)
 
 **에이전트 요청** → **수정 요청 준비** → **복사**
 
@@ -118,10 +130,17 @@ https://github.com/JuneYaooo/capsule-cinema
 2. 왼쪽에서 **02 Open water** 항목을 선택하세요. `장면` 탭의 `소품`과 `동작`에 아래처럼 입력하세요.
    - **P1** · 초승달과 별
    - **M1** · 배는 같은 방향으로 움직이게 두고 가운데 컷만 밤으로 바꿔 주세요.
+
+   [![장면 · Open water · 2–4 s · 소품 / 동작](assets/scene-ko.png)](assets/scene-ko.png)
+
 3. `영상·음원 교체` → `영상 교체`에서 ZIP에 함께 든 `Night.mp4`를 고르세요. `좌우 비교`로 두 화면에서 배의 위치가 맞는지 확인하세요.
 4. `버전 저장`을 눌러 지시서를 저장하세요. MP4를 만들려면 `영상·음원 교체` → `전체 조립 · 자동 검수`를 누르세요.
 
-![원본과 교체 클립을 나란히 보여 주는 편집기와 2–4초 구간의 소품·동작 트랙](assets/editor-ko.png)
+아래 **멀티트랙**을 누르고 영상 위에서 **좌우 비교**를 고르세요. 원본은 왼쪽, 교체한 영상은 오른쪽에 표시됩니다.
+
+![왼쪽은 원본, 오른쪽은 편집본입니다. 6초 중 2–4초에만 밤 장면을 넣었습니다.](assets/sail.gif)
+
+*왼쪽은 원본, 오른쪽은 편집본입니다. 6초 중 2–4초에만 밤 장면을 넣었습니다. 예제 ZIP에 든 Night.mp4로 AI 생성 없이 따라 할 수 있습니다.*
 
 **이 예제의 검수 결과**　960 × 540 · 24 fps · [검수 기록](assets/sample/check.json)
 

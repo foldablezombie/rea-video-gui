@@ -4,6 +4,38 @@
 
 [English](en.md) · [한국어](ko.md) · [日本語](ja.md) · **简体中文** · [Русский](ru.md) · [Español](es.md) · [Português](pt.md) · [Français](fr.md) · [Deutsch](de.md) · [Tiếng Việt](vi.md) · [বাংলা](bn.md) · [Türkçe](tr.md)
 
+## 看图操作
+
+**[下载示例 · ZIP](../assets/sample/Sail.zip)**
+
+### 1 · Open water · 2–4 s
+
+解压示例 ZIP，将 **Daylight** 文件夹拖入桌面应用窗口。如果出现多个选项，选择 `Sail.mp4` 并点击`打开`。
+
+在左侧选择 **Open water**。在 **场景** 中确认起止时间为第 2 到第 4 秒，并填写道具和动作。
+
+[![场景 · Open water · 2–4 s · 道具 / 动作](../assets/scene-zh.png)](../assets/scene-zh.png)
+
+### 2 · 指示
+
+点击视频下方的 **◎ 指示**，圈出太阳。圆圈只指示目标，无需涂满。
+
+**替换前** · 太阳　→　**替换为** · 新月
+
+> 把太阳换成一弯新月，在夜空中加上星星。保持帆船的形状和航向。
+
+[![指示 · 太阳 → 新月 · 2–4 s](../assets/sketch-zh.png)](../assets/sketch-zh.png)
+
+### 3 · 检查请求
+
+只勾选要发送的图层，点击 **智能体请求**。确认只有一项修改，时间为 2.00–4.00 秒，检查指令后点击 **准备修改**。未保存的修改会保存为一个版本。
+
+[![检查请求 · 太阳 → 新月 · 2–4 s](../assets/review-zh.png)](../assets/review-zh.png)
+
+**智能体请求** → **准备修改** → **复制**
+
+选定区间并写下指令，确认勾选的图层。将复制的指令和 `request.json` 路径粘贴到能读取项目文件夹的桌面 AI 应用中，再发送。仅复制不会上传文件。
+
 ### 0.4.8 · 快捷操作 `⌘K / Ctrl+K`
 
 从 **☰** 打开设置、角色表、高级制作和历史记录。在左侧选择图层，用视频下方的工具标记，在右侧属性中填写指令。通过 **•••** 应用或取消编辑。
@@ -163,9 +195,9 @@ cd rea-video-gui-0.4.8-linux-x64
 
 ## 从 REA Video 拆解到 Capsule Cinema 合成
 
-![第 11 镜的左右对比、REA 分析和多轨时间线](../assets/editor.png)
+[![rea-video-gui 0.4.8 · 编辑器并排显示原片与替换片段，下方的道具和动作轨覆盖第 2 至第 4 秒](../assets/editor-zh.png)](../assets/editor-zh.png)
 
-*v0.1* · 在左侧选镜头，在右侧查看 REA 分析。中央可对比原片和替换片段，下方轨道决定修改范围。
+点击底部的 **多轨**，在视频上方选择 **对比**。左边是原片，右边是替换片段。
 
 1. 用 [REA Video](https://github.com/JuneYaooo/rea-video) 运行 `rea-video decompose ref.mp4 -o episode/package --lang zh`。已有拆解包就直接打开 `episode`，选择 REA Video。保留 `VIDEO.md`、匹配的原片、`video/shots/` 和 `breakdown.json`。
 2. 保留画风、构图和剪辑节奏。全片的角色替换写入 `swaps`。只在 20–29 秒的 P1 把饼干换成洗发泡沫，在 M1 写“小狗递上泡沫，小羊轻揉猫咪的头皮”。在 K1 核对关键帧。

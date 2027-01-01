@@ -4,6 +4,38 @@
 
 [English](en.md) · [한국어](ko.md) · [日本語](ja.md) · [简体中文](zh.md) · [Русский](ru.md) · [Español](es.md) · **Português** · [Français](fr.md) · [Deutsch](de.md) · [Tiếng Việt](vi.md) · [বাংলা](bn.md) · [Türkçe](tr.md)
 
+## Guia visual
+
+**[Baixar exemplo · ZIP](../assets/sample/Sail.zip)**
+
+### 1 · Open water · 2–4 s
+
+Extraia o ZIP de exemplo e arraste a pasta **Daylight** para a janela do aplicativo. Se aparecer uma lista, escolha `Sail.mp4` e clique em `Abrir`.
+
+Selecione **Open water** à esquerda. Em **Cena**, confira o trecho de 2 a 4 segundos e preencha os objetos e a ação.
+
+[![Cena · Open water · 2–4 s · Objetos / Ação](../assets/scene-pt.png)](../assets/scene-pt.png)
+
+### 2 · Apontar
+
+Clique em **◎ Apontar** abaixo do vídeo e circule o sol. O círculo identifica o alvo. Não é preciso preenchê-lo.
+
+**O que substituir** · Sol　→　**Substituir por** · Lua crescente
+
+> Troque o sol por uma lua crescente e acrescente estrelas. Mantenha o rumo do barco.
+
+[![Apontar · Sol → Lua crescente · 2–4 s](../assets/sketch-pt.png)](../assets/sketch-pt.png)
+
+### 3 · Revisar pedido
+
+Marque apenas a camada desejada e clique em **Pedir ao agente**. Confira a instrução e o trecho de 2 a 4 s. Clique em **Preparar alterações**. As alterações pendentes serão salvas como versão.
+
+[![Revisar pedido · Sol → Lua crescente · 2–4 s](../assets/review-pt.png)](../assets/review-pt.png)
+
+**Pedir ao agente** → **Preparar alterações** → **Copiar**
+
+Selecione o trecho, escreva a instrução e confira as camadas marcadas. Cole o pedido e o caminho de `request.json` em um assistente de desktop com acesso à pasta do projeto e envie a mensagem. Copiar não envia nada.
+
 ### 0.4.8 · Ações rápidas `⌘K / Ctrl+K`
 
 Abra **☰** para acessar configurações, elenco, produção avançada e histórico. Selecione uma camada à esquerda, marque o vídeo com as ferramentas abaixo e escreva as instruções à direita. Use **•••** para aplicar ou cancelar.
@@ -163,9 +195,9 @@ Abra uma versão ou importe JSON em `Histórico`. Salvar cria nova versão. Se o
 
 ## Da análise no REA Video à montagem no Capsule Cinema
 
-![Plano 11 em comparação lado a lado, inspetor REA e linha do tempo com várias faixas](../assets/editor.png)
+[![rea-video-gui 0.4.8 · Comparação do original e do clipe noturno com as faixas de objetos e ação de 2 a 4 segundos](../assets/editor-pt.png)](../assets/editor-pt.png)
 
-*v0.1* · Selecione um plano à esquerda para ler a análise REA à direita. Compare as imagens no centro e delimite o trecho nas faixas abaixo.
+Clique em **Multifaixa** embaixo e em **Comparar** acima do vídeo. O original fica à esquerda e a substituição à direita.
 
 1. Com o [REA Video](https://github.com/JuneYaooo/rea-video), execute `rea-video decompose ref.mp4 -o episode/package --lang en`. Se já tiver a análise, abra `episode` e escolha REA Video. Mantenha `VIDEO.md`, o vídeo original correspondente, `video/shots/` e `breakdown.json` juntos.
 2. Preserve o estilo, o enquadramento e o ritmo. Use `swaps` para trocas de elenco no vídeo inteiro. Entre 20 e 29 segundos, troque o biscoito por espuma de xampu em P1. Em M1, descreva como o cachorro entrega a espuma e a ovelha massageia a cabeça do gato. Confira a pose em K1.

@@ -2,13 +2,15 @@
 
 [English](../README.md) | [한국어](README_ko.md) | [简体中文](README_zh.md) | [Русский](README_ru.md) | **日本語** | [Español](README_es.md) | [Português](README_pt.md) | [Français](README_fr.md) | [Deutsch](README_de.md) | [Tiếng Việt](README_vi.md) | [বাংলা](README_bn.md) | [Türkçe](README_tr.md)
 
-**契約中の AI アプリで動画をリメイク。**
+**[REA Video](https://github.com/JuneYaooo/rea-video) と [Capsule Cinema](https://github.com/JuneYaooo/capsule-cinema) のための専用 GUI**
 
-元のカットのリズムを保ちながら、配役や動きを変更。変える場所と残す場所を描き分け、候補を比較して承認した領域だけを合成できます。
+[![rea-video-gui 0.4.8 · 原版と差し替え映像の比較画面。2〜4秒に小道具と動作の指示があります](assets/editor-ja.png)](assets/editor-ja.png)
+
+契約中の AI アプリで動画をリメイク。 独立して開発されたエディターです。REA Video の解析結果をタイムラインで開き、変更箇所と保護範囲を描き分けて、デスクトップ AI エージェント経由で Capsule Cinema に制作を依頼できます。
 
 [**v0.4.8**](https://github.com/foldablezombie/rea-video-gui/releases/tag/v0.4.8) · [macOS (Apple Silicon)](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.8/rea-video-gui-0.4.8-macos-arm64.zip) · [Windows x64](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.8/rea-video-gui-0.4.8-windows-x64.zip) · [Linux x64](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.8/rea-video-gui-0.4.8-linux-x64.tar.gz)
 
-[**AI 動画編集ツールの比較**](README_ja.md#compare) · [契約中の AI アプリを使う理由](README_ja.md#subscription)
+[**AI 動画編集ツールの比較**](README_ja.md#compare) · [契約中の AI アプリを使う理由](README_ja.md#subscription) · [画面で見る操作手順](README_ja.md#walkthrough)
 
 </div>
 
@@ -19,10 +21,6 @@ https://github.com/foldablezombie/rea-video-gui をインストールして。
 ```
 
 <div align="center">
-
-![左が原版、右が編集版です。6秒間のうち、2〜4秒だけを夜のシーンに差し替えました。](assets/sail.gif)
-
-*左が原版、右が編集版です。6秒間のうち、2〜4秒だけを夜のシーンに差し替えました。 サンプル ZIP 内の Night.mp4 を使えば、AI で動画を生成せずに試せます。*
 
 **[サンプルを入手 · ZIP](assets/sample/Sail.zip)**　·　[完成動画 · MP4](assets/sample/Sail-edit.mp4)　·　[使い方](guides/ja.md)
 
@@ -40,17 +38,19 @@ https://github.com/foldablezombie/rea-video-gui をインストールして。
 
 ## AI 動画編集ツールの比較
 
-| 製品 | AI との接続 | 主な用途 | 画面への描き込み | 確認と反映 |
-| --- | --- | --- | --- | --- |
-| [**rea-video-gui**](../AGENTS.md) | Codex Desktop / Claude Code · デスクトップエージェントに依頼 | 元動画の分析、配役や動きの変更 | 対象、形状、編集マスク、保護マスク | キーフレームを確認し、保護部分を除いて領域を承認 |
-| [Agentcut](https://github.com/deifos/Agentcut/blob/main/README.md) | Claude Code / Codex | Style Spy で編集を分析、再構成 | プレビューに鉛筆で描画 | 参照フレームと編集版を並べて比較 |
-| [Scarlet](https://github.com/Forward-Future/scarlet/blob/main/README.md) | Claude Code / Codex / Gemini | 会話の編集、スタイル抽出（アルファ版） | フレームや区間に線、枠、指示マーク | 前後を比較し、採用、修正、却下 |
-| [CNEX Cut](https://www.cnexcut.com/assistant) | Claude Desktop / Claude Code (MCP) | 台詞検索、クリップ配置、字幕 | — | タイムラインで即時確認、取り消し |
-| [Kadr](https://kadr.uk/en/) | Claude Code / Codex | チャンネルごとの設定で台本や編集を自動化 | — | レンダリング前に手動で調整 |
-| [MakeMyClip](https://github.com/MakeMyClip/editor/blob/main/README.md) | Claude / Codex (MCP) | 文字起こし編集、無音削除、字幕 | — | ブラウザーのタイムラインで修正、取り消し |
-| [ButterCut](https://buttercut.io/) | Claude | 素材整理とラフカット | — | Premiere、Final Cut、Resolve で仕上げ |
+**直接連携** · REA Video の `VIDEO.md` パッケージを開き、インストール済みの Capsule Cinema で動画を生成せずに `remake/jobs.json` を事前確認できます。同じ AI エージェントに対応するだけでは直接連携と判定していません。
 
-製品名から公式資料を開けます。横線は参照先で機能を確認できなかったことを示します。確認日 2027-01-02.
+| 製品 | REA Video | Capsule Cinema | AI との接続 | 主な用途 | 画面への描き込み | 確認と反映 |
+| --- | :---: | :---: | --- | --- | --- | --- |
+| [**rea-video-gui**](../AGENTS.md) | [✓ `VIDEO.md`](../app/projects.py) | [✓ `jobs.json`](../app/planning.py) | Codex Desktop / Claude Code · デスクトップエージェントに依頼 | 元動画の分析、配役や動きの変更 | 対象、形状、編集マスク、保護マスク | キーフレームを確認し、保護部分を除いて領域を承認 |
+| [Agentcut](https://github.com/deifos/Agentcut/blob/main/README.md) | 未確認 | 未確認 | Claude Code / Codex | Style Spy で編集を分析、再構成 | プレビューに鉛筆で描画 | 参照フレームと編集版を並べて比較 |
+| [Scarlet](https://github.com/Forward-Future/scarlet/blob/main/README.md) | 未確認 | 未確認 | Claude Code / Codex / Gemini | 会話の編集、スタイル抽出（アルファ版） | フレームや区間に線、枠、指示マーク | 前後を比較し、採用、修正、却下 |
+| [CNEX Cut](https://www.cnexcut.com/assistant) | 未確認 | 未確認 | Claude Desktop / Claude Code (MCP) | 台詞検索、クリップ配置、字幕 | — | タイムラインで即時確認、取り消し |
+| [Kadr](https://kadr.uk/en/) | 未確認 | 未確認 | Claude Code / Codex | チャンネルごとの設定で台本や編集を自動化 | — | レンダリング前に手動で調整 |
+| [MakeMyClip](https://github.com/MakeMyClip/editor/blob/main/README.md) | 未確認 | 未確認 | Claude / Codex (MCP) | 文字起こし編集、無音削除、字幕 | — | ブラウザーのタイムラインで修正、取り消し |
+| [ButterCut](https://buttercut.io/) | 未確認 | 未確認 | Claude | 素材整理とラフカット | — | Premiere、Final Cut、Resolve で仕上げ |
+
+製品名から公式資料を開けます。「未確認」と横線は参照先で機能を確認できなかったことを示します。確認日 2027-01-02.
 
 <a id="subscription"></a>
 
@@ -72,13 +72,27 @@ https://github.com/foldablezombie/rea-video-gui をインストールして。
 
 表全体では OpenCode Go Plus の 5 倍を含めて **5〜77 倍**です。一部は別モデルの単価で計算しています。契約枠を使い切った場合の推定値で、実際の編集費用はモデルと使用量に左右されます。
 
+<a id="walkthrough"></a>
+
 ## こんな指示を試してみましょう
 
-> 2〜4 秒の空だけを夜空にしてください。船の進行方向と構図はそのままにして、動画を生成する前にキーフレームを 1 枚見せてください。
+**[サンプルを入手 · ZIP](assets/sample/Sail.zip)** → `Daylight` → **Open water** · 2–4 s
 
-区間を選び、指示を書いて、チェックしたレイヤーを確認します。コピーした依頼文と `request.json` のパスを、プロジェクトフォルダーを読めるデスクトップ AI アプリに貼り付けて送信します。コピーだけでは送信されません。
+映像下の **◎ 対象指定** で太陽を囲みます。対象を示す線なので、中を塗りつぶす必要はありません。
+
+**置換前** · 太陽　→　**置換後** · 三日月
+
+> 太陽を三日月に変え、夜空に星を加えてください。船の形と進行方向は保ってください。
+
+[![対象指定 · 太陽 → 三日月 · 2–4 s](assets/sketch-ja.png)](assets/sketch-ja.png)
+
+送るレイヤーだけにチェックを入れ、**エージェントに依頼** を選びます。1 件、2.00〜4.00 秒の範囲と指示を確認し、**修正を依頼** を押します。未保存の編集は版として保存されます。
+
+[![依頼を確認 · 太陽 → 三日月 · 2–4 s](assets/review-ja.png)](assets/review-ja.png)
 
 **エージェントに依頼** → **修正を依頼** → **コピー**
+
+区間を選び、指示を書いて、チェックしたレイヤーを確認します。コピーした依頼文と `request.json` のパスを、プロジェクトフォルダーを読めるデスクトップ AI アプリに貼り付けて送信します。コピーだけでは送信されません。
 
 ## インストールと起動
 
@@ -114,10 +128,17 @@ https://github.com/JuneYaooo/capsule-cinema
 2. 左の **02 Open water** を選び、`シーン` の `小道具` と `動作` に下の例を入力します。
    - **P1** · 三日月と星
    - **M1** · 船の進路はそのままに、中央のカットだけ夜にしてください。
+
+   [![シーン · Open water · 2–4 s · 小道具 / 動作](assets/scene-ja.png)](assets/scene-ja.png)
+
 3. `映像・音声の差し替え` → `映像を置換` から同梱の `Night.mp4` を選び、`比較` で左右の帆船の位置が合っているか確認します。
 4. `版を保存` で指示を保存します。MP4 を作成するには `映像・音声の差し替え` → `全体を書き出して検査` を選びます。
 
-![原版と差し替え映像の比較画面。2〜4秒に小道具と動作の指示があります](assets/editor-ja.png)
+下の **マルチトラック** を押し、映像の上で **比較** を選びます。左が原版、右が差し替え版です。
+
+![左が原版、右が編集版です。6秒間のうち、2〜4秒だけを夜のシーンに差し替えました。](assets/sail.gif)
+
+*左が原版、右が編集版です。6秒間のうち、2〜4秒だけを夜のシーンに差し替えました。 サンプル ZIP 内の Night.mp4 を使えば、AI で動画を生成せずに試せます。*
 
 **サンプルの検査結果**　960 × 540 · 24 fps · [検査記録](assets/sample/check.json)
 

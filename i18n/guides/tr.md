@@ -4,6 +4,38 @@
 
 [English](en.md) · [한국어](ko.md) · [日本語](ja.md) · [简体中文](zh.md) · [Русский](ru.md) · [Español](es.md) · [Português](pt.md) · [Français](fr.md) · [Deutsch](de.md) · [Tiếng Việt](vi.md) · [বাংলা](bn.md) · **Türkçe**
 
+## Görsel kılavuz
+
+**[Örneği indir · ZIP](../assets/sample/Sail.zip)**
+
+### 1 · Open water · 2–4 s
+
+Örnek ZIP arşivini çıkarıp **Daylight** klasörünü uygulama penceresine bırakın. Birden fazla sonuç varsa `Sail.mp4` dosyasını seçip `Aç` düğmesine basın.
+
+Soldan **Open water** seçin. **Sahne** bölümünde 2–4 saniye aralığını kontrol edip nesneleri ve hareketi yazın.
+
+[![Sahne · Open water · 2–4 s · Aksesuar / Hareket](../assets/scene-tr.png)](../assets/scene-tr.png)
+
+### 2 · Göster
+
+Videonun altındaki **◎ Göster** aracını seçin ve güneşi daire içine alın. Daire hedefi gösterir, içini boyamanız gerekmez.
+
+**Değiştirilecek öğe** · Güneş　→　**Yeni öğe** · Hilal
+
+> Güneşi hilalle değiştir ve yıldızlar ekle. Teknenin rotasını koru.
+
+[![Göster · Güneş → Hilal · 2–4 s](../assets/sketch-tr.png)](../assets/sketch-tr.png)
+
+### 3 · İsteği incele
+
+Yalnızca göndereceğiniz katmanı işaretleyip **Aracı isteği** düğmesine basın. Talimatı ve 2–4 saniye aralığını kontrol edip **Düzenleme iste** seçin. Bekleyen değişiklikler sürüm olarak kaydedilir.
+
+[![İsteği incele · Güneş → Hilal · 2–4 s](../assets/review-tr.png)](../assets/review-tr.png)
+
+**Aracı isteği** → **Düzenleme iste** → **Kopyala**
+
+Aralığı seçin, talimatı yazın ve işaretli katmanları kontrol edin. Talebi ve `request.json` yolunu proje klasörünü okuyabilen masaüstü uygulamasına yapıştırıp gönderin. Yalnızca kopyalamak veri göndermez.
+
 ### 0.4.8 · Hızlı işlemler `⌘K / Ctrl+K`
 
 Ayarlar, oyuncular, gelişmiş yapım ve geçmiş için **☰** menüsünü açın. Soldan bir katman seçin, videonun altındaki araçlarla işaretleyin ve talimatı sağa yazın. Uygulamak veya iptal etmek için **•••** menüsünü açın.
@@ -163,9 +195,9 @@ En son `HANDOFF.md` dosyasını ajana verin. Her `exports/<version>/` talimatı,
 
 ## REA Video analizinden Capsule Cinema ile kurguya
 
-![11. planın yan yana karşılaştırması, REA analizi ve çok kanallı zaman çizelgesi](../assets/editor.png)
+[![rea-video-gui 0.4.8 · Özgün görüntü ve gece planının karşılaştırması ile 2–4 saniye arasındaki aksesuar ve hareket kanalları](../assets/editor-tr.png)](../assets/editor-tr.png)
 
-*v0.1* · Soldan bir plan seçip sağdaki REA analizini okuyun. Görüntüleri ortada karşılaştırın ve alttaki kanallarda değişiklik aralığını belirleyin.
+Altta **Çoklu iz**, videonun üzerinde **Karşılaştır** seçin. Solda orijinal, sağda yeni klip görünür.
 
 1. [REA Video](https://github.com/JuneYaooo/rea-video) ortamında `rea-video decompose ref.mp4 -o episode/package --lang en` komutunu çalıştırın. Analiz hazırsa `episode` klasörünü açıp REA Video’yu seçin. `VIDEO.md`, eşleşen kaynak video, `video/shots/` ve `breakdown.json` dosyalarını birlikte saklayın.
 2. Çizim tarzını, kadrajı ve kurgu ritmini koruyun. Tüm filmdeki karakter değişikliklerini `swaps` alanına girin. P1’de 20–29. saniyeler arasında krakeri şampuan köpüğüyle değiştirin. M1’de yavru köpeğin köpüğü uzattığını ve kuzunun kedinin başına masaj yaptığını yazın. K1’de duruşu kontrol edin.

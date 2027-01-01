@@ -2,13 +2,15 @@
 
 [English](../README.md) | [한국어](README_ko.md) | [简体中文](README_zh.md) | [Русский](README_ru.md) | [日本語](README_ja.md) | [Español](README_es.md) | [Português](README_pt.md) | [Français](README_fr.md) | [Deutsch](README_de.md) | **Tiếng Việt** | [বাংলা](README_bn.md) | [Türkçe](README_tr.md)
 
-**Làm lại video bằng gói AI bạn đang dùng.**
+**Giao diện đồ họa chuyên dụng cho [REA Video](https://github.com/JuneYaooo/rea-video) và [Capsule Cinema](https://github.com/JuneYaooo/capsule-cinema)**
 
-Đổi nhân vật hoặc hành động mà vẫn giữ nhịp dựng. Đánh dấu phần cần sửa và phần cần bảo vệ, so sánh các bản rồi chỉ ghép vùng bạn duyệt.
+[![rea-video-gui 0.4.8 · Bản gốc và cảnh đêm đặt cạnh nhau, bên dưới là các rãnh đạo cụ và hành động từ giây 2 đến giây 4](assets/editor-vi.png)](assets/editor-vi.png)
+
+Làm lại video bằng gói AI bạn đang dùng. Đây là dự án độc lập. Mở các cảnh do REA Video phân tích trên dòng thời gian, đánh dấu vùng cần sửa và vùng cần bảo vệ, rồi gửi yêu cầu đến Capsule Cinema qua tác nhân AI trên máy.
 
 [**v0.4.8**](https://github.com/foldablezombie/rea-video-gui/releases/tag/v0.4.8) · [macOS (Apple Silicon)](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.8/rea-video-gui-0.4.8-macos-arm64.zip) · [Windows x64](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.8/rea-video-gui-0.4.8-windows-x64.zip) · [Linux x64](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.8/rea-video-gui-0.4.8-linux-x64.tar.gz)
 
-[**So sánh các trình chỉnh sửa video bằng AI**](README_vi.md#compare) · [Vì sao nên dùng gói AI hiện tại?](README_vi.md#subscription)
+[**So sánh các trình chỉnh sửa video bằng AI**](README_vi.md#compare) · [Vì sao nên dùng gói AI hiện tại?](README_vi.md#subscription) · [Hướng dẫn bằng hình ảnh](README_vi.md#walkthrough)
 
 </div>
 
@@ -19,10 +21,6 @@ Hãy cài https://github.com/foldablezombie/rea-video-gui trên máy của tôi.
 ```
 
 <div align="center">
-
-![Bên trái là bản gốc, bên phải là bản dựng. Trong sáu giây thuyền lướt trên biển, chỉ đoạn từ giây 2 đến giây 4 chuyển sang ban đêm.](assets/sail.gif)
-
-*Bên trái là bản gốc, bên phải là bản dựng. Trong sáu giây thuyền lướt trên biển, chỉ đoạn từ giây 2 đến giây 4 chuyển sang ban đêm. Dùng tệp Night.mp4 trong gói ZIP để thử mà không cần tạo video bằng AI.*
 
 **[Tải ví dụ · ZIP](assets/sample/Sail.zip)**　·　[Xem thành phẩm · MP4](assets/sample/Sail-edit.mp4)　·　[Hướng dẫn](guides/vi.md)
 
@@ -40,17 +38,19 @@ Hãy cài https://github.com/foldablezombie/rea-video-gui trên máy của tôi.
 
 ## So sánh các trình chỉnh sửa video bằng AI
 
-| Sản phẩm | Kết nối AI | Tác vụ chính | Vẽ trên khung hình | Kiểm tra và áp dụng |
-| --- | --- | --- | --- | --- |
-| [**rea-video-gui**](../AGENTS.md) | Codex Desktop / Claude Code · Gửi yêu cầu cho tác nhân trên máy | Phân tích cảnh, đổi nhân vật và hành động | Đối tượng, hình dạng, mặt nạ sửa và bảo vệ | Kiểm tra khung hình chính rồi duyệt vùng đã loại trừ phần bảo vệ |
-| [Agentcut](https://github.com/deifos/Agentcut/blob/main/README.md) | Claude Code / Codex | Phân tích và dựng lại bằng Style Spy | Bút chì trên bản xem trước | So sánh bản tham chiếu và bản dựng cạnh nhau |
-| [Scarlet](https://github.com/Forward-Future/scarlet/blob/main/README.md) | Claude Code / Codex / Gemini | Dựng hội thoại, trích xuất phong cách (alpha) | Vẽ và khoanh trên khung hình hoặc đoạn | So sánh, giữ, sửa lại hoặc từ chối |
-| [CNEX Cut](https://www.cnexcut.com/assistant) | Claude Desktop / Claude Code (MCP) | Tìm lời thoại, xếp đoạn và thêm phụ đề | — | Xem ngay trên dòng thời gian và hoàn tác |
-| [Kadr](https://kadr.uk/en/) | Claude Code / Codex | Tự động viết kịch bản và dựng theo cấu hình kênh | — | Chỉnh dự án trước khi kết xuất |
-| [MakeMyClip](https://github.com/MakeMyClip/editor/blob/main/README.md) | Claude / Codex (MCP) | Dựng theo bản chép lời, cắt khoảng lặng, phụ đề | — | Chỉnh hoặc hoàn tác trong trình duyệt |
-| [ButterCut](https://buttercut.io/) | Claude | Phân loại tư liệu và dựng thô | — | Hoàn thiện trong Premiere, Final Cut hoặc Resolve |
+**Tích hợp trực tiếp** · Trình chỉnh sửa mở gói `VIDEO.md` của REA Video và dùng Capsule Cinema đã cài để kiểm tra `remake/jobs.json` mà không tạo video. Việc dùng chung tác nhân AI chưa đủ để xác nhận tích hợp.
 
-Tên sản phẩm dẫn đến tài liệu chính thức. Dấu gạch ngang nghĩa là nguồn chưa xác nhận tính năng. Ngày kiểm tra 2027-01-02.
+| Sản phẩm | REA Video | Capsule Cinema | Kết nối AI | Tác vụ chính | Vẽ trên khung hình | Kiểm tra và áp dụng |
+| --- | :---: | :---: | --- | --- | --- | --- |
+| [**rea-video-gui**](../AGENTS.md) | [✓ `VIDEO.md`](../app/projects.py) | [✓ `jobs.json`](../app/planning.py) | Codex Desktop / Claude Code · Gửi yêu cầu cho tác nhân trên máy | Phân tích cảnh, đổi nhân vật và hành động | Đối tượng, hình dạng, mặt nạ sửa và bảo vệ | Kiểm tra khung hình chính rồi duyệt vùng đã loại trừ phần bảo vệ |
+| [Agentcut](https://github.com/deifos/Agentcut/blob/main/README.md) | Chưa xác nhận | Chưa xác nhận | Claude Code / Codex | Phân tích và dựng lại bằng Style Spy | Bút chì trên bản xem trước | So sánh bản tham chiếu và bản dựng cạnh nhau |
+| [Scarlet](https://github.com/Forward-Future/scarlet/blob/main/README.md) | Chưa xác nhận | Chưa xác nhận | Claude Code / Codex / Gemini | Dựng hội thoại, trích xuất phong cách (alpha) | Vẽ và khoanh trên khung hình hoặc đoạn | So sánh, giữ, sửa lại hoặc từ chối |
+| [CNEX Cut](https://www.cnexcut.com/assistant) | Chưa xác nhận | Chưa xác nhận | Claude Desktop / Claude Code (MCP) | Tìm lời thoại, xếp đoạn và thêm phụ đề | — | Xem ngay trên dòng thời gian và hoàn tác |
+| [Kadr](https://kadr.uk/en/) | Chưa xác nhận | Chưa xác nhận | Claude Code / Codex | Tự động viết kịch bản và dựng theo cấu hình kênh | — | Chỉnh dự án trước khi kết xuất |
+| [MakeMyClip](https://github.com/MakeMyClip/editor/blob/main/README.md) | Chưa xác nhận | Chưa xác nhận | Claude / Codex (MCP) | Dựng theo bản chép lời, cắt khoảng lặng, phụ đề | — | Chỉnh hoặc hoàn tác trong trình duyệt |
+| [ButterCut](https://buttercut.io/) | Chưa xác nhận | Chưa xác nhận | Claude | Phân loại tư liệu và dựng thô | — | Hoàn thiện trong Premiere, Final Cut hoặc Resolve |
+
+Tên sản phẩm dẫn đến tài liệu chính thức. “Chưa xác nhận” hoặc dấu gạch ngang nghĩa là nguồn chưa xác nhận tính năng. Ngày kiểm tra 2027-01-02.
 
 <a id="subscription"></a>
 
@@ -72,13 +72,27 @@ Khi dùng hết hạn mức, biểu đồ ước tính mỗi đô la thuê bao t
 
 Mức thấp nhất là 5× với OpenCode Go Plus. Một số ước tính dùng giá của mô hình khác. Chi phí chỉnh sửa phụ thuộc vào mô hình và mức sử dụng.
 
+<a id="walkthrough"></a>
+
 ## Thử yêu cầu sau
 
-> Từ giây thứ 2 đến giây thứ 4, chỉ đổi bầu trời thành trời đêm. Giữ nguyên hướng đi của thuyền và bố cục. Cho tôi xem một khung hình chính trước khi tạo video.
+**[Tải ví dụ · ZIP](assets/sample/Sail.zip)** → `Daylight` → **Open water** · 2–4 s
 
-Chọn đoạn, nhập chỉ dẫn và kiểm tra các lớp đã đánh dấu. Dán yêu cầu cùng đường dẫn `request.json` vào ứng dụng AI trên máy có quyền đọc thư mục dự án rồi gửi. Thao tác sao chép không tự gửi dữ liệu.
+Nhấn **◎ Chỉ** bên dưới video rồi khoanh mặt trời. Vòng tròn chỉ đối tượng nên không cần tô kín.
+
+**Đối tượng gốc** · Mặt trời　→　**Thay bằng** · Trăng lưỡi liềm
+
+> Đổi mặt trời thành trăng lưỡi liềm và thêm sao. Giữ nguyên hướng đi của thuyền.
+
+[![Chỉ · Mặt trời → Trăng lưỡi liềm · 2–4 s](assets/sketch-vi.png)](assets/sketch-vi.png)
+
+Chỉ chọn lớp cần gửi và nhấn **Yêu cầu tác nhân**. Kiểm tra chỉ dẫn và đoạn 2–4 giây rồi nhấn **Chuẩn bị sửa**. Thay đổi chưa lưu sẽ được lưu thành phiên bản.
+
+[![Xem lại yêu cầu · Mặt trời → Trăng lưỡi liềm · 2–4 s](assets/review-vi.png)](assets/review-vi.png)
 
 **Yêu cầu tác nhân** → **Chuẩn bị sửa** → **Sao chép**
+
+Chọn đoạn, nhập chỉ dẫn và kiểm tra các lớp đã đánh dấu. Dán yêu cầu cùng đường dẫn `request.json` vào ứng dụng AI trên máy có quyền đọc thư mục dự án rồi gửi. Thao tác sao chép không tự gửi dữ liệu.
 
 ## Cài đặt và khởi chạy
 
@@ -114,10 +128,17 @@ Tải gói phù hợp với hệ điều hành từ [GitHub Releases](https://gi
 2. Chọn **02 Open water** bên trái. Trong thẻ `Cảnh`, điền `Đạo cụ` và `Hành động` theo mẫu dưới đây.
    - **P1** · Trăng lưỡi liềm và sao
    - **M1** · Giữ hướng đi của thuyền. Chỉ chuyển cảnh giữa sang ban đêm.
+
+   [![Cảnh · Open water · 2–4 s · Đạo cụ / Hành động](assets/scene-vi.png)](assets/scene-vi.png)
+
 3. Vào `Thay hình/âm thanh` → `Thay video` và chọn `Night.mp4` trong gói mẫu. Dùng `So sánh` để kiểm tra vị trí thuyền ở hai bên.
 4. Nhấn `Lưu phiên bản` để lưu chỉ dẫn. Để tạo MP4, chọn `Thay hình/âm thanh` → `Kết xuất và kiểm tra`.
 
-![Bản gốc và cảnh đêm đặt cạnh nhau, bên dưới là các rãnh đạo cụ và hành động từ giây 2 đến giây 4](assets/editor-vi.png)
+Nhấn **Đa rãnh** bên dưới và chọn **So sánh** phía trên video. Bản gốc ở bên trái, đoạn thay thế ở bên phải.
+
+![Bên trái là bản gốc, bên phải là bản dựng. Trong sáu giây thuyền lướt trên biển, chỉ đoạn từ giây 2 đến giây 4 chuyển sang ban đêm.](assets/sail.gif)
+
+*Bên trái là bản gốc, bên phải là bản dựng. Trong sáu giây thuyền lướt trên biển, chỉ đoạn từ giây 2 đến giây 4 chuyển sang ban đêm. Dùng tệp Night.mp4 trong gói ZIP để thử mà không cần tạo video bằng AI.*
 
 **Kiểm tra bản mẫu**　960 × 540 · 24 fps · [Báo cáo kiểm tra](assets/sample/check.json)
 

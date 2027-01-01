@@ -2,13 +2,15 @@
 
 [English](../README.md) | [한국어](README_ko.md) | [简体中文](README_zh.md) | [Русский](README_ru.md) | [日本語](README_ja.md) | [Español](README_es.md) | [Português](README_pt.md) | [Français](README_fr.md) | **Deutsch** | [Tiếng Việt](README_vi.md) | [বাংলা](README_bn.md) | [Türkçe](README_tr.md)
 
-**Gestalte Videos mit deinem bestehenden KI-Abo neu.**
+**Eine eigene grafische Oberfläche für [REA Video](https://github.com/JuneYaooo/rea-video) und [Capsule Cinema](https://github.com/JuneYaooo/capsule-cinema)**
 
-Ändere Figuren oder Bewegungen und behalte den Schnittrhythmus bei. Markiere, was sich ändern darf und was geschützt bleibt. Vergleiche die Varianten und übernimm nur den freigegebenen Bereich.
+[![rea-video-gui 0.4.8 · Original und Nachtszene über den Spuren für Requisiten und Handlung von Sekunde 2 bis 4](assets/editor-de.png)](assets/editor-de.png)
+
+Gestalte Videos mit deinem bestehenden KI-Abo neu. Dieser unabhängig entwickelte Editor zeigt die von REA Video erkannten Einstellungen auf der Zeitleiste. Markiere Änderungen und Schutzbereiche und übergib den Auftrag über deinen KI-Desktop-Agenten an Capsule Cinema.
 
 [**v0.4.8**](https://github.com/foldablezombie/rea-video-gui/releases/tag/v0.4.8) · [macOS (Apple Silicon)](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.8/rea-video-gui-0.4.8-macos-arm64.zip) · [Windows x64](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.8/rea-video-gui-0.4.8-windows-x64.zip) · [Linux x64](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.8/rea-video-gui-0.4.8-linux-x64.tar.gz)
 
-[**KI-Videoeditoren im Vergleich**](README_de.md#compare) · [Warum dein bestehendes KI-Abo nutzen?](README_de.md#subscription)
+[**KI-Videoeditoren im Vergleich**](README_de.md#compare) · [Warum dein bestehendes KI-Abo nutzen?](README_de.md#subscription) · [Anleitung in Bildern](README_de.md#walkthrough)
 
 </div>
 
@@ -19,10 +21,6 @@ Installiere https://github.com/foldablezombie/rea-video-gui auf meinem Rechner.
 ```
 
 <div align="center">
-
-![Links das Original, rechts der Schnitt. Von den sechs Sekunden auf See sind nur die Sekunden 2 bis 4 bei Nacht zu sehen.](assets/sail.gif)
-
-*Links das Original, rechts der Schnitt. Von den sechs Sekunden auf See sind nur die Sekunden 2 bis 4 bei Nacht zu sehen. Mit Night.mp4 aus der ZIP-Datei kannst du den Schnitt ohne KI-Generierung ausprobieren.*
 
 **[Beispiel herunterladen · ZIP](assets/sample/Sail.zip)**　·　[Ergebnis ansehen · MP4](assets/sample/Sail-edit.mp4)　·　[Handbuch](guides/de.md)
 
@@ -40,17 +38,19 @@ Installiere https://github.com/foldablezombie/rea-video-gui auf meinem Rechner.
 
 ## KI-Videoeditoren im Vergleich
 
-| Produkt | KI-Anbindung | Schwerpunkt | Zeichnen im Bild | Prüfen und übernehmen |
-| --- | --- | --- | --- | --- |
-| [**rea-video-gui**](../AGENTS.md) | Codex Desktop / Claude Code · Auftrag an Desktop-Agenten | Einstellungen analysieren, Figuren und Aktionen ändern | Ziel, Form, Bearbeitungs- und Schutzmasken | Schlüsselbild prüfen und Bereich außerhalb der Schutzmaske freigeben |
-| [Agentcut](https://github.com/deifos/Agentcut/blob/main/README.md) | Claude Code / Codex | Analyse und Nachbau mit Style Spy | Stift in der Vorschau | Referenz und Schnitt nebeneinander vergleichen |
-| [Scarlet](https://github.com/Forward-Future/scarlet/blob/main/README.md) | Claude Code / Codex / Gemini | Dialogschnitt und Stilextraktion (Alpha) | Zeichnen und Einrahmen in Bild oder Zeitraum | Vergleichen, behalten, überarbeiten oder ablehnen |
-| [CNEX Cut](https://www.cnexcut.com/assistant) | Claude Desktop / Claude Code (MCP) | Dialogsuche, Clipanordnung und Untertitel | — | Änderungen live sehen und rückgängig machen |
-| [Kadr](https://kadr.uk/en/) | Claude Code / Codex | Skripte und Schnitt pro Kanal automatisieren | — | Projekt vor dem Rendern anpassen |
-| [MakeMyClip](https://github.com/MakeMyClip/editor/blob/main/README.md) | Claude / Codex (MCP) | Transkriptschnitt, Pausen und Untertitel | — | Im Browser anpassen oder rückgängig machen |
-| [ButterCut](https://buttercut.io/) | Claude | Material sichten und Rohschnitt erstellen | — | In Premiere, Final Cut oder Resolve fertigstellen |
+**Direkte Integration** · Der Editor öffnet das `VIDEO.md`-Paket von REA Video und prüft `remake/jobs.json` mit dem lokal installierten Capsule Cinema, ohne Videos zu erzeugen. Die Unterstützung desselben KI-Agenten allein belegt keine Integration.
 
-Die Produktnamen führen zu den offiziellen Quellen. Ein Strich bedeutet, dass die Quelle die Funktion nicht bestätigt. Stand 2027-01-02.
+| Produkt | REA Video | Capsule Cinema | KI-Anbindung | Schwerpunkt | Zeichnen im Bild | Prüfen und übernehmen |
+| --- | :---: | :---: | --- | --- | --- | --- |
+| [**rea-video-gui**](../AGENTS.md) | [✓ `VIDEO.md`](../app/projects.py) | [✓ `jobs.json`](../app/planning.py) | Codex Desktop / Claude Code · Auftrag an Desktop-Agenten | Einstellungen analysieren, Figuren und Aktionen ändern | Ziel, Form, Bearbeitungs- und Schutzmasken | Schlüsselbild prüfen und Bereich außerhalb der Schutzmaske freigeben |
+| [Agentcut](https://github.com/deifos/Agentcut/blob/main/README.md) | Unbestätigt | Unbestätigt | Claude Code / Codex | Analyse und Nachbau mit Style Spy | Stift in der Vorschau | Referenz und Schnitt nebeneinander vergleichen |
+| [Scarlet](https://github.com/Forward-Future/scarlet/blob/main/README.md) | Unbestätigt | Unbestätigt | Claude Code / Codex / Gemini | Dialogschnitt und Stilextraktion (Alpha) | Zeichnen und Einrahmen in Bild oder Zeitraum | Vergleichen, behalten, überarbeiten oder ablehnen |
+| [CNEX Cut](https://www.cnexcut.com/assistant) | Unbestätigt | Unbestätigt | Claude Desktop / Claude Code (MCP) | Dialogsuche, Clipanordnung und Untertitel | — | Änderungen live sehen und rückgängig machen |
+| [Kadr](https://kadr.uk/en/) | Unbestätigt | Unbestätigt | Claude Code / Codex | Skripte und Schnitt pro Kanal automatisieren | — | Projekt vor dem Rendern anpassen |
+| [MakeMyClip](https://github.com/MakeMyClip/editor/blob/main/README.md) | Unbestätigt | Unbestätigt | Claude / Codex (MCP) | Transkriptschnitt, Pausen und Untertitel | — | Im Browser anpassen oder rückgängig machen |
+| [ButterCut](https://buttercut.io/) | Unbestätigt | Unbestätigt | Claude | Material sichten und Rohschnitt erstellen | — | In Premiere, Final Cut oder Resolve fertigstellen |
+
+Die Produktnamen führen zu den offiziellen Quellen. „Unbestätigt“ oder ein Strich bedeutet, dass die Quelle die Funktion nicht bestätigt. Stand 2027-01-02.
 
 <a id="subscription"></a>
 
@@ -72,13 +72,27 @@ Bei voller Nutzung entspricht ein Dollar Abogebühr laut Grafik 10 Dollar API-Nu
 
 Der niedrigste Wert liegt bei 5× für OpenCode Go Plus. Einige Schätzungen verwenden die Preise anderer Modelle. Die tatsächlichen Schnittkosten hängen vom Modell und der Nutzung ab.
 
+<a id="walkthrough"></a>
+
 ## Probier diese Anweisung aus
 
-> Ändere zwischen Sekunde 2 und 4 nur den Himmel zu einem Nachthimmel. Behalte den Kurs des Boots und den Bildausschnitt bei. Zeige mir vor der Videoerzeugung ein Schlüsselbild.
+**[Beispiel herunterladen · ZIP](assets/sample/Sail.zip)** → `Daylight` → **Open water** · 2–4 s
 
-Wähle den Abschnitt, beschreibe die Änderung und prüfe die angekreuzten Ebenen. Füge den Auftrag und den Pfad zu `request.json` in eine Desktop-KI mit Zugriff auf den Projektordner ein und sende die Nachricht. Beim Kopieren allein wird nichts gesendet.
+Klicke unter dem Video auf **◎ Zeigen** und kreise die Sonne ein. Der Kreis markiert das Ziel und muss nicht ausgemalt werden.
+
+**Ersetzen von** · Sonne　→　**Ersetzen durch** · Mondsichel
+
+> Ersetze die Sonne durch eine Mondsichel und füge Sterne hinzu. Das Boot soll auf Kurs bleiben.
+
+[![Zeigen · Sonne → Mondsichel · 2–4 s](assets/sketch-de.png)](assets/sketch-de.png)
+
+Markiere nur die gewünschte Ebene und wähle **Agentenanfrage**. Prüfe den Auftrag und die Zeitspanne von 2,00 bis 4,00 s. Klicke auf **Änderungen anfordern**. Offene Änderungen werden als Version gespeichert.
+
+[![Anfrage prüfen · Sonne → Mondsichel · 2–4 s](assets/review-de.png)](assets/review-de.png)
 
 **Agentenanfrage** → **Änderungen anfordern** → **Kopieren**
+
+Wähle den Abschnitt, beschreibe die Änderung und prüfe die angekreuzten Ebenen. Füge den Auftrag und den Pfad zu `request.json` in eine Desktop-KI mit Zugriff auf den Projektordner ein und sende die Nachricht. Beim Kopieren allein wird nichts gesendet.
 
 ## Installation und Start
 
@@ -114,10 +128,17 @@ Lade das Archiv für dein System von [GitHub Releases](https://github.com/foldab
 2. Wähle links **02 Open water**. Fülle unter `Szene` die Felder `Requisiten` und `Aktion` wie unten gezeigt aus.
    - **P1** · Mondsichel und Sterne
    - **M1** · Halte das Boot auf Kurs. Nur die zweite Einstellung spielt bei Nacht.
+
+   [![Szene · Open water · 2–4 s · Requisiten / Aktion](assets/scene-de.png)](assets/scene-de.png)
+
 3. Wähle unter `Bild/Ton ersetzen` → `Video ersetzen` die Datei `Night.mp4` aus dem Paket. Prüfe mit `Vergleich`, ob das Boot in beiden Ansichten an derselben Stelle ist.
 4. Speichere die Anweisungen mit `Version speichern`. Für eine MP4-Datei wähle `Bild/Ton ersetzen` → `Rendern und prüfen`.
 
-![Original und Nachtszene über den Spuren für Requisiten und Handlung von Sekunde 2 bis 4](assets/editor-de.png)
+Klicke unten auf **Mehrspur** und wähle über dem Video **Vergleich**. Links steht das Original, rechts der Ersatz.
+
+![Links das Original, rechts der Schnitt. Von den sechs Sekunden auf See sind nur die Sekunden 2 bis 4 bei Nacht zu sehen.](assets/sail.gif)
+
+*Links das Original, rechts der Schnitt. Von den sechs Sekunden auf See sind nur die Sekunden 2 bis 4 bei Nacht zu sehen. Mit Night.mp4 aus der ZIP-Datei kannst du den Schnitt ohne KI-Generierung ausprobieren.*
 
 **Prüfung des Beispiels**　960 × 540 · 24 fps · [Prüfbericht](assets/sample/check.json)
 

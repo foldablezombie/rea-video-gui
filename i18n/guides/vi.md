@@ -4,6 +4,38 @@
 
 [English](en.md) · [한국어](ko.md) · [日本語](ja.md) · [简体中文](zh.md) · [Русский](ru.md) · [Español](es.md) · [Português](pt.md) · [Français](fr.md) · [Deutsch](de.md) · **Tiếng Việt** · [বাংলা](bn.md) · [Türkçe](tr.md)
 
+## Hướng dẫn bằng hình ảnh
+
+**[Tải ví dụ · ZIP](../assets/sample/Sail.zip)**
+
+### 1 · Open water · 2–4 s
+
+Giải nén tệp ZIP mẫu rồi thả thư mục **Daylight** vào cửa sổ ứng dụng. Nếu có nhiều kết quả, chọn `Sail.mp4` rồi nhấn `Mở`.
+
+Chọn **Open water** ở bên trái. Trong **Cảnh**, kiểm tra đoạn từ giây 2 đến giây 4 rồi nhập đạo cụ và hành động.
+
+[![Cảnh · Open water · 2–4 s · Đạo cụ / Hành động](../assets/scene-vi.png)](../assets/scene-vi.png)
+
+### 2 · Chỉ
+
+Nhấn **◎ Chỉ** bên dưới video rồi khoanh mặt trời. Vòng tròn chỉ đối tượng nên không cần tô kín.
+
+**Đối tượng gốc** · Mặt trời　→　**Thay bằng** · Trăng lưỡi liềm
+
+> Đổi mặt trời thành trăng lưỡi liềm và thêm sao. Giữ nguyên hướng đi của thuyền.
+
+[![Chỉ · Mặt trời → Trăng lưỡi liềm · 2–4 s](../assets/sketch-vi.png)](../assets/sketch-vi.png)
+
+### 3 · Xem lại yêu cầu
+
+Chỉ chọn lớp cần gửi và nhấn **Yêu cầu tác nhân**. Kiểm tra chỉ dẫn và đoạn 2–4 giây rồi nhấn **Chuẩn bị sửa**. Thay đổi chưa lưu sẽ được lưu thành phiên bản.
+
+[![Xem lại yêu cầu · Mặt trời → Trăng lưỡi liềm · 2–4 s](../assets/review-vi.png)](../assets/review-vi.png)
+
+**Yêu cầu tác nhân** → **Chuẩn bị sửa** → **Sao chép**
+
+Chọn đoạn, nhập chỉ dẫn và kiểm tra các lớp đã đánh dấu. Dán yêu cầu cùng đường dẫn `request.json` vào ứng dụng AI trên máy có quyền đọc thư mục dự án rồi gửi. Thao tác sao chép không tự gửi dữ liệu.
+
 ### 0.4.8 · Thao tác nhanh `⌘K / Ctrl+K`
 
 Mở **☰** để xem cài đặt, phân vai, sản xuất nâng cao và lịch sử. Chọn lớp bên trái, đánh dấu bằng công cụ dưới video và nhập chỉ dẫn bên phải. Mở **•••** để áp dụng hoặc hủy chỉnh sửa.
@@ -163,9 +195,9 @@ Mở bản cũ hoặc nhập JSON qua `Lịch sử`. Lưu tạo bản mới. N�
 
 ## Từ phân tích bằng REA Video đến dựng phim với Capsule Cinema
 
-![Cảnh 11 trong chế độ so sánh, bảng phân tích REA và dòng thời gian nhiều lớp](../assets/editor.png)
+[![rea-video-gui 0.4.8 · Bản gốc và cảnh đêm đặt cạnh nhau, bên dưới là các rãnh đạo cụ và hành động từ giây 2 đến giây 4](../assets/editor-vi.png)](../assets/editor-vi.png)
 
-*v0.1* · Chọn cảnh ở bên trái để đọc phân tích REA bên phải. So sánh hình ảnh ở giữa và đặt khoảng thời gian trên các rãnh bên dưới.
+Nhấn **Đa rãnh** bên dưới và chọn **So sánh** phía trên video. Bản gốc ở bên trái, đoạn thay thế ở bên phải.
 
 1. Trong môi trường [REA Video](https://github.com/JuneYaooo/rea-video), chạy `rea-video decompose ref.mp4 -o episode/package --lang en`. Nếu đã có bản phân tích, mở `episode` và chọn REA Video. Giữ `VIDEO.md`, video gốc tương ứng, `video/shots/` và `breakdown.json` cùng nhau.
 2. Giữ nét vẽ, bố cục và nhịp dựng. Dùng `swaps` cho nhân vật thay trên toàn phim. Từ giây 20 đến 29, thay bánh quy bằng bọt dầu gội trên P1. Trên M1, ghi cảnh chó con đưa bọt để cừu xoa nhẹ đầu mèo. Kiểm tra tư thế trên K1.

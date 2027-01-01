@@ -2,13 +2,15 @@
 
 [English](../README.md) | [한국어](README_ko.md) | [简体中文](README_zh.md) | [Русский](README_ru.md) | [日本語](README_ja.md) | [Español](README_es.md) | [Português](README_pt.md) | **Français** | [Deutsch](README_de.md) | [Tiếng Việt](README_vi.md) | [বাংলা](README_bn.md) | [Türkçe](README_tr.md)
 
-**Recréez une vidéo avec votre abonnement IA actuel.**
+**Une interface graphique dédiée à [REA Video](https://github.com/JuneYaooo/rea-video) et [Capsule Cinema](https://github.com/JuneYaooo/capsule-cinema)**
 
-Changez un personnage ou un geste en gardant le rythme du montage. Dessinez les zones à modifier et à protéger, comparez les prises et intégrez uniquement la zone approuvée.
+[![rea-video-gui 0.4.8 · Comparaison du plan original et du plan de nuit au-dessus des pistes accessoires et action entre 2 et 4 secondes](assets/editor-fr.png)](assets/editor-fr.png)
+
+Recréez une vidéo avec votre abonnement IA actuel. Cet éditeur indépendant ouvre le découpage de REA Video sur la timeline. Marquez les zones à modifier et à protéger, puis transmettez vos consignes à Capsule Cinema par votre agent IA de bureau.
 
 [**v0.4.8**](https://github.com/foldablezombie/rea-video-gui/releases/tag/v0.4.8) · [macOS (Apple Silicon)](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.8/rea-video-gui-0.4.8-macos-arm64.zip) · [Windows x64](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.8/rea-video-gui-0.4.8-windows-x64.zip) · [Linux x64](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.8/rea-video-gui-0.4.8-linux-x64.tar.gz)
 
-[**Comparatif des éditeurs vidéo IA**](README_fr.md#compare) · [Pourquoi utiliser votre abonnement actuel ?](README_fr.md#subscription)
+[**Comparatif des éditeurs vidéo IA**](README_fr.md#compare) · [Pourquoi utiliser votre abonnement actuel ?](README_fr.md#subscription) · [Guide en images](README_fr.md#walkthrough)
 
 </div>
 
@@ -19,10 +21,6 @@ Installe https://github.com/foldablezombie/rea-video-gui sur mon ordinateur.
 ```
 
 <div align="center">
-
-![À gauche, la vidéo d’origine. À droite, le montage. Sur les six secondes de navigation, seule la séquence de 2 à 4 secondes passe en nuit.](assets/sail.gif)
-
-*À gauche, la vidéo d’origine. À droite, le montage. Sur les six secondes de navigation, seule la séquence de 2 à 4 secondes passe en nuit. Le fichier Night.mp4 fourni dans le ZIP permet de tester le montage sans générer de vidéo par IA.*
 
 **[Télécharger l’exemple · ZIP](assets/sample/Sail.zip)**　·　[Voir le résultat · MP4](assets/sample/Sail-edit.mp4)　·　[Guide pratique](guides/fr.md)
 
@@ -40,17 +38,19 @@ Installe https://github.com/foldablezombie/rea-video-gui sur mon ordinateur.
 
 ## Comparatif des éditeurs vidéo IA
 
-| Produit | Connexion IA | Usage principal | Dessin sur l’image | Contrôle et application |
-| --- | --- | --- | --- | --- |
-| [**rea-video-gui**](../AGENTS.md) | Codex Desktop / Claude Code · Demande à un agent de bureau | Analyse des plans, changement de personnages ou de gestes | Cible, forme, masques de retouche et de protection | Vérifier l’image clé et approuver la zone hors protections |
-| [Agentcut](https://github.com/deifos/Agentcut/blob/main/README.md) | Claude Code / Codex | Analyse et reconstruction avec Style Spy | Crayon sur l’aperçu | Comparer les images de référence au montage |
-| [Scarlet](https://github.com/Forward-Future/scarlet/blob/main/README.md) | Claude Code / Codex / Gemini | Montage de dialogues, extraction de style (alpha) | Dessins et cadres sur une image ou une plage | Comparer puis garder, réviser ou rejeter |
-| [CNEX Cut](https://www.cnexcut.com/assistant) | Claude Desktop / Claude Code (MCP) | Recherche de dialogues, montage et sous-titres | — | Voir les changements en direct et les annuler |
-| [Kadr](https://kadr.uk/en/) | Claude Code / Codex | Scripts et montage automatisés par chaîne | — | Modifier le projet avant le rendu |
-| [MakeMyClip](https://github.com/MakeMyClip/editor/blob/main/README.md) | Claude / Codex (MCP) | Montage par transcription, silences et sous-titres | — | Modifier et annuler dans le navigateur |
-| [ButterCut](https://buttercut.io/) | Claude | Dérushage et premier montage | — | Finaliser dans Premiere, Final Cut ou Resolve |
+**Intégration directe** · L’éditeur ouvre le dossier `VIDEO.md` de REA Video et lance la version installée de Capsule Cinema pour vérifier `remake/jobs.json` sans générer de vidéo. La compatibilité avec le même agent IA ne suffit pas à confirmer une intégration.
 
-Les noms ouvrent les sources officielles. Un tiret indique une fonction sans confirmation dans la source citée. Vérification du 2027-01-02.
+| Produit | REA Video | Capsule Cinema | Connexion IA | Usage principal | Dessin sur l’image | Contrôle et application |
+| --- | :---: | :---: | --- | --- | --- | --- |
+| [**rea-video-gui**](../AGENTS.md) | [✓ `VIDEO.md`](../app/projects.py) | [✓ `jobs.json`](../app/planning.py) | Codex Desktop / Claude Code · Demande à un agent de bureau | Analyse des plans, changement de personnages ou de gestes | Cible, forme, masques de retouche et de protection | Vérifier l’image clé et approuver la zone hors protections |
+| [Agentcut](https://github.com/deifos/Agentcut/blob/main/README.md) | Non vérifiée | Non vérifiée | Claude Code / Codex | Analyse et reconstruction avec Style Spy | Crayon sur l’aperçu | Comparer les images de référence au montage |
+| [Scarlet](https://github.com/Forward-Future/scarlet/blob/main/README.md) | Non vérifiée | Non vérifiée | Claude Code / Codex / Gemini | Montage de dialogues, extraction de style (alpha) | Dessins et cadres sur une image ou une plage | Comparer puis garder, réviser ou rejeter |
+| [CNEX Cut](https://www.cnexcut.com/assistant) | Non vérifiée | Non vérifiée | Claude Desktop / Claude Code (MCP) | Recherche de dialogues, montage et sous-titres | — | Voir les changements en direct et les annuler |
+| [Kadr](https://kadr.uk/en/) | Non vérifiée | Non vérifiée | Claude Code / Codex | Scripts et montage automatisés par chaîne | — | Modifier le projet avant le rendu |
+| [MakeMyClip](https://github.com/MakeMyClip/editor/blob/main/README.md) | Non vérifiée | Non vérifiée | Claude / Codex (MCP) | Montage par transcription, silences et sous-titres | — | Modifier et annuler dans le navigateur |
+| [ButterCut](https://buttercut.io/) | Non vérifiée | Non vérifiée | Claude | Dérushage et premier montage | — | Finaliser dans Premiere, Final Cut ou Resolve |
+
+Les noms ouvrent les sources officielles. « Non vérifiée » ou un tiret indique une fonction sans confirmation dans la source citée. Vérification du 2027-01-02.
 
 <a id="subscription"></a>
 
@@ -72,13 +72,27 @@ Le montage et la comparaison en local ne nécessitent aucun compte. Les limites 
 
 Le minimum est de 5× pour OpenCode Go Plus. Certains calculs reprennent les tarifs d’autres modèles. Le coût de montage dépend du modèle et de votre usage.
 
+<a id="walkthrough"></a>
+
 ## Essayez cette consigne
 
-> Entre 2 et 4 secondes, remplace uniquement le ciel par un ciel nocturne. Garde le cap du bateau et le cadrage. Montre-moi une image clé avant de générer la vidéo.
+**[Télécharger l’exemple · ZIP](assets/sample/Sail.zip)** → `Daylight` → **Open water** · 2–4 s
 
-Sélectionnez le passage, écrivez votre consigne et vérifiez les calques cochés. Collez la demande et le chemin de `request.json` dans un assistant de bureau qui peut lire le dossier du projet, puis envoyez le message. La copie seule ne transmet rien.
+Sous la vidéo, cliquez sur **◎ Cibler** et entourez le soleil. Ce cercle désigne la cible, inutile de le remplir.
+
+**Élément à remplacer** · Soleil　→　**Remplacer par** · Croissant de lune
+
+> Remplace le soleil par un croissant de lune et ajoute des étoiles. Garde le cap du voilier.
+
+[![Cibler · Soleil → Croissant de lune · 2–4 s](assets/sketch-fr.png)](assets/sketch-fr.png)
+
+Cochez le seul calque à transmettre et cliquez sur **Requête à l’agent**. Vérifiez la consigne et la plage de 2 à 4 s, puis choisissez **Préparer les retouches**. Les modifications en attente sont enregistrées dans une version.
+
+[![Vérifier la demande · Soleil → Croissant de lune · 2–4 s](assets/review-fr.png)](assets/review-fr.png)
 
 **Requête à l’agent** → **Préparer les retouches** → **Copier**
+
+Sélectionnez le passage, écrivez votre consigne et vérifiez les calques cochés. Collez la demande et le chemin de `request.json` dans un assistant de bureau qui peut lire le dossier du projet, puis envoyez le message. La copie seule ne transmet rien.
 
 ## Installation et lancement
 
@@ -114,10 +128,17 @@ Téléchargez l’archive de votre système sur [GitHub Releases](https://github
 2. À gauche, choisissez **02 Open water**. Dans `Scène`, remplissez `Accessoires` et `Action` comme ci-dessous.
    - **P1** · Croissant de lune et étoiles
    - **M1** · Garde le cap du voilier. Seul le deuxième plan passe en nuit.
+
+   [![Scène · Open water · 2–4 s · Accessoires / Action](assets/scene-fr.png)](assets/scene-fr.png)
+
 3. Dans `Remplacer vidéo/audio` → `Remplacer la vidéo`, choisissez `Night.mp4` fourni dans le ZIP. Utilisez `Comparer` pour vérifier que le voilier est au même endroit dans les deux vues.
 4. Cliquez sur `Enregistrer la version` pour enregistrer les consignes. Pour créer le MP4, choisissez `Remplacer vidéo/audio` → `Calculer et vérifier`.
 
-![Comparaison du plan original et du plan de nuit au-dessus des pistes accessoires et action entre 2 et 4 secondes](assets/editor-fr.png)
+Choisissez **Multipiste** en bas et **Comparer** au-dessus de la vidéo. La source est à gauche, le nouveau clip à droite.
+
+![À gauche, la vidéo d’origine. À droite, le montage. Sur les six secondes de navigation, seule la séquence de 2 à 4 secondes passe en nuit.](assets/sail.gif)
+
+*À gauche, la vidéo d’origine. À droite, le montage. Sur les six secondes de navigation, seule la séquence de 2 à 4 secondes passe en nuit. Le fichier Night.mp4 fourni dans le ZIP permet de tester le montage sans générer de vidéo par IA.*
 
 **Contrôle de l’exemple**　960 × 540 · 24 fps · [Rapport de contrôle](assets/sample/check.json)
 
