@@ -2,14 +2,17 @@
 
 [English](../README.md) | [한국어](README_ko.md) | [简体中文](README_zh.md) | [Русский](README_ru.md) | [日本語](README_ja.md) | **Español** | [Português](README_pt.md) | [Français](README_fr.md) | [Deutsch](README_de.md) | [Tiếng Việt](README_vi.md) | [বাংলা](README_bn.md) | [Türkçe](README_tr.md)
 
-## Cambia lo que quieras. Conserva lo que te gusta.
+## La IA mejora. Tú sigues al mando.
 
-Dibuja sobre el vídeo para marcar qué cambiar y qué proteger. Compara las versiones y aplica solo la parte que apruebes.
+Dale a la espuma del robot los colores del arcoíris y conserva su sonrisa. Dibuja sobre el vídeo lo que cuesta explicar con palabras.
 
-**Tu suscripción de IA puede ahorrarte mucho frente a una API de pago por uso.**<br>
-Puedes repetir el análisis de una toma y pedir cambios en tu aplicación de IA de escritorio sin cargos adicionales de API dentro de los límites de tu plan. Generar vídeo puede tener un coste aparte.
+| [Aprovecha tu suscripción de IA](README_es.md#subscription) | [Aprovecha los avances de tu IA](README_es.md#clients) | [Dirige cada fotograma](README_es.md#walkthrough) |
+| :--- | :--- | :--- |
+| Analiza planos y pide cambios sin contratar otra suscripción para el editor. Dentro de la cuota de tu plan de IA no hay cargos adicionales de API. | Cuando Codex o Claude Code incorpore un modelo o una herramienta, pruébalo en la misma toma con las instrucciones y máscaras guardadas. | Elige el intervalo y dibuja qué cambiar y qué proteger. Compara las versiones en paralelo y aplica solo la zona que apruebes. |
 
-[**▶ Ver la animación de 20 s (inglés)**](assets/approve-en.mp4) · [Probar el ejemplo](assets/sample/Sail.zip) · [Comparar costes de suscripción y API](README_es.md#subscription)
+<sub>Generar vídeo puede tener un coste aparte.</sub>
+
+[**▶ Ver la animación de 20 s (inglés)**](assets/approve-en.mp4) · [Probar el ejemplo](assets/sample/Sail.zip) · [Comparar costes mensuales de edición](README_es.md#subscription)
 
 [**v0.4.10**](https://github.com/foldablezombie/rea-video-gui/releases/tag/v0.4.10) · [macOS (Apple Silicon)](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.10/rea-video-gui-0.4.10-macos-arm64.zip) · [Windows x64](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.10/rea-video-gui-0.4.10-windows-x64.zip) · [Linux x64](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.10/rea-video-gui-0.4.10-linux-x64.tar.gz)
 
@@ -19,7 +22,7 @@ Puedes repetir el análisis de una toma y pedir cambios en tu aplicación de IA 
 
 Recrea un vídeo con la suscripción de IA que ya tienes. Este editor independiente abre el desglose de REA Video en la línea de tiempo. Marca qué cambiar y qué proteger y envía las instrucciones a Capsule Cinema a través de tu agente de IA de escritorio.
 
-[**Comparativa de editores de vídeo con IA**](README_es.md#compare) · [¿Por qué aprovechar tu suscripción?](README_es.md#subscription) · [Guía visual](README_es.md#walkthrough)
+[¿Por qué aprovechar tu suscripción?](README_es.md#subscription) · [Guía visual](README_es.md#walkthrough)
 
 </div>
 
@@ -43,29 +46,17 @@ Instala https://github.com/foldablezombie/rea-video-gui en mi equipo. Instala ta
 
 > La aprobación normal sustituye el fotograma completo en todo el tramo. Para cambios parciales, comprueba la zona protegida y los fotogramas de anclaje antes de aprobar el área.
 
-<a id="compare"></a>
-
-## Comparativa de editores de vídeo con IA
-
-**Integración directa** · El editor abre el paquete `VIDEO.md` de REA Video y usa la instalación local de Capsule Cinema para comprobar `remake/jobs.json` sin generar vídeo. Compartir un agente de IA no basta para acreditar la integración.
-
-| Producto | REA Video | Capsule Cinema | Conexión con IA | Uso principal | Dibujo sobre la imagen | Revisión y aplicación |
-| --- | :---: | :---: | --- | --- | --- | --- |
-| [**rea-video-gui**](../AGENTS.md) | [✓ `VIDEO.md`](../app/projects.py) | [✓ `jobs.json`](../app/planning.py) | Codex Desktop / Claude Code · Solicitud a un agente de escritorio | Análisis de planos, cambios de reparto y acciones | Objetivo, forma y máscaras de edición y protección | Revisar el fotograma clave y aprobar la zona sin las partes protegidas |
-| [Agentcut](https://github.com/deifos/Agentcut/blob/main/README.md) | Sin confirmar | Sin confirmar | Claude Code / Codex | Análisis y reconstrucción con Style Spy | Lápiz en la vista previa | Comparar la referencia y el montaje en paralelo |
-| [Scarlet](https://github.com/Forward-Future/scarlet/blob/main/README.md) | Sin confirmar | Sin confirmar | Claude Code / Codex / Gemini | Diálogo y extracción de estilo (alfa) | Dibujo y recuadros por fotograma o tramo | Comparar, conservar, revisar o rechazar |
-| [CNEX Cut](https://www.cnexcut.com/assistant) | Sin confirmar | Sin confirmar | Claude Desktop / Claude Code (MCP) | Buscar diálogos, ordenar clips y subtitular | — | Ver los cambios en directo y deshacerlos |
-| [Kadr](https://kadr.uk/en/) | Sin confirmar | Sin confirmar | Claude Code / Codex | Automatizar guiones y edición por canal | — | Editar el proyecto antes de renderizar |
-| [MakeMyClip](https://github.com/MakeMyClip/editor/blob/main/README.md) | Sin confirmar | Sin confirmar | Claude / Codex (MCP) | Editar por transcripción, cortar silencios y subtitular | — | Ajustar o deshacer en el navegador |
-| [ButterCut](https://buttercut.io/) | Sin confirmar | Sin confirmar | Claude | Catalogar material y crear un primer montaje | — | Terminar en Premiere, Final Cut o Resolve |
-
-Cada producto enlaza a su documentación oficial. «Sin confirmar» o un guion indica que la fuente no confirma la función. Fecha de consulta 2027-01-02.
+**Integración directa** · El editor abre el paquete [`VIDEO.md`](../app/projects.py) de REA Video y usa la instalación local de Capsule Cinema para comprobar [`remake/jobs.json`](../app/planning.py) sin generar vídeo.
 
 <a id="subscription"></a>
 
 ## ¿Por qué aprovechar tu suscripción?
 
-Si un editor solo admite una clave de API de pago por uso, cada revisión puede sumar costes. **Con rea-video-gui pegas la solicitud en tu aplicación de IA de escritorio y comparas el resultado en la misma línea de tiempo.** Las tareas cubiertas por tu cuota no generan cargos adicionales de API.
+El editor de vídeo que probé funcionaba sin clave de API, pero para usar sus funciones de IA tuve que contratar una suscripción aparte al editor.
+
+> Con una suscripción aparte al editor, mi gasto mensual en edición de vídeo fue **al menos 30 veces** el que tuve al aprovechar mi suscripción de IA. La diferencia varía según el plan y el volumen de trabajo.
+
+Con rea-video-gui pegas la solicitud en tu aplicación de IA de escritorio y comparas el resultado en la misma línea de tiempo. Las tareas cubiertas por tu cuota no generan cargos adicionales de API.
 
 La edición y la comparación locales no requieren cuenta. Se mantienen los límites de tu plan y generar vídeo puede tener un coste adicional.
 
@@ -80,6 +71,14 @@ Con la cuota agotada, la gráfica estima 10 dólares de uso de API por dólar de
 [Adam Holter](https://x.com/AdamHoltererer/status/2124931049327083971) · Priors (Nov 23) · [Flavio Copes](https://flaviocopes.com/best-value-ai-subscription/)
 
 El mínimo es 5× en OpenCode Go Plus. Algunos cálculos usan precios de otros modelos. El coste real de edición depende del uso y del modelo.
+
+<a id="clients"></a>
+
+## ¿Cómo aprovechar las mejoras de tu aplicación de IA en un proyecto existente?
+
+rea-video-gui guarda los intervalos, bocetos y máscaras en el proyecto. La aplicación de IA se encarga de elegir el modelo, razonar y usar herramientas. Pega la solicitud y la ruta local de `request.json` en un asistente con acceso a la carpeta del proyecto.
+
+**Prueba un modelo nuevo con la misma toma.** En el ejemplo del velero, selecciona del segundo 2 al 4, pinta el cielo y protege el barco. Cuando tu aplicación ofrezca otro modelo, vuelve a enviar la solicitud guardada. Compara ambas versiones en el mismo fotograma e incorpora solo el cielo que prefieras. Si la aplicación puede leer los archivos y devolver un clip compatible, puedes reutilizar las máscaras.
 
 <a id="walkthrough"></a>
 

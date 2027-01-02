@@ -2,14 +2,17 @@
 
 [English](../README.md) | [한국어](README_ko.md) | [简体中文](README_zh.md) | [Русский](README_ru.md) | [日本語](README_ja.md) | [Español](README_es.md) | **Português** | [Français](README_fr.md) | [Deutsch](README_de.md) | [Tiếng Việt](README_vi.md) | [বাংলা](README_bn.md) | [Türkçe](README_tr.md)
 
-## Mude o que quiser. Preserve o que você gosta.
+## A IA evolui. Você continua no controle.
 
-Desenhe sobre o vídeo para indicar o que mudar e o que proteger. Compare as versões e aplique só a parte que aprovar.
+Dê à espuma do robô as cores do arco-íris e preserve o sorriso dele. Desenhe no vídeo o que é difícil explicar em palavras.
 
-**Sua assinatura de IA pode gerar uma grande economia em relação a uma API paga por uso.**<br>
-Você pode repetir a análise de uma cena e pedir ajustes no aplicativo de IA para computador sem pagar tarifas extras de API dentro do limite do plano. A geração de vídeos pode ter custo adicional.
+| [Use sua assinatura de IA](README_pt.md#subscription) | [Aproveite a evolução da IA](README_pt.md#clients) | [Dirija cada quadro](README_pt.md#walkthrough) |
+| :--- | :--- | :--- |
+| Analise cenas e peça ajustes sem contratar outra assinatura para o editor. Dentro da cota do seu plano de IA, não há cobranças extras de API. | Quando o Codex ou o Claude Code oferecer um novo modelo ou recurso, teste a mesma cena com as instruções e máscaras salvas. | Escolha o trecho e marque o que mudar e o que proteger. Compare as versões lado a lado e aplique só a área que aprovar. |
 
-[**▶ Ver a animação de 20 s (inglês)**](assets/approve-en.mp4) · [Testar o exemplo](assets/sample/Sail.zip) · [Comparar custos da assinatura e da API](README_pt.md#subscription)
+<sub>A geração de vídeos pode ter custo adicional.</sub>
+
+[**▶ Ver a animação de 20 s (inglês)**](assets/approve-en.mp4) · [Testar o exemplo](assets/sample/Sail.zip) · [Comparar gastos mensais com edição](README_pt.md#subscription)
 
 [**v0.4.10**](https://github.com/foldablezombie/rea-video-gui/releases/tag/v0.4.10) · [macOS (Apple Silicon)](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.10/rea-video-gui-0.4.10-macos-arm64.zip) · [Windows x64](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.10/rea-video-gui-0.4.10-windows-x64.zip) · [Linux x64](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.10/rea-video-gui-0.4.10-linux-x64.tar.gz)
 
@@ -19,7 +22,7 @@ Você pode repetir a análise de uma cena e pedir ajustes no aplicativo de IA pa
 
 Recrie um vídeo com a assinatura de IA que você já tem. Este editor independente abre a análise do REA Video na linha do tempo. Marque o que alterar e o que proteger e envie as instruções ao Capsule Cinema pelo agente de IA do computador.
 
-[**Comparação de editores de vídeo com IA**](README_pt.md#compare) · [Por que aproveitar sua assinatura?](README_pt.md#subscription) · [Guia visual](README_pt.md#walkthrough)
+[Por que aproveitar sua assinatura?](README_pt.md#subscription) · [Guia visual](README_pt.md#walkthrough)
 
 </div>
 
@@ -43,29 +46,17 @@ Instale https://github.com/foldablezombie/rea-video-gui no meu computador. Insta
 
 > A aprovação normal substitui o quadro inteiro no trecho selecionado. Para mudanças parciais, confira a área protegida e os quadros de referência antes de aprovar a área.
 
-<a id="compare"></a>
-
-## Comparação de editores de vídeo com IA
-
-**Integração direta** · O editor abre o pacote `VIDEO.md` do REA Video e usa o Capsule Cinema instalado para verificar `remake/jobs.json` sem gerar vídeos. O suporte ao mesmo agente de IA por si só não confirma a integração.
-
-| Produto | REA Video | Capsule Cinema | Conexão com IA | Uso principal | Desenho no quadro | Revisão e aplicação |
-| --- | :---: | :---: | --- | --- | --- | --- |
-| [**rea-video-gui**](../AGENTS.md) | [✓ `VIDEO.md`](../app/projects.py) | [✓ `jobs.json`](../app/planning.py) | Codex Desktop / Claude Code · Pedido a um agente de desktop | Análise de cenas, troca de elenco e ações | Alvo, forma e máscaras de edição e proteção | Conferir o quadro-chave e aprovar a área excluindo as partes protegidas |
-| [Agentcut](https://github.com/deifos/Agentcut/blob/main/README.md) | Não confirmado | Não confirmado | Claude Code / Codex | Análise e reconstrução com Style Spy | Lápis na prévia | Comparar a referência e a edição lado a lado |
-| [Scarlet](https://github.com/Forward-Future/scarlet/blob/main/README.md) | Não confirmado | Não confirmado | Claude Code / Codex / Gemini | Diálogos e extração de estilo (alfa) | Desenhos e caixas por quadro ou trecho | Comparar, manter, revisar ou rejeitar |
-| [CNEX Cut](https://www.cnexcut.com/assistant) | Não confirmado | Não confirmado | Claude Desktop / Claude Code (MCP) | Buscar falas, organizar clipes e legendar | — | Ver as mudanças ao vivo e desfazer |
-| [Kadr](https://kadr.uk/en/) | Não confirmado | Não confirmado | Claude Code / Codex | Automatizar roteiros e edições por canal | — | Ajustar o projeto antes da renderização |
-| [MakeMyClip](https://github.com/MakeMyClip/editor/blob/main/README.md) | Não confirmado | Não confirmado | Claude / Codex (MCP) | Editar pela transcrição, cortar silêncios e legendar | — | Ajustar ou desfazer no navegador |
-| [ButterCut](https://buttercut.io/) | Não confirmado | Não confirmado | Claude | Catalogar material e montar o primeiro corte | — | Finalizar no Premiere, Final Cut ou Resolve |
-
-Os nomes levam às fontes oficiais. “Não confirmado” ou um traço indica que a fonte não confirma o recurso. Consulta em 2027-01-02.
+**Integração direta** · O editor abre o pacote [`VIDEO.md`](../app/projects.py) do REA Video e usa o Capsule Cinema instalado para verificar [`remake/jobs.json`](../app/planning.py) sem gerar vídeos.
 
 <a id="subscription"></a>
 
 ## Por que aproveitar sua assinatura?
 
-Em editores que só aceitam chaves de API com cobrança por uso, cada revisão pode aumentar a conta. **Com o rea-video-gui, cole o pedido no aplicativo de IA para desktop e compare o resultado na mesma linha do tempo.** Tarefas dentro da cota não geram cobrança extra de API.
+O editor de vídeo que testei funcionava sem chave de API, mas precisei contratar uma assinatura separada do próprio editor para usar os recursos de IA.
+
+> Com uma assinatura separada do editor, meu gasto mensal com edição de vídeo foi **pelo menos 30 vezes** o que gastei usando a assinatura de IA que já tinha. A diferença varia conforme o plano e o volume de trabalho.
+
+Com o rea-video-gui, cole o pedido no aplicativo de IA para desktop e compare o resultado na mesma linha do tempo. Tarefas dentro da cota não geram cobrança extra de API.
 
 A edição e a comparação locais dispensam cadastro. Os limites do plano continuam valendo e a geração de vídeo pode ter custo adicional.
 
@@ -80,6 +71,14 @@ Com uso total da cota, o gráfico estima US$ 10 de uso de API por dólar de assi
 [Adam Holter](https://x.com/AdamHoltererer/status/2124931049327083971) · Priors (Nov 23) · [Flavio Copes](https://flaviocopes.com/best-value-ai-subscription/)
 
 O mínimo é 5× no OpenCode Go Plus. Algumas estimativas usam preços de outros modelos. O custo de edição depende do modelo e do uso.
+
+<a id="clients"></a>
+
+## Como aproveitar melhorias no aplicativo de IA em um projeto existente?
+
+O rea-video-gui salva os intervalos, esboços e máscaras no projeto. O aplicativo de IA cuida da escolha do modelo, do raciocínio e do uso de ferramentas. Cole a solicitação e o caminho local do arquivo `request.json` em um assistente que possa ler a pasta do projeto.
+
+**Teste um novo modelo na mesma cena.** No exemplo do veleiro, selecione o trecho de 2 a 4 segundos, pinte o céu e proteja o barco. Quando o aplicativo oferecer um novo modelo, envie novamente o pedido salvo. Compare as versões no mesmo quadro e aprove apenas o céu de que mais gostar. Se o aplicativo puder ler os arquivos e devolver um clipe compatível, você pode reutilizar as máscaras.
 
 <a id="walkthrough"></a>
 

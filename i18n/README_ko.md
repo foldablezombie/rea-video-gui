@@ -2,14 +2,17 @@
 
 [English](../README.md) | **한국어** | [简体中文](README_zh.md) | [Русский](README_ru.md) | [日本語](README_ja.md) | [Español](README_es.md) | [Português](README_pt.md) | [Français](README_fr.md) | [Deutsch](README_de.md) | [Tiếng Việt](README_vi.md) | [বাংলা](README_bn.md) | [Türkçe](README_tr.md)
 
-## 원하는 부분만 바꾸고, 마음에 든 장면은 지키세요.
+## AI는 계속 발전합니다. 연출은 당신이 결정합니다.
 
-영상 위에 그려서 바꿀 곳과 보호할 곳을 표시하세요. 원본과 AI 수정본을 나란히 비교하고 승인한 부분만 합성할 수 있습니다.
+로봇의 거품은 무지개색으로, 미소는 그대로. 말로 설명하기 어려운 편집 의도를 영상 위에 직접 그려 보세요.
 
-**기존 AI 구독을 활용하면 API 사용량에 따라 요금을 낼 때보다 비용을 크게 아낄 수 있습니다.**<br>
-구독 한도 안에서는 AI 앱에 같은 장면의 분석과 수정을 여러 번 요청해도 별도 API 요금이 들지 않습니다. 영상 생성에는 추가 비용이 들 수 있습니다.
+| [기존 AI 구독 활용](README_ko.md#subscription) | [새 AI 모델과 도구 활용](README_ko.md#clients) | [프레임 단위로 직접 연출](README_ko.md#walkthrough) |
+| :--- | :--- | :--- |
+| 편집 앱을 따로 구독할 필요 없이 이미 쓰는 AI 앱으로 장면을 분석하고 수정을 요청하세요. 구독 한도 안에서는 별도 API 요금이 들지 않습니다. | Codex나 Claude Code에 새 모델이나 도구가 나오면, 저장해 둔 편집 지시와 마스크로 같은 장면을 다시 만들 수 있습니다. | 원하는 구간을 고르고 바꿀 곳과 지킬 곳을 그리세요. 결과를 나란히 비교한 뒤 승인한 영역만 합성하세요. |
 
-[**▶ 20초 애니메이션 보기**](assets/approve-ko.mp4) · [예제 다운로드](assets/sample/Sail.zip) · [구독료와 API 비용 비교](README_ko.md#subscription)
+<sub>영상 생성에는 별도 비용이 들 수 있습니다.</sub>
+
+[**▶ 20초 애니메이션 보기**](assets/approve-ko.mp4) · [예제 다운로드](assets/sample/Sail.zip) · [월간 영상 편집 비용 비교](README_ko.md#subscription)
 
 [**v0.4.10**](https://github.com/foldablezombie/rea-video-gui/releases/tag/v0.4.10) · [macOS (Apple Silicon)](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.10/rea-video-gui-0.4.10-macos-arm64.zip) · [Windows x64](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.10/rea-video-gui-0.4.10-windows-x64.zip) · [Linux x64](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.10/rea-video-gui-0.4.10-linux-x64.tar.gz)
 
@@ -19,7 +22,7 @@
 
 이미 구독하는 AI로 원본의 편집 리듬을 살려 영상을 리메이크하세요. REA Video가 분석한 컷 위에 바꿀 곳과 보호할 곳을 표시하고, AI 에이전트를 통해 Capsule Cinema에 제작을 요청하세요. 결과를 비교해 승인한 영역만 합성할 수 있습니다.<br><sub>rea-video-gui는 두 원본 프로젝트와 별도로 개발한 독립 편집기입니다.</sub>
 
-[**AI 영상 편집 도구 비교**](README_ko.md#compare) · [왜 기존 AI 구독을 활용하나요?](README_ko.md#subscription) · [화면으로 따라 하기](README_ko.md#walkthrough)
+[왜 기존 AI 구독을 활용하나요?](README_ko.md#subscription) · [화면으로 따라 하기](README_ko.md#walkthrough)
 
 </div>
 
@@ -43,29 +46,17 @@ https://github.com/foldablezombie/rea-video-gui 설치해 줘. README에 있는 
 
 > 일반 영상 승인은 선택 구간의 화면 전체를 교체합니다. 일부만 바꾸려면 마스크 검수에서 보호 영역과 기준 프레임을 확인한 뒤 **선택 영역 승인**을 사용하세요.
 
-<a id="compare"></a>
-
-## AI 영상 편집 도구 비교
-
-**직접 연동** · REA Video의 `VIDEO.md` 패키지를 열고, 설치된 Capsule Cinema로 `remake/jobs.json` 작업 목록을 영상 생성 없이 점검할 수 있습니다. 같은 AI 에이전트를 지원한다는 사실만으로는 직접 연동으로 분류하지 않았습니다.
-
-| 제품 | REA Video | Capsule Cinema | AI 연결 | 주요 작업 | 프레임 위 스케치 | 결과 검토와 반영 |
-| --- | :---: | :---: | --- | --- | --- | --- |
-| [**rea-video-gui**](../AGENTS.md) | [✓ `VIDEO.md`](../app/projects.py) | [✓ `jobs.json`](../app/planning.py) | Codex Desktop / Claude Code · 요청문 복사 | 원본 컷 분석, 배역·동작 변경 | 대상 지목, 모양 참고, 수정·보호 마스크 | 키프레임 확인 후 보호 영역을 제외하고 선택 영역만 승인 |
-| [Agentcut](https://github.com/deifos/Agentcut/blob/main/README.md) | 미확인 | 미확인 | Claude Code / Codex | Style Spy로 편집 스타일 분석·재구성 | 프리뷰에 연필로 표시 | 참조 프레임과 결과를 나란히 비교 |
-| [Scarlet](https://github.com/Forward-Future/scarlet/blob/main/README.md) | 미확인 | 미확인 | Claude Code / Codex / Gemini | 대화 편집, 스타일 추출(알파) | 프레임·구간에 선, 상자, 포인터 표시 | 수정 전후 비교 후 유지·재수정·반려 |
-| [CNEX Cut](https://www.cnexcut.com/assistant) | 미확인 | 미확인 | Claude Desktop / Claude Code (MCP) | 대사 검색, 컷 배치, 자막 | — | 타임라인에서 바로 확인하고 실행 취소 |
-| [Kadr](https://kadr.uk/en/) | 미확인 | 미확인 | Claude Code / Codex | 채널별 설정으로 대본부터 편집까지 자동화 | — | 렌더링 전 프로젝트를 직접 수정 |
-| [MakeMyClip](https://github.com/MakeMyClip/editor/blob/main/README.md) | 미확인 | 미확인 | Claude / Codex (MCP) | 대본 기반 편집, 무음 제거, 자막 | — | 브라우저 타임라인에서 수정·실행 취소 |
-| [ButterCut](https://buttercut.io/) | 미확인 | 미확인 | Claude | 촬영본 분류와 가편집 | — | Premiere, Final Cut 또는 Resolve에서 마무리 |
-
-제품명을 누르면 공식 문서가 열립니다. ‘미확인’과 ‘—’는 해당 문서에서 기능을 확인하지 못했다는 뜻입니다. 비교 기준일 2027-01-02.
+**직접 연동** · REA Video의 [`VIDEO.md`](../app/projects.py) 패키지를 열고, 설치된 Capsule Cinema로 [`remake/jobs.json`](../app/planning.py) 작업 목록을 영상 생성 없이 점검할 수 있습니다.
 
 <a id="subscription"></a>
 
 ## 왜 기존 AI 구독을 활용하나요?
 
-AI 기능을 API 키로만 연결하는 편집기에서는 같은 장면을 다시 분석하거나 수정을 요청할 때마다 사용료가 쌓일 수 있습니다. **rea-video-gui에서는 구독 중인 AI 데스크톱 앱에 요청문을 붙여 넣고 결과를 같은 구간에서 비교합니다.** 해당 작업이 구독 한도에 포함되면 별도 API 비용이 들지 않습니다.
+제가 사용한 영상 편집 앱은 API 키 없이 쓸 수 있었지만, AI 기능을 이용하려면 그 앱의 유료 요금제를 따로 구독해야 했습니다.
+
+> 제가 매달 영상 편집에 쓴 비용을 비교해 보니, 편집 앱을 별도로 구독했을 때의 비용이 기존 AI 구독을 활용했을 때의 **30배 이상**이었습니다. 실제 비용 차이는 요금제와 작업량에 따라 달라집니다.
+
+rea-video-gui에서는 구독 중인 AI 데스크톱 앱에 요청문을 붙여 넣고, 같은 구간에서 결과를 비교합니다. 구독 한도에 포함되는 분석과 수정 요청에는 별도 API 요금이 들지 않습니다.
 
 로컬 편집과 비교에는 계정이 필요 없습니다. AI 앱의 사용 한도는 그대로 적용되며 영상 생성에는 별도 크레딧이나 비용이 들 수 있습니다.
 
@@ -80,6 +71,14 @@ AI 기능을 API 키로만 연결하는 편집기에서는 같은 장면을 다�
 [Adam Holter](https://x.com/AdamHoltererer/status/2124931049327083971) · Priors (Nov 23) · [Flavio Copes](https://flaviocopes.com/best-value-ai-subscription/)
 
 같은 V4.1 Flash의 Go Plus는 5배입니다. 일부 항목은 다른 모델의 단가로 추정했습니다. 표는 AI 구독의 이용 한도를 API 요금으로 환산한 자료입니다. 실제 영상 제작비와 절감액은 사용량과 생성 서비스에 따라 달라집니다.
+
+<a id="clients"></a>
+
+## AI 앱이 발전하면 기존 작업에 어떻게 활용할 수 있나요?
+
+rea-video-gui는 편집 구간과 스케치, 마스크를 프로젝트에 저장합니다. 모델 선택과 추론, 도구 실행은 사용자가 선택한 AI 앱이 담당합니다. 프로젝트 폴더를 읽을 수 있는 앱에 요청문과 로컬 `request.json` 경로를 함께 붙여 넣어 전달하세요.
+
+**같은 장면을 새 모델로 다시 만들어 보세요.** 돛단배 예제에서 2~4초 구간의 하늘을 칠하고 배를 보호 영역으로 지정합니다. AI 앱에 새 모델이 추가되면 저장한 요청을 다시 보내세요. 두 결과를 같은 프레임에서 비교하고 더 마음에 드는 하늘만 합성할 수 있습니다. AI 앱이 기존 작업 파일을 읽고 호환되는 클립을 돌려줄 수 있다면 마스크를 다시 그릴 필요가 없습니다.
 
 <a id="walkthrough"></a>
 

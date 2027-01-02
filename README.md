@@ -2,14 +2,17 @@
 
 **English** | [한국어](i18n/README_ko.md) | [简体中文](i18n/README_zh.md) | [Русский](i18n/README_ru.md) | [日本語](i18n/README_ja.md) | [Español](i18n/README_es.md) | [Português](i18n/README_pt.md) | [Français](i18n/README_fr.md) | [Deutsch](i18n/README_de.md) | [Tiếng Việt](i18n/README_vi.md) | [বাংলা](i18n/README_bn.md) | [Türkçe](i18n/README_tr.md)
 
-## Change what you want. Keep what you love.
+## AI gets smarter. You stay in control.
 
-Draw on a video frame to mark what to change and what to protect. Compare takes and apply only the part you approve.
+Give the robot rainbow suds. Keep its smile. Draw on the video to show your AI assistant exactly what you mean.
 
-**You can save substantially on API fees with the AI subscription you already have.**<br>
-Run shot analyses and request revisions in your desktop AI app. Requests covered by your plan use your remaining allowance with no separate API fees. Video generation may cost extra.
+| [Use your existing AI plan](README.md#subscription) | [Use advances in your AI app](README.md#clients) | [Direct each frame](README.md#walkthrough) |
+| :--- | :--- | :--- |
+| Analyze shots and request revisions without a second subscription for the editor. Work within your AI plan’s allowance incurs no extra API fees. | When Codex or Claude Code adds a better model or tool, try it on a saved edit with the same instructions and masks. | Mark when and where to edit, protect details, and compare takes side by side. Apply only the area you approve. |
 
-[**▶ Watch the 20-second animation**](i18n/assets/approve-en.mp4) · [Try the sample](i18n/assets/sample/Sail.zip) · [Compare subscription and API costs](README.md#subscription)
+<sub>Video generation may cost extra.</sub>
+
+[**▶ Watch the 20-second animation**](i18n/assets/approve-en.mp4) · [Try the sample](i18n/assets/sample/Sail.zip) · [Compare monthly editing costs](README.md#subscription)
 
 [**v0.4.10**](https://github.com/foldablezombie/rea-video-gui/releases/tag/v0.4.10) · [macOS (Apple Silicon)](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.10/rea-video-gui-0.4.10-macos-arm64.zip) · [Windows x64](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.10/rea-video-gui-0.4.10-windows-x64.zip) · [Linux x64](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.10/rea-video-gui-0.4.10-linux-x64.tar.gz)
 
@@ -19,7 +22,7 @@ Run shot analyses and request revisions in your desktop AI app. Requests covered
 
 Use your existing AI subscription to remake a shot while keeping the original pacing. Mark what to change and protect on the REA Video timeline. Send the instructions to Capsule Cinema through your desktop agent, compare takes, and composite only the area you approve.<br><sub>rea-video-gui is developed independently of both projects.</sub>
 
-[**Compare AI video editors**](README.md#compare) · [Why use your existing AI subscription?](README.md#subscription) · [Visual walkthrough](README.md#walkthrough)
+[Why use your existing AI subscription?](README.md#subscription) · [Visual walkthrough](README.md#walkthrough)
 
 </div>
 
@@ -43,29 +46,17 @@ Install https://github.com/foldablezombie/rea-video-gui and all three skills in 
 
 > Standard video approval replaces the full frame throughout the selected range. For a partial change, check the protected area and anchor frames in **Review masks** before approving the selected region.
 
-<a id="compare"></a>
-
-## Compare AI video editors
-
-**Direct integration** · The editor opens REA Video’s `VIDEO.md` package and can run an installed copy of Capsule Cinema to check `remake/jobs.json` without generating clips. Using the same AI assistant alone does not establish integration.
-
-| Product | REA Video | Capsule Cinema | AI connection | Main workflow | Drawing on a frame | Review and apply |
-| --- | :---: | :---: | --- | --- | --- | --- |
-| [**rea-video-gui**](AGENTS.md) | [✓ `VIDEO.md`](app/projects.py) | [✓ `jobs.json`](app/planning.py) | Codex Desktop / Claude Code · Copy request | Analyze source shots, change cast or actions | Separate pointers, shapes, edit and protection masks | Review a keyframe, then approve a region excluding protected areas |
-| [Agentcut](https://github.com/deifos/Agentcut/blob/main/README.md) | Unverified | Unverified | Claude Code / Codex | Analyze and rebuild edits with Style Spy | Pencil on the preview | Compare reference frames with the edit side by side |
-| [Scarlet](https://github.com/Forward-Future/scarlet/blob/main/README.md) | Unverified | Unverified | Claude Code / Codex / Gemini | Dialogue editing and style extraction (alpha) | Draw, box or point on a frame or range | Compare before and after, then keep, revise or reject |
-| [CNEX Cut](https://www.cnexcut.com/assistant) | Unverified | Unverified | Claude Desktop / Claude Code (MCP) | Find dialogue, arrange clips and add captions | — | See changes live on the timeline and undo them |
-| [Kadr](https://kadr.uk/en/) | Unverified | Unverified | Claude Code / Codex | Automate scripts and edits with channel presets | — | Edit the project manually before rendering |
-| [MakeMyClip](https://github.com/MakeMyClip/editor/blob/main/README.md) | Unverified | Unverified | Claude / Codex (MCP) | Edit by transcript, cut silence and add captions | — | Adjust or undo edits on a browser timeline |
-| [ButterCut](https://buttercut.io/) | Unverified | Unverified | Claude | Log footage and assemble rough cuts | — | Finish in Premiere, Final Cut or Resolve |
-
-Product names link to official documentation. “Unverified” and “—” mean that the linked source did not confirm the feature. Checked 2027-01-02.
+**Direct integration** · The editor opens REA Video’s [`VIDEO.md`](app/projects.py) package and can run an installed copy of Capsule Cinema to check [`remake/jobs.json`](app/planning.py) without generating clips.
 
 <a id="subscription"></a>
 
 ## Why use your existing AI subscription?
 
-When an editor only connects to AI through a metered API key, each new analysis or revision can add to your bill. **With rea-video-gui, paste the request into the desktop AI app you already use and compare the result on the same timeline.** Work covered by your remaining allowance incurs no separate API charge.
+The video editor I tried worked without an API key, but its AI features required a separate subscription to the editor.
+
+> I spent **at least 30 times as much** per month on video editing with a separate editor subscription as I did using my existing AI plan. Your costs will vary with your plan and workload.
+
+With rea-video-gui, paste the request into the desktop AI app you already use and compare the result on the same timeline. Work covered by your remaining allowance incurs no separate API charge.
 
 Local editing and comparison work without an account. Your AI app’s limits still apply, and video generation may cost extra.
 
@@ -80,6 +71,14 @@ For each dollar of subscription fees, the chart estimates **$10** of API usage o
 [Adam Holter](https://x.com/AdamHoltererer/status/2124931049327083971) · Priors (Nov 23) · [Flavio Copes](https://flaviocopes.com/best-value-ai-subscription/)
 
 OpenCode Go Plus comes in at 5× for the same V4.1 Flash model as the 10× plan. Some estimates use another model’s rates. Actual editing and generation costs depend on usage and provider.
+
+<a id="clients"></a>
+
+## How a better AI app can improve an existing edit
+
+rea-video-gui saves your timing, sketches and masks in the project. Your AI app handles model selection, reasoning and tools. Copy the request and its local `request.json` path into an assistant that can read the project folder.
+
+**Try a new model on the same shot.** In the sailing sample, select 0:02–0:04, paint the sky and protect the boat. When your app offers a new model, send it the saved request. Compare the two takes at the same frame and approve only the sky. You can reuse the masks as long as the app can read the project files and return a compatible clip.
 
 <a id="walkthrough"></a>
 

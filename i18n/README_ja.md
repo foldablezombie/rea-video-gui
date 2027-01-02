@@ -2,14 +2,17 @@
 
 [English](../README.md) | [한국어](README_ko.md) | [简体中文](README_zh.md) | [Русский](README_ru.md) | **日本語** | [Español](README_es.md) | [Português](README_pt.md) | [Français](README_fr.md) | [Deutsch](README_de.md) | [Tiếng Việt](README_vi.md) | [বাংলা](README_bn.md) | [Türkçe](README_tr.md)
 
-## 変えたいところだけ変えて、お気に入りのシーンはそのままに。
+## AI は進化する。演出を決めるのはあなたです。
 
-映像に直接描いて、変更する範囲と保護する範囲を指定。候補を並べて比較し、気に入った部分だけを合成できます。
+ロボットの泡は虹色に、笑顔はそのままに。言葉にしにくい指示は、映像に直接描いて伝えましょう。
 
-**契約中の AI サブスクリプションを活用すると、従量課金の API に比べて費用を大幅に抑えられます。**<br>
-デスクトップの AI アプリでカットの分析や修正依頼を繰り返しても、プランの利用枠内なら追加の API 料金はかかりません。動画生成には別途料金がかかる場合があります。
+| [契約中の AI を活用](README_ja.md#subscription) | [AI アプリの進化を活用](README_ja.md#clients) | [フレーム単位で演出](README_ja.md#walkthrough) |
+| :--- | :--- | :--- |
+| 編集アプリを別途契約せずに、普段の AI アプリでカットの分析や修正を依頼できます。利用枠内なら追加の API 料金はかかりません。 | Codex や Claude Code に新しいモデルやツールが加わったら、保存した指示とマスクで同じカットを試せます。 | 区間を選び、変更する場所と保護する場所を描き分けます。候補を並べて比較し、承認した範囲だけを合成します。 |
 
-[**▶ 20 秒のアニメを見る（英語）**](assets/approve-en.mp4) · [サンプルを入手](assets/sample/Sail.zip) · [サブスクと API の料金比較](README_ja.md#subscription)
+<sub>動画生成には別途料金がかかる場合があります。</sub>
+
+[**▶ 20 秒のアニメを見る（英語）**](assets/approve-en.mp4) · [サンプルを入手](assets/sample/Sail.zip) · [動画編集の月額費用を比較](README_ja.md#subscription)
 
 [**v0.4.10**](https://github.com/foldablezombie/rea-video-gui/releases/tag/v0.4.10) · [macOS (Apple Silicon)](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.10/rea-video-gui-0.4.10-macos-arm64.zip) · [Windows x64](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.10/rea-video-gui-0.4.10-windows-x64.zip) · [Linux x64](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.10/rea-video-gui-0.4.10-linux-x64.tar.gz)
 
@@ -19,7 +22,7 @@
 
 契約中の AI アプリで動画をリメイク。 独立して開発されたエディターです。REA Video の解析結果をタイムラインで開き、変更箇所と保護範囲を描き分けて、デスクトップ AI エージェント経由で Capsule Cinema に制作を依頼できます。
 
-[**AI 動画編集ツールの比較**](README_ja.md#compare) · [契約中の AI アプリを使う理由](README_ja.md#subscription) · [画面で見る操作手順](README_ja.md#walkthrough)
+[契約中の AI アプリを使う理由](README_ja.md#subscription) · [画面で見る操作手順](README_ja.md#walkthrough)
 
 </div>
 
@@ -43,29 +46,17 @@ https://github.com/foldablezombie/rea-video-gui をインストールして。 R
 
 > 通常の動画承認では選択区間の画面全体が置き換わります。部分変更にはマスクの確認画面で保護領域と基準フレームを確認し、選択領域だけを承認してください。
 
-<a id="compare"></a>
-
-## AI 動画編集ツールの比較
-
-**直接連携** · REA Video の `VIDEO.md` パッケージを開き、インストール済みの Capsule Cinema で動画を生成せずに `remake/jobs.json` を事前確認できます。同じ AI エージェントに対応するだけでは直接連携と判定していません。
-
-| 製品 | REA Video | Capsule Cinema | AI との接続 | 主な用途 | 画面への描き込み | 確認と反映 |
-| --- | :---: | :---: | --- | --- | --- | --- |
-| [**rea-video-gui**](../AGENTS.md) | [✓ `VIDEO.md`](../app/projects.py) | [✓ `jobs.json`](../app/planning.py) | Codex Desktop / Claude Code · デスクトップエージェントに依頼 | 元動画の分析、配役や動きの変更 | 対象、形状、編集マスク、保護マスク | キーフレームを確認し、保護部分を除いて領域を承認 |
-| [Agentcut](https://github.com/deifos/Agentcut/blob/main/README.md) | 未確認 | 未確認 | Claude Code / Codex | Style Spy で編集を分析、再構成 | プレビューに鉛筆で描画 | 参照フレームと編集版を並べて比較 |
-| [Scarlet](https://github.com/Forward-Future/scarlet/blob/main/README.md) | 未確認 | 未確認 | Claude Code / Codex / Gemini | 会話の編集、スタイル抽出（アルファ版） | フレームや区間に線、枠、指示マーク | 前後を比較し、採用、修正、却下 |
-| [CNEX Cut](https://www.cnexcut.com/assistant) | 未確認 | 未確認 | Claude Desktop / Claude Code (MCP) | 台詞検索、クリップ配置、字幕 | — | タイムラインで即時確認、取り消し |
-| [Kadr](https://kadr.uk/en/) | 未確認 | 未確認 | Claude Code / Codex | チャンネルごとの設定で台本や編集を自動化 | — | レンダリング前に手動で調整 |
-| [MakeMyClip](https://github.com/MakeMyClip/editor/blob/main/README.md) | 未確認 | 未確認 | Claude / Codex (MCP) | 文字起こし編集、無音削除、字幕 | — | ブラウザーのタイムラインで修正、取り消し |
-| [ButterCut](https://buttercut.io/) | 未確認 | 未確認 | Claude | 素材整理とラフカット | — | Premiere、Final Cut、Resolve で仕上げ |
-
-製品名から公式資料を開けます。「未確認」と横線は参照先で機能を確認できなかったことを示します。確認日 2027-01-02.
+**直接連携** · REA Video の [`VIDEO.md`](../app/projects.py) パッケージを開き、インストール済みの Capsule Cinema で動画を生成せずに [`remake/jobs.json`](../app/planning.py) を事前確認できます。
 
 <a id="subscription"></a>
 
 ## 契約中の AI アプリを使う理由
 
-従量課金の API キーでしか AI を利用できないエディターでは、分析や修正を繰り返すと料金が増えます。**rea-video-gui では、依頼文を契約中のデスクトップ AI アプリに貼り付け、同じタイムラインで結果を比較できます**。契約の利用枠で済む作業に別途 API 料金はかかりません。
+私が使った動画編集アプリは API キー不要でしたが、AI 機能を使うにはアプリ独自の有料プランに別途加入する必要がありました。
+
+> 私が動画編集にかけた月額費用を比べると、編集アプリを別途契約した場合は、契約中の AI プランを活用した場合の **30 倍以上** でした。実際の差はプランや作業量によって変わります。
+
+rea-video-gui では、依頼文を契約中のデスクトップ AI アプリに貼り付け、同じタイムラインで結果を比較できます。契約の利用枠で済む作業に別途 API 料金はかかりません。
 
 ローカルでの編集と比較にアカウントは不要です。AI アプリの利用上限は適用され、動画生成には別料金がかかる場合があります。
 
@@ -80,6 +71,14 @@ https://github.com/foldablezombie/rea-video-gui をインストールして。 R
 [Adam Holter](https://x.com/AdamHoltererer/status/2124931049327083971) · Priors (Nov 23) · [Flavio Copes](https://flaviocopes.com/best-value-ai-subscription/)
 
 表全体では OpenCode Go Plus の 5 倍を含めて **5〜77 倍**です。一部は別モデルの単価で計算しています。契約枠を使い切った場合の推定値で、実際の編集費用はモデルと使用量に左右されます。
+
+<a id="clients"></a>
+
+## AI アプリの進化を既存のプロジェクトに生かすには？
+
+rea-video-gui は編集区間、スケッチ、マスクをプロジェクトに保存します。モデルの選択、推論、ツールの実行は AI アプリが担当します。プロジェクトフォルダーを読めるアプリに、依頼文とローカルの `request.json` のパスを貼り付けて送信します。
+
+**同じカットを新しいモデルで試しましょう。** 帆船のサンプルで 2〜4 秒を選び、空を塗って船を保護します。新しいモデルが使えるようになったら、保存した依頼を再送します。両方の結果を同じフレームで比べ、気に入った空だけを合成できます。アプリがプロジェクトのファイルを読み、対応形式のクリップを返せれば、マスクを描き直す必要はありません。
 
 <a id="walkthrough"></a>
 

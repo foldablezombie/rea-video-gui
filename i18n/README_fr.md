@@ -2,14 +2,17 @@
 
 [English](../README.md) | [한국어](README_ko.md) | [简体中文](README_zh.md) | [Русский](README_ru.md) | [日本語](README_ja.md) | [Español](README_es.md) | [Português](README_pt.md) | **Français** | [Deutsch](README_de.md) | [Tiếng Việt](README_vi.md) | [বাংলা](README_bn.md) | [Türkçe](README_tr.md)
 
-## Modifiez ce que vous voulez. Gardez ce que vous aimez.
+## L’IA progresse. Vous gardez la main.
 
-Dessinez sur la vidéo pour indiquer les zones à modifier et à protéger. Comparez les versions et intégrez uniquement la partie que vous validez.
+Donnez à la mousse du robot les couleurs de l’arc-en-ciel et gardez son sourire intact. Dessinez sur la vidéo ce qui est difficile à décrire.
 
-**Votre abonnement IA peut vous faire économiser beaucoup par rapport à une API facturée à l’usage.**<br>
-Vous pouvez répéter les analyses de plans et demander des retouches dans votre application IA de bureau sans frais d’API supplémentaires dans la limite de votre forfait. La génération vidéo peut être facturée séparément.
+| [Utilisez votre abonnement IA](README_fr.md#subscription) | [Profitez des progrès de l’IA](README_fr.md#clients) | [Dirigez chaque image](README_fr.md#walkthrough) |
+| :--- | :--- | :--- |
+| Analysez les plans et demandez des retouches sans souscrire un abonnement supplémentaire au logiciel de montage. Dans la limite de votre forfait IA, vous ne payez pas de frais d’API supplémentaires. | Dès que Codex ou Claude Code propose un nouveau modèle ou outil, testez-le sur le même plan avec vos consignes et masques enregistrés. | Choisissez le passage et dessinez les zones à modifier et à protéger. Comparez les versions côte à côte et intégrez uniquement la zone validée. |
 
-[**▶ Voir l’animation de 20 s (anglais)**](assets/approve-en.mp4) · [Essayer l’exemple](assets/sample/Sail.zip) · [Comparer les coûts de l’abonnement et de l’API](README_fr.md#subscription)
+<sub>La génération vidéo peut être facturée séparément.</sub>
+
+[**▶ Voir l’animation de 20 s (anglais)**](assets/approve-en.mp4) · [Essayer l’exemple](assets/sample/Sail.zip) · [Comparer les frais mensuels de montage](README_fr.md#subscription)
 
 [**v0.4.10**](https://github.com/foldablezombie/rea-video-gui/releases/tag/v0.4.10) · [macOS (Apple Silicon)](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.10/rea-video-gui-0.4.10-macos-arm64.zip) · [Windows x64](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.10/rea-video-gui-0.4.10-windows-x64.zip) · [Linux x64](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.10/rea-video-gui-0.4.10-linux-x64.tar.gz)
 
@@ -19,7 +22,7 @@ Vous pouvez répéter les analyses de plans et demander des retouches dans votre
 
 Recréez une vidéo avec votre abonnement IA actuel. Cet éditeur indépendant ouvre le découpage de REA Video sur la timeline. Marquez les zones à modifier et à protéger, puis transmettez vos consignes à Capsule Cinema par votre agent IA de bureau.
 
-[**Comparatif des éditeurs vidéo IA**](README_fr.md#compare) · [Pourquoi utiliser votre abonnement actuel ?](README_fr.md#subscription) · [Guide en images](README_fr.md#walkthrough)
+[Pourquoi utiliser votre abonnement actuel ?](README_fr.md#subscription) · [Guide en images](README_fr.md#walkthrough)
 
 </div>
 
@@ -43,29 +46,17 @@ Installe https://github.com/foldablezombie/rea-video-gui sur mon ordinateur. Ins
 
 > L’approbation vidéo standard remplace toute l’image sur la plage choisie. Pour une retouche locale, vérifiez la zone protégée et les images d’ancrage avant d’approuver la zone sélectionnée.
 
-<a id="compare"></a>
-
-## Comparatif des éditeurs vidéo IA
-
-**Intégration directe** · L’éditeur ouvre le dossier `VIDEO.md` de REA Video et lance la version installée de Capsule Cinema pour vérifier `remake/jobs.json` sans générer de vidéo. La compatibilité avec le même agent IA ne suffit pas à confirmer une intégration.
-
-| Produit | REA Video | Capsule Cinema | Connexion IA | Usage principal | Dessin sur l’image | Contrôle et application |
-| --- | :---: | :---: | --- | --- | --- | --- |
-| [**rea-video-gui**](../AGENTS.md) | [✓ `VIDEO.md`](../app/projects.py) | [✓ `jobs.json`](../app/planning.py) | Codex Desktop / Claude Code · Demande à un agent de bureau | Analyse des plans, changement de personnages ou de gestes | Cible, forme, masques de retouche et de protection | Vérifier l’image clé et approuver la zone hors protections |
-| [Agentcut](https://github.com/deifos/Agentcut/blob/main/README.md) | Non vérifiée | Non vérifiée | Claude Code / Codex | Analyse et reconstruction avec Style Spy | Crayon sur l’aperçu | Comparer les images de référence au montage |
-| [Scarlet](https://github.com/Forward-Future/scarlet/blob/main/README.md) | Non vérifiée | Non vérifiée | Claude Code / Codex / Gemini | Montage de dialogues, extraction de style (alpha) | Dessins et cadres sur une image ou une plage | Comparer puis garder, réviser ou rejeter |
-| [CNEX Cut](https://www.cnexcut.com/assistant) | Non vérifiée | Non vérifiée | Claude Desktop / Claude Code (MCP) | Recherche de dialogues, montage et sous-titres | — | Voir les changements en direct et les annuler |
-| [Kadr](https://kadr.uk/en/) | Non vérifiée | Non vérifiée | Claude Code / Codex | Scripts et montage automatisés par chaîne | — | Modifier le projet avant le rendu |
-| [MakeMyClip](https://github.com/MakeMyClip/editor/blob/main/README.md) | Non vérifiée | Non vérifiée | Claude / Codex (MCP) | Montage par transcription, silences et sous-titres | — | Modifier et annuler dans le navigateur |
-| [ButterCut](https://buttercut.io/) | Non vérifiée | Non vérifiée | Claude | Dérushage et premier montage | — | Finaliser dans Premiere, Final Cut ou Resolve |
-
-Les noms ouvrent les sources officielles. « Non vérifiée » ou un tiret indique une fonction sans confirmation dans la source citée. Vérification du 2027-01-02.
+**Intégration directe** · L’éditeur ouvre le dossier [`VIDEO.md`](../app/projects.py) de REA Video et lance la version installée de Capsule Cinema pour vérifier [`remake/jobs.json`](../app/planning.py) sans générer de vidéo.
 
 <a id="subscription"></a>
 
 ## Pourquoi utiliser votre abonnement actuel ?
 
-Avec un éditeur qui impose une clé API facturée à l’usage, chaque révision peut augmenter la facture. **Avec rea-video-gui, collez la demande dans votre application IA de bureau et comparez le résultat sur la même timeline.** Les tâches couvertes par votre quota n’entraînent pas de frais d’API supplémentaires.
+Le logiciel de montage que j’ai essayé fonctionnait sans clé API, mais ses fonctions d’IA nécessitaient un abonnement payant distinct au logiciel.
+
+> Avec un abonnement distinct au logiciel de montage, mes dépenses mensuelles de montage vidéo représentaient **au moins 30 fois** ce que je dépensais en utilisant mon abonnement IA existant. L’écart dépend du forfait et du volume de travail.
+
+Avec rea-video-gui, collez la demande dans votre application IA de bureau et comparez le résultat sur la même timeline. Les tâches couvertes par votre quota n’entraînent pas de frais d’API supplémentaires.
 
 Le montage et la comparaison en local ne nécessitent aucun compte. Les limites de votre forfait s’appliquent et la génération vidéo peut être facturée séparément.
 
@@ -80,6 +71,14 @@ Le montage et la comparaison en local ne nécessitent aucun compte. Les limites 
 [Adam Holter](https://x.com/AdamHoltererer/status/2124931049327083971) · Priors (Nov 23) · [Flavio Copes](https://flaviocopes.com/best-value-ai-subscription/)
 
 Le minimum est de 5× pour OpenCode Go Plus. Certains calculs reprennent les tarifs d’autres modèles. Le coût de montage dépend du modèle et de votre usage.
+
+<a id="clients"></a>
+
+## Comment profiter des progrès de votre application IA dans un projet existant ?
+
+rea-video-gui enregistre les intervalles, les croquis et les masques dans le projet. Votre application IA gère le choix du modèle, le raisonnement et les outils. Collez la demande et le chemin local du fichier `request.json` dans un assistant capable de lire le dossier du projet.
+
+**Essayez un nouveau modèle sur le même plan.** Dans l’exemple du voilier, sélectionnez le passage de 2 à 4 secondes, peignez le ciel et protégez le bateau. Lorsqu’un nouveau modèle est disponible, renvoyez la demande enregistrée. Comparez les deux versions sur la même image et intégrez uniquement le ciel que vous préférez. Vous pouvez réutiliser les masques si l’application lit les fichiers du projet et renvoie un clip compatible.
 
 <a id="walkthrough"></a>
 

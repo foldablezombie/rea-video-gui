@@ -2,14 +2,17 @@
 
 [English](../README.md) | [한국어](README_ko.md) | [简体中文](README_zh.md) | [Русский](README_ru.md) | [日本語](README_ja.md) | [Español](README_es.md) | [Português](README_pt.md) | [Français](README_fr.md) | [Deutsch](README_de.md) | **Tiếng Việt** | [বাংলা](README_bn.md) | [Türkçe](README_tr.md)
 
-## Chỉnh đúng chỗ bạn muốn. Giữ lại điều bạn thích.
+## AI ngày càng thông minh. Bạn vẫn là người quyết định.
 
-Vẽ trực tiếp lên khung hình để đánh dấu vùng cần sửa và vùng cần bảo vệ. So sánh các phiên bản rồi chỉ ghép phần bạn chọn.
+Đổi bọt xà phòng trên đầu rô-bốt thành bảy sắc cầu vồng và giữ nguyên nụ cười. Hãy vẽ lên video những gì khó diễn tả bằng lời.
 
-**Gói AI hiện có có thể giúp bạn tiết kiệm đáng kể so với API tính phí theo mức sử dụng.**<br>
-Bạn có thể phân tích lại cảnh quay và yêu cầu chỉnh sửa nhiều lần trong ứng dụng AI trên máy tính mà không mất thêm phí API trong hạn mức của gói. Việc tạo video có thể phát sinh phí riêng.
+| [Dùng gói AI hiện có](README_vi.md#subscription) | [Tận dụng cải tiến của AI](README_vi.md#clients) | [Chỉ đạo từng khung hình](README_vi.md#walkthrough) |
+| :--- | :--- | :--- |
+| Phân tích cảnh và yêu cầu chỉnh sửa mà không cần mua thêm gói của ứng dụng dựng phim. Trong hạn mức gói AI, bạn không phải trả thêm phí API. | Khi Codex hoặc Claude Code có mô hình hay công cụ mới, hãy thử trên cùng một cảnh với chỉ dẫn và mặt nạ đã lưu. | Chọn đoạn phim, vẽ vùng cần sửa và vùng cần bảo vệ. Đặt các phiên bản cạnh nhau để so sánh rồi chỉ ghép phần bạn duyệt. |
 
-[**▶ Xem hoạt hình 20 giây (tiếng Anh)**](assets/approve-en.mp4) · [Thử dự án mẫu](assets/sample/Sail.zip) · [So sánh chi phí gói AI và API](README_vi.md#subscription)
+<sub>Việc tạo video có thể phát sinh phí riêng.</sub>
+
+[**▶ Xem hoạt hình 20 giây (tiếng Anh)**](assets/approve-en.mp4) · [Thử dự án mẫu](assets/sample/Sail.zip) · [So sánh chi phí chỉnh sửa video hằng tháng](README_vi.md#subscription)
 
 [**v0.4.10**](https://github.com/foldablezombie/rea-video-gui/releases/tag/v0.4.10) · [macOS (Apple Silicon)](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.10/rea-video-gui-0.4.10-macos-arm64.zip) · [Windows x64](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.10/rea-video-gui-0.4.10-windows-x64.zip) · [Linux x64](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.10/rea-video-gui-0.4.10-linux-x64.tar.gz)
 
@@ -19,7 +22,7 @@ Bạn có thể phân tích lại cảnh quay và yêu cầu chỉnh sửa nhi�
 
 Làm lại video bằng gói AI bạn đang dùng. Đây là dự án độc lập. Mở các cảnh do REA Video phân tích trên dòng thời gian, đánh dấu vùng cần sửa và vùng cần bảo vệ, rồi gửi yêu cầu đến Capsule Cinema qua tác nhân AI trên máy.
 
-[**So sánh các trình chỉnh sửa video bằng AI**](README_vi.md#compare) · [Vì sao nên dùng gói AI hiện tại?](README_vi.md#subscription) · [Hướng dẫn bằng hình ảnh](README_vi.md#walkthrough)
+[Vì sao nên dùng gói AI hiện tại?](README_vi.md#subscription) · [Hướng dẫn bằng hình ảnh](README_vi.md#walkthrough)
 
 </div>
 
@@ -43,29 +46,17 @@ Hãy cài https://github.com/foldablezombie/rea-video-gui trên máy của tôi.
 
 > Duyệt video thông thường thay toàn bộ khung hình trong đoạn đã chọn. Khi chỉ sửa một phần, hãy kiểm tra vùng bảo vệ và các khung hình neo trước khi duyệt vùng.
 
-<a id="compare"></a>
-
-## So sánh các trình chỉnh sửa video bằng AI
-
-**Tích hợp trực tiếp** · Trình chỉnh sửa mở gói `VIDEO.md` của REA Video và dùng Capsule Cinema đã cài để kiểm tra `remake/jobs.json` mà không tạo video. Việc dùng chung tác nhân AI chưa đủ để xác nhận tích hợp.
-
-| Sản phẩm | REA Video | Capsule Cinema | Kết nối AI | Tác vụ chính | Vẽ trên khung hình | Kiểm tra và áp dụng |
-| --- | :---: | :---: | --- | --- | --- | --- |
-| [**rea-video-gui**](../AGENTS.md) | [✓ `VIDEO.md`](../app/projects.py) | [✓ `jobs.json`](../app/planning.py) | Codex Desktop / Claude Code · Gửi yêu cầu cho tác nhân trên máy | Phân tích cảnh, đổi nhân vật và hành động | Đối tượng, hình dạng, mặt nạ sửa và bảo vệ | Kiểm tra khung hình chính rồi duyệt vùng đã loại trừ phần bảo vệ |
-| [Agentcut](https://github.com/deifos/Agentcut/blob/main/README.md) | Chưa xác nhận | Chưa xác nhận | Claude Code / Codex | Phân tích và dựng lại bằng Style Spy | Bút chì trên bản xem trước | So sánh bản tham chiếu và bản dựng cạnh nhau |
-| [Scarlet](https://github.com/Forward-Future/scarlet/blob/main/README.md) | Chưa xác nhận | Chưa xác nhận | Claude Code / Codex / Gemini | Dựng hội thoại, trích xuất phong cách (alpha) | Vẽ và khoanh trên khung hình hoặc đoạn | So sánh, giữ, sửa lại hoặc từ chối |
-| [CNEX Cut](https://www.cnexcut.com/assistant) | Chưa xác nhận | Chưa xác nhận | Claude Desktop / Claude Code (MCP) | Tìm lời thoại, xếp đoạn và thêm phụ đề | — | Xem ngay trên dòng thời gian và hoàn tác |
-| [Kadr](https://kadr.uk/en/) | Chưa xác nhận | Chưa xác nhận | Claude Code / Codex | Tự động viết kịch bản và dựng theo cấu hình kênh | — | Chỉnh dự án trước khi kết xuất |
-| [MakeMyClip](https://github.com/MakeMyClip/editor/blob/main/README.md) | Chưa xác nhận | Chưa xác nhận | Claude / Codex (MCP) | Dựng theo bản chép lời, cắt khoảng lặng, phụ đề | — | Chỉnh hoặc hoàn tác trong trình duyệt |
-| [ButterCut](https://buttercut.io/) | Chưa xác nhận | Chưa xác nhận | Claude | Phân loại tư liệu và dựng thô | — | Hoàn thiện trong Premiere, Final Cut hoặc Resolve |
-
-Tên sản phẩm dẫn đến tài liệu chính thức. “Chưa xác nhận” hoặc dấu gạch ngang nghĩa là nguồn chưa xác nhận tính năng. Ngày kiểm tra 2027-01-02.
+**Tích hợp trực tiếp** · Trình chỉnh sửa mở gói [`VIDEO.md`](../app/projects.py) của REA Video và dùng Capsule Cinema đã cài để kiểm tra [`remake/jobs.json`](../app/planning.py) mà không tạo video.
 
 <a id="subscription"></a>
 
 ## Vì sao nên dùng gói AI hiện tại?
 
-Nếu trình chỉnh sửa chỉ hỗ trợ khóa API tính phí theo mức sử dụng, mỗi lần sửa có thể tốn thêm tiền. **Với rea-video-gui, bạn dán yêu cầu vào ứng dụng AI trên máy và so sánh kết quả trên cùng dòng thời gian.** Tác vụ trong hạn mức gói không tốn thêm phí API.
+Ứng dụng dựng phim tôi từng dùng không yêu cầu khóa API, nhưng để sử dụng các tính năng AI, tôi phải đăng ký thêm gói trả phí riêng của ứng dụng.
+
+> Khi đăng ký thêm gói riêng của ứng dụng chỉnh sửa video, chi phí chỉnh sửa hằng tháng của tôi **cao gấp ít nhất 30 lần** so với khi dùng gói AI sẵn có. Mức chênh lệch tùy thuộc vào gói dịch vụ và khối lượng công việc.
+
+Với rea-video-gui, bạn dán yêu cầu vào ứng dụng AI trên máy và so sánh kết quả trên cùng dòng thời gian. Tác vụ trong hạn mức gói không tốn thêm phí API.
 
 Bạn không cần tài khoản để chỉnh sửa và so sánh trên máy. Hạn mức của gói AI vẫn áp dụng và việc tạo video có thể tính phí riêng.
 
@@ -80,6 +71,14 @@ Khi dùng hết hạn mức, biểu đồ ước tính mỗi đô la thuê bao t
 [Adam Holter](https://x.com/AdamHoltererer/status/2124931049327083971) · Priors (Nov 23) · [Flavio Copes](https://flaviocopes.com/best-value-ai-subscription/)
 
 Mức thấp nhất là 5× với OpenCode Go Plus. Một số ước tính dùng giá của mô hình khác. Chi phí chỉnh sửa phụ thuộc vào mô hình và mức sử dụng.
+
+<a id="clients"></a>
+
+## Làm sao tận dụng cải tiến của ứng dụng AI trong dự án hiện có?
+
+rea-video-gui lưu khoảng thời gian, bản phác thảo và mặt nạ trong dự án. Ứng dụng AI phụ trách chọn mô hình, suy luận và sử dụng công cụ. Dán yêu cầu kèm đường dẫn tệp `request.json` trên máy vào trợ lý có quyền đọc thư mục dự án.
+
+**Thử mô hình mới trên cùng một cảnh.** Trong ví dụ thuyền buồm, chọn đoạn từ giây 2 đến giây 4, tô bầu trời và bảo vệ con thuyền. Khi ứng dụng có mô hình mới, gửi lại yêu cầu đã lưu. So sánh hai kết quả tại cùng một khung hình và chỉ ghép phần bầu trời bạn thích. Bạn có thể dùng lại mặt nạ nếu ứng dụng đọc được tệp dự án và trả về đoạn phim tương thích.
 
 <a id="walkthrough"></a>
 

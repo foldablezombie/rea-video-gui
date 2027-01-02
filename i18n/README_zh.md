@@ -2,14 +2,17 @@
 
 [English](../README.md) | [한국어](README_ko.md) | **简体中文** | [Русский](README_ru.md) | [日本語](README_ja.md) | [Español](README_es.md) | [Português](README_pt.md) | [Français](README_fr.md) | [Deutsch](README_de.md) | [Tiếng Việt](README_vi.md) | [বাংলা](README_bn.md) | [Türkçe](README_tr.md)
 
-## 只改想改的地方，留下喜欢的画面。
+## AI 不断进步，创作由你掌控。
 
-直接在视频画面上标出要修改和保护的区域。并排比较结果，只合成你满意的部分。
+把机器人头上的泡沫变成彩虹色，保留它的微笑。难以用语言描述的细节，直接在视频上画出来。
 
-**用好已有的 AI 订阅，可以大幅节省按量计费的 API 费用。**<br>
-在已订阅的桌面 AI 应用里反复分析镜头、提出修改，只要在套餐额度内，就无需另付 API 费用。生成视频可能另行收费。
+| [用好已有的 AI 订阅](README_zh.md#subscription) | [用上 AI 应用的新能力](README_zh.md#clients) | [逐帧掌控细节](README_zh.md#walkthrough) |
+| :--- | :--- | :--- |
+| 无需额外订阅剪辑软件，即可用现有的 AI 应用分析镜头、提出修改。套餐额度内无需另付 API 费用。 | Codex 或 Claude Code 推出新模型或工具时，可以用保存的指令和蒙版重新尝试同一个镜头。 | 选定时间段，画出修改区和保护区。并排比较结果，只合成你认可的部分。 |
 
-[**▶ 观看 20 秒动画（英语）**](assets/approve-en.mp4) · [下载示例](assets/sample/Sail.zip) · [对比订阅与 API 费用](README_zh.md#subscription)
+<sub>生成视频可能另行收费。</sub>
+
+[**▶ 观看 20 秒动画（英语）**](assets/approve-en.mp4) · [下载示例](assets/sample/Sail.zip) · [比较每月视频剪辑费用](README_zh.md#subscription)
 
 [**v0.4.10**](https://github.com/foldablezombie/rea-video-gui/releases/tag/v0.4.10) · [macOS (Apple Silicon)](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.10/rea-video-gui-0.4.10-macos-arm64.zip) · [Windows x64](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.10/rea-video-gui-0.4.10-windows-x64.zip) · [Linux x64](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.10/rea-video-gui-0.4.10-linux-x64.tar.gz)
 
@@ -19,7 +22,7 @@
 
 用已订阅的 AI 应用翻拍视频。 rea-video-gui 是独立开发的编辑器。在时间线上打开 REA Video 的镜头分析，标出要修改和保护的区域，再通过桌面 AI 智能体将制作要求交给 Capsule Cinema。
 
-[**AI 视频编辑工具对比**](README_zh.md#compare) · [为什么使用现有的 AI 订阅？](README_zh.md#subscription) · [看图操作](README_zh.md#walkthrough)
+[为什么使用现有的 AI 订阅？](README_zh.md#subscription) · [看图操作](README_zh.md#walkthrough)
 
 </div>
 
@@ -43,29 +46,17 @@
 
 > 常规视频批准会替换所选时段的整个画面。局部修改时，请先在蒙版审核中检查保护区和锚点帧，再批准所选区域。
 
-<a id="compare"></a>
-
-## AI 视频编辑工具对比
-
-**直接集成** · 编辑器能打开 REA Video 的 `VIDEO.md` 分析包，并调用已安装的 Capsule Cinema 预检 `remake/jobs.json`，无需生成视频。仅支持相同的 AI 智能体不足以确认直接集成。
-
-| 产品 | REA Video | Capsule Cinema | AI 连接方式 | 主要用途 | 画面标注 | 审核与应用 |
-| --- | :---: | :---: | --- | --- | --- | --- |
-| [**rea-video-gui**](../AGENTS.md) | [✓ `VIDEO.md`](../app/projects.py) | [✓ `jobs.json`](../app/planning.py) | Codex Desktop / Claude Code · 向桌面智能体发送请求 | 分析原片，替换角色或动作 | 区分指向、形状、修改和保护蒙版 | 审核关键帧，排除保护区后批准所选区域 |
-| [Agentcut](https://github.com/deifos/Agentcut/blob/main/README.md) | 未确认 | 未确认 | Claude Code / Codex | 用 Style Spy 分析并重建剪辑 | 在预览中用铅笔标注 | 并排对比参考帧和编辑结果 |
-| [Scarlet](https://github.com/Forward-Future/scarlet/blob/main/README.md) | 未确认 | 未确认 | Claude Code / Codex / Gemini | 对白剪辑、风格提取（Alpha） | 在帧或区间内画线、框选、指示 | 对比前后，保留、修改或拒绝 |
-| [CNEX Cut](https://www.cnexcut.com/assistant) | 未确认 | 未确认 | Claude Desktop / Claude Code (MCP) | 检索对白、排列片段、加字幕 | — | 实时查看时间线并撤销 |
-| [Kadr](https://kadr.uk/en/) | 未确认 | 未确认 | Claude Code / Codex | 用频道预设自动编写脚本和剪辑 | — | 渲染前手动修改项目 |
-| [MakeMyClip](https://github.com/MakeMyClip/editor/blob/main/README.md) | 未确认 | 未确认 | Claude / Codex (MCP) | 按转录稿剪辑、去除静音、加字幕 | — | 在浏览器时间线上修改或撤销 |
-| [ButterCut](https://buttercut.io/) | 未确认 | 未确认 | Claude | 整理素材并粗剪 | — | 在 Premiere、Final Cut 或 Resolve 中完成 |
-
-点击产品名可查看官方文档。“未确认”和横线表示所引文档未说明此功能。核对日期 2027-01-02.
+**直接集成** · 编辑器能打开 REA Video 的 [`VIDEO.md`](../app/projects.py) 分析包，并调用已安装的 Capsule Cinema 预检 [`remake/jobs.json`](../app/planning.py)，无需生成视频。
 
 <a id="subscription"></a>
 
 ## 为什么使用现有的 AI 订阅？
 
-如果编辑器只能通过按量收费的 API 密钥接入 AI，反复分析和修改就会累积费用。**在 rea-video-gui 中，你可以把请求粘贴到已订阅的桌面 AI 应用，再回到同一时间线比较结果。** 任务在剩余额度内时，无需另付 API 费用。
+我用过的一款视频编辑软件不需要 API 密钥，但要使用它的 AI 功能，就得另外订阅软件自己的付费套餐。
+
+> 我对比了自己每月的视频剪辑开支，单独订阅剪辑软件时的费用是使用已有 AI 订阅时的 **30 倍以上**。实际差距取决于套餐和工作量。
+
+在 rea-video-gui 中，你可以把请求粘贴到已订阅的桌面 AI 应用，再回到同一时间线比较结果。 任务在剩余额度内时，无需另付 API 费用。
 
 本地编辑和对比无需账号。AI 应用仍有用量限制，生成视频可能另收费。
 
@@ -80,6 +71,14 @@
 [Adam Holter](https://x.com/AdamHoltererer/status/2124931049327083971) · Priors (Nov 23) · [Flavio Copes](https://flaviocopes.com/best-value-ai-subscription/)
 
 全表范围为 **5–77 倍**，最低为 OpenCode Go Plus 的 5 倍。部分数值借用了其他模型的价格。这些是用满套餐额度时的估算，实际剪辑成本取决于模型和用量。
+
+<a id="clients"></a>
+
+## 如何把 AI 应用的新能力用在已有项目上？
+
+rea-video-gui 在项目中保存时间范围、草图和蒙版。模型选择、推理和工具调用由你选用的 AI 应用负责。将请求和本地 `request.json` 路径一起粘贴到能读取项目文件夹的应用中。
+
+**用新模型重做同一个镜头。** 在帆船示例中选中第 2 至第 4 秒，涂出天空并保护帆船。应用推出新模型后，再次发送保存的请求。对照两个版本的同一帧，只合成你更喜欢的天空。只要应用能读取项目文件并返回兼容的片段，就无需重画蒙版。
 
 <a id="walkthrough"></a>
 

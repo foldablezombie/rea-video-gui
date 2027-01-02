@@ -2,14 +2,17 @@
 
 [English](../README.md) | [한국어](README_ko.md) | [简体中文](README_zh.md) | [Русский](README_ru.md) | [日本語](README_ja.md) | [Español](README_es.md) | [Português](README_pt.md) | [Français](README_fr.md) | **Deutsch** | [Tiếng Việt](README_vi.md) | [বাংলা](README_bn.md) | [Türkçe](README_tr.md)
 
-## Ändere, was du willst. Behalte, was du liebst.
+## Die KI wird besser. Du behältst die Kontrolle.
 
-Zeichne direkt ins Videobild, was du ändern und was du schützen möchtest. Vergleiche die Varianten und übernimm nur den gewünschten Bereich.
+Gib dem Roboter Schaum in Regenbogenfarben und lass ihm sein Lächeln. Zeichne direkt ins Video, was sich schwer in Worte fassen lässt.
 
-**Mit deinem bestehenden KI-Abo kannst du gegenüber einer nutzungsbasierten API deutlich sparen.**<br>
-Du kannst in deiner KI-Desktop-App eine Szene mehrfach analysieren lassen und Änderungen anfordern. Innerhalb deines Kontingents fallen dafür keine zusätzlichen API-Gebühren an. Die Videogenerierung kann extra kosten.
+| [Bestehendes KI-Abo nutzen](README_de.md#subscription) | [Neue KI-Funktionen nutzen](README_de.md#clients) | [Bild für Bild Regie führen](README_de.md#walkthrough) |
+| :--- | :--- | :--- |
+| Analysiere Szenen und fordere Änderungen an, ohne ein zusätzliches Abo für den Editor abzuschließen. Innerhalb deines KI-Kontingents fallen keine weiteren API-Gebühren an. | Sobald Codex oder Claude Code neue Modelle oder Werkzeuge anbietet, kannst du sie mit deinen gespeicherten Anweisungen und Masken an derselben Szene testen. | Wähle den Zeitraum und markiere Änderungen und Schutzbereiche. Vergleiche Varianten nebeneinander und übernimm nur den freigegebenen Bereich. |
 
-[**▶ 20-Sekunden-Animation ansehen (Englisch)**](assets/approve-en.mp4) · [Beispiel ausprobieren](assets/sample/Sail.zip) · [Abo- und API-Kosten vergleichen](README_de.md#subscription)
+<sub>Die Videogenerierung kann extra kosten.</sub>
+
+[**▶ 20-Sekunden-Animation ansehen (Englisch)**](assets/approve-en.mp4) · [Beispiel ausprobieren](assets/sample/Sail.zip) · [Monatliche Schnittkosten vergleichen](README_de.md#subscription)
 
 [**v0.4.10**](https://github.com/foldablezombie/rea-video-gui/releases/tag/v0.4.10) · [macOS (Apple Silicon)](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.10/rea-video-gui-0.4.10-macos-arm64.zip) · [Windows x64](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.10/rea-video-gui-0.4.10-windows-x64.zip) · [Linux x64](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.10/rea-video-gui-0.4.10-linux-x64.tar.gz)
 
@@ -19,7 +22,7 @@ Du kannst in deiner KI-Desktop-App eine Szene mehrfach analysieren lassen und Ä
 
 Gestalte Videos mit deinem bestehenden KI-Abo neu. Dieser unabhängig entwickelte Editor zeigt die von REA Video erkannten Einstellungen auf der Zeitleiste. Markiere Änderungen und Schutzbereiche und übergib den Auftrag über deinen KI-Desktop-Agenten an Capsule Cinema.
 
-[**KI-Videoeditoren im Vergleich**](README_de.md#compare) · [Warum dein bestehendes KI-Abo nutzen?](README_de.md#subscription) · [Anleitung in Bildern](README_de.md#walkthrough)
+[Warum dein bestehendes KI-Abo nutzen?](README_de.md#subscription) · [Anleitung in Bildern](README_de.md#walkthrough)
 
 </div>
 
@@ -43,29 +46,17 @@ Installiere https://github.com/foldablezombie/rea-video-gui auf meinem Rechner. 
 
 > Die normale Videofreigabe ersetzt das ganze Bild im ausgewählten Zeitraum. Prüfe für Teiländerungen den Schutzbereich und die Ankerbilder, bevor du die Auswahl freigibst.
 
-<a id="compare"></a>
-
-## KI-Videoeditoren im Vergleich
-
-**Direkte Integration** · Der Editor öffnet das `VIDEO.md`-Paket von REA Video und prüft `remake/jobs.json` mit dem lokal installierten Capsule Cinema, ohne Videos zu erzeugen. Die Unterstützung desselben KI-Agenten allein belegt keine Integration.
-
-| Produkt | REA Video | Capsule Cinema | KI-Anbindung | Schwerpunkt | Zeichnen im Bild | Prüfen und übernehmen |
-| --- | :---: | :---: | --- | --- | --- | --- |
-| [**rea-video-gui**](../AGENTS.md) | [✓ `VIDEO.md`](../app/projects.py) | [✓ `jobs.json`](../app/planning.py) | Codex Desktop / Claude Code · Auftrag an Desktop-Agenten | Einstellungen analysieren, Figuren und Aktionen ändern | Ziel, Form, Bearbeitungs- und Schutzmasken | Schlüsselbild prüfen und Bereich außerhalb der Schutzmaske freigeben |
-| [Agentcut](https://github.com/deifos/Agentcut/blob/main/README.md) | Unbestätigt | Unbestätigt | Claude Code / Codex | Analyse und Nachbau mit Style Spy | Stift in der Vorschau | Referenz und Schnitt nebeneinander vergleichen |
-| [Scarlet](https://github.com/Forward-Future/scarlet/blob/main/README.md) | Unbestätigt | Unbestätigt | Claude Code / Codex / Gemini | Dialogschnitt und Stilextraktion (Alpha) | Zeichnen und Einrahmen in Bild oder Zeitraum | Vergleichen, behalten, überarbeiten oder ablehnen |
-| [CNEX Cut](https://www.cnexcut.com/assistant) | Unbestätigt | Unbestätigt | Claude Desktop / Claude Code (MCP) | Dialogsuche, Clipanordnung und Untertitel | — | Änderungen live sehen und rückgängig machen |
-| [Kadr](https://kadr.uk/en/) | Unbestätigt | Unbestätigt | Claude Code / Codex | Skripte und Schnitt pro Kanal automatisieren | — | Projekt vor dem Rendern anpassen |
-| [MakeMyClip](https://github.com/MakeMyClip/editor/blob/main/README.md) | Unbestätigt | Unbestätigt | Claude / Codex (MCP) | Transkriptschnitt, Pausen und Untertitel | — | Im Browser anpassen oder rückgängig machen |
-| [ButterCut](https://buttercut.io/) | Unbestätigt | Unbestätigt | Claude | Material sichten und Rohschnitt erstellen | — | In Premiere, Final Cut oder Resolve fertigstellen |
-
-Die Produktnamen führen zu den offiziellen Quellen. „Unbestätigt“ oder ein Strich bedeutet, dass die Quelle die Funktion nicht bestätigt. Stand 2027-01-02.
+**Direkte Integration** · Der Editor öffnet das [`VIDEO.md`](../app/projects.py)-Paket von REA Video und prüft [`remake/jobs.json`](../app/planning.py) mit dem lokal installierten Capsule Cinema, ohne Videos zu erzeugen.
 
 <a id="subscription"></a>
 
 ## Warum dein bestehendes KI-Abo nutzen?
 
-Wenn ein Editor nur kostenpflichtige API-Schlüssel unterstützt, kann jede Überarbeitung die Rechnung erhöhen. **Mit rea-video-gui fügst du den Auftrag in deine KI-Desktop-App ein und vergleichst das Ergebnis auf derselben Zeitleiste.** Für Aufgaben innerhalb deines Kontingents fallen keine zusätzlichen API-Gebühren an.
+Für den Videoeditor, den ich ausprobiert habe, brauchte ich keinen API-Schlüssel. Die KI-Funktionen erforderten aber ein eigenes kostenpflichtiges Abo für den Editor.
+
+> Mit einem separaten Editor-Abo habe ich pro Monat für den Videoschnitt **mindestens 30-mal so viel** ausgegeben wie mit meinem bestehenden KI-Abo. Der tatsächliche Unterschied hängt von deinem Tarif und Arbeitsaufwand ab.
+
+Mit rea-video-gui fügst du den Auftrag in deine KI-Desktop-App ein und vergleichst das Ergebnis auf derselben Zeitleiste. Für Aufgaben innerhalb deines Kontingents fallen keine zusätzlichen API-Gebühren an.
 
 Für den lokalen Schnitt und Vergleich brauchst du kein Konto. Die Grenzen deines Abos gelten weiterhin. Für die Videoerzeugung können zusätzliche Kosten anfallen.
 
@@ -80,6 +71,14 @@ Bei voller Nutzung entspricht ein Dollar Abogebühr laut Grafik 10 Dollar API-Nu
 [Adam Holter](https://x.com/AdamHoltererer/status/2124931049327083971) · Priors (Nov 23) · [Flavio Copes](https://flaviocopes.com/best-value-ai-subscription/)
 
 Der niedrigste Wert liegt bei 5× für OpenCode Go Plus. Einige Schätzungen verwenden die Preise anderer Modelle. Die tatsächlichen Schnittkosten hängen vom Modell und der Nutzung ab.
+
+<a id="clients"></a>
+
+## Wie nutzt du Verbesserungen deiner KI-App in bestehenden Projekten?
+
+rea-video-gui speichert Zeitbereiche, Skizzen und Masken im Projekt. Deine KI-App übernimmt die Modellauswahl, die Verarbeitung der Anweisungen und den Einsatz von Werkzeugen. Füge den Auftrag und den lokalen Pfad zu `request.json` in einen Assistenten ein, der den Projektordner lesen kann.
+
+**Teste ein neues Modell an derselben Szene.** Wähle im Segelboot-Beispiel die Sekunden 2 bis 4, male den Himmel aus und schütze das Boot. Sobald ein neues Modell verfügbar ist, sende den gespeicherten Auftrag erneut. Vergleiche beide Varianten am selben Einzelbild und übernimm nur den Himmel, der dir besser gefällt. Solange die App deine Projektdateien lesen und einen kompatiblen Clip liefern kann, kannst du die Masken weiterverwenden.
 
 <a id="walkthrough"></a>
 

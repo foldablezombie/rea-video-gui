@@ -2,14 +2,17 @@
 
 [English](../README.md) | [한국어](README_ko.md) | [简体中文](README_zh.md) | [Русский](README_ru.md) | [日本語](README_ja.md) | [Español](README_es.md) | [Português](README_pt.md) | [Français](README_fr.md) | [Deutsch](README_de.md) | [Tiếng Việt](README_vi.md) | [বাংলা](README_bn.md) | **Türkçe**
 
-## İstediğinizi değiştirin. Sevdiğiniz ayrıntıları koruyun.
+## Yapay zekâ gelişir. Kontrol sizde kalır.
 
-Değiştirmek ve korumak istediğiniz alanları doğrudan video karesine çizin. Sürümleri karşılaştırın ve yalnızca onayladığınız kısmı uygulayın.
+Robotun köpükleri gökkuşağı renklerine bürünsün, gülümsemesi aynı kalsın. Sözcüklerle anlatması zor ayrıntıları videonun üzerine çizin.
 
-**Mevcut yapay zekâ aboneliğinizle kullanım başına ücret alan bir API’ye kıyasla önemli ölçüde tasarruf edebilirsiniz.**<br>
-Masaüstü yapay zekâ uygulamanızda bir sahneyi defalarca analiz ettirip düzeltme isteyebilirsiniz. Abonelik kotanız dahilinde bu işlemler için ek API ücreti ödemezsiniz. Video üretimi ayrıca ücretlendirilebilir.
+| [Mevcut yapay zekâ aboneliğinizi kullanın](README_tr.md#subscription) | [Yeni özelliklerden yararlanın](README_tr.md#clients) | [Her kareyi yönetin](README_tr.md#walkthrough) |
+| :--- | :--- | :--- |
+| Düzenleyiciye ayrıca abone olmadan sahneleri analiz edin ve düzeltme isteyin. Yapay zekâ aboneliğinizin kotası dahilinde ek API ücreti ödemezsiniz. | Codex veya Claude Code yeni bir model ya da araç sunduğunda, kaydettiğiniz talimatlar ve maskelerle aynı sahnede deneyebilirsiniz. | Zaman aralığını seçin, değişecek ve korunacak alanları çizin. Sonuçları yan yana karşılaştırıp yalnızca onayladığınız alanı uygulayın. |
 
-[**▶ 20 saniyelik animasyonu izleyin (İngilizce)**](assets/approve-en.mp4) · [Örneği deneyin](assets/sample/Sail.zip) · [Abonelik ve API ücretlerini karşılaştırın](README_tr.md#subscription)
+<sub>Video üretimi ayrıca ücretlendirilebilir.</sub>
+
+[**▶ 20 saniyelik animasyonu izleyin (İngilizce)**](assets/approve-en.mp4) · [Örneği deneyin](assets/sample/Sail.zip) · [Aylık video düzenleme maliyetlerini karşılaştırın](README_tr.md#subscription)
 
 [**v0.4.10**](https://github.com/foldablezombie/rea-video-gui/releases/tag/v0.4.10) · [macOS (Apple Silicon)](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.10/rea-video-gui-0.4.10-macos-arm64.zip) · [Windows x64](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.10/rea-video-gui-0.4.10-windows-x64.zip) · [Linux x64](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.10/rea-video-gui-0.4.10-linux-x64.tar.gz)
 
@@ -19,7 +22,7 @@ Masaüstü yapay zekâ uygulamanızda bir sahneyi defalarca analiz ettirip düze
 
 Mevcut yapay zekâ aboneliğinizle videoyu yeniden oluşturun. Bağımsız olarak geliştirilen bu düzenleyicide REA Video tarafından analiz edilen planları zaman çizelgesinde açın. Değişecek ve korunacak alanları işaretleyip talimatları masaüstü yapay zekâ aracınız üzerinden Capsule Cinema’ya iletin.
 
-[**Yapay zekâ destekli video düzenleyicileri**](README_tr.md#compare) · [Neden mevcut aboneliğinizi kullanmalısınız?](README_tr.md#subscription) · [Görsel kılavuz](README_tr.md#walkthrough)
+[Neden mevcut aboneliğinizi kullanmalısınız?](README_tr.md#subscription) · [Görsel kılavuz](README_tr.md#walkthrough)
 
 </div>
 
@@ -43,29 +46,17 @@ https://github.com/foldablezombie/rea-video-gui projesini bilgisayarıma kur. RE
 
 > Standart video onayı seçili aralıktaki tüm kareyi değiştirir. Kısmi değişiklik için alanı onaylamadan önce korunan alanı ve referans karelerini inceleyin.
 
-<a id="compare"></a>
-
-## Yapay zekâ destekli video düzenleyicileri
-
-**Doğrudan entegrasyon** · Düzenleyici REA Video’nun `VIDEO.md` paketini açar ve bilgisayarda kurulu Capsule Cinema ile video üretmeden `remake/jobs.json` dosyasını denetler. Aynı yapay zekâ aracısını desteklemek tek başına entegrasyonu doğrulamaz.
-
-| Ürün | REA Video | Capsule Cinema | Yapay zekâ bağlantısı | Temel işlev | Kareye çizim | İnceleme ve uygulama |
-| --- | :---: | :---: | --- | --- | --- | --- |
-| [**rea-video-gui**](../AGENTS.md) | [✓ `VIDEO.md`](../app/projects.py) | [✓ `jobs.json`](../app/planning.py) | Codex Desktop / Claude Code · Masaüstü aracısına istek | Plan analizi, karakter ve hareket değişikliği | Hedef, şekil, düzenleme ve koruma maskeleri | Ana kareyi inceleyip korunan kısım dışındaki alanı onaylama |
-| [Agentcut](https://github.com/deifos/Agentcut/blob/main/README.md) | Doğrulanmadı | Doğrulanmadı | Claude Code / Codex | Style Spy ile kurgu analizi ve yeniden oluşturma | Önizlemede kalem | Referans ve kurguyu yan yana karşılaştırma |
-| [Scarlet](https://github.com/Forward-Future/scarlet/blob/main/README.md) | Doğrulanmadı | Doğrulanmadı | Claude Code / Codex / Gemini | Diyalog düzenleme ve stil çıkarma (alfa) | Kareye veya aralığa çizim ve kutu ekleme | Karşılaştırma, kabul, düzeltme veya ret |
-| [CNEX Cut](https://www.cnexcut.com/assistant) | Doğrulanmadı | Doğrulanmadı | Claude Desktop / Claude Code (MCP) | Diyalog arama, klip sıralama ve altyazı | — | Değişiklikleri anında görme ve geri alma |
-| [Kadr](https://kadr.uk/en/) | Doğrulanmadı | Doğrulanmadı | Claude Code / Codex | Kanal ayarlarıyla otomatik senaryo ve kurgu | — | Dışa aktarmadan önce elle düzenleme |
-| [MakeMyClip](https://github.com/MakeMyClip/editor/blob/main/README.md) | Doğrulanmadı | Doğrulanmadı | Claude / Codex (MCP) | Metinden kurgu, sessizlik kesme ve altyazı | — | Tarayıcıda düzenleme ve geri alma |
-| [ButterCut](https://buttercut.io/) | Doğrulanmadı | Doğrulanmadı | Claude | Çekimleri sınıflandırma ve kaba kurgu | — | Premiere, Final Cut veya Resolve’da tamamlama |
-
-Ürün adları resmi kaynaklara yönlendirir. “Doğrulanmadı” veya çizgi, özelliğin ilgili kaynakta doğrulanamadığı anlamına gelir. Kontrol tarihi 2027-01-02.
+**Doğrudan entegrasyon** · Düzenleyici REA Video’nun [`VIDEO.md`](../app/projects.py) paketini açar ve bilgisayarda kurulu Capsule Cinema ile video üretmeden [`remake/jobs.json`](../app/planning.py) dosyasını denetler.
 
 <a id="subscription"></a>
 
 ## Neden mevcut aboneliğinizi kullanmalısınız?
 
-Yalnızca kullanıma göre ücretlendirilen API anahtarlarını destekleyen düzenleyicilerde her düzeltme ek ücret getirebilir. **rea-video-gui ile talebi masaüstü yapay zekâ uygulamanıza yapıştırıp sonucu aynı zaman çizelgesinde karşılaştırırsınız.** Kota dahilindeki işler için ek API ücreti ödemezsiniz.
+Denediğim video düzenleyicisi API anahtarı gerektirmiyordu ancak yapay zekâ özelliklerini kullanmak için uygulamanın kendi ücretli planına ayrıca abone olmam gerekiyordu.
+
+> Düzenleyiciye ayrıca abone olduğumda video düzenleme için yaptığım aylık harcama, mevcut yapay zekâ aboneliğimi kullanırken harcadığım tutarın **en az 30 katıydı**. Aradaki fark plana ve iş yüküne göre değişir.
+
+rea-video-gui ile talebi masaüstü yapay zekâ uygulamanıza yapıştırıp sonucu aynı zaman çizelgesinde karşılaştırırsınız. Kota dahilindeki işler için ek API ücreti ödemezsiniz.
 
 Yerel düzenleme ve karşılaştırma için hesap gerekmez. Abonelik sınırları geçerlidir ve video üretimi ek ücrete tabi olabilir.
 
@@ -80,6 +71,14 @@ Kota tamamen kullanıldığında grafiğe göre her abonelik doları OpenCode Go
 [Adam Holter](https://x.com/AdamHoltererer/status/2124931049327083971) · Priors (Nov 23) · [Flavio Copes](https://flaviocopes.com/best-value-ai-subscription/)
 
 En düşük değer OpenCode Go Plus için 5×. Bazı tahminlerde başka modellerin fiyatları kullanılmıştır. Gerçek düzenleme maliyeti modele ve kullanıma bağlıdır.
+
+<a id="clients"></a>
+
+## Mevcut projenizde yapay zekâ uygulamasındaki yeniliklerden nasıl yararlanırsınız?
+
+rea-video-gui zaman aralıklarını, çizimleri ve maskeleri projeye kaydeder. Model seçimi, akıl yürütme ve araç kullanımı yapay zekâ uygulamasına aittir. İsteği ve yerel `request.json` dosyasının yolunu proje klasörünü okuyabilen bir asistana gönderin.
+
+**Aynı sahnede yeni bir model deneyin.** Yelkenli örneğinde 2–4 saniye aralığını seçin, gökyüzünü boyayın ve tekneyi koruyun. Yeni bir model kullanıma sunulduğunda kaydettiğiniz isteği tekrar gönderin. İki sonucu aynı karede karşılaştırın ve yalnızca beğendiğiniz gökyüzünü uygulayın. Uygulama proje dosyalarını okuyup uyumlu bir klip döndürebildiği sürece maskeleri yeniden kullanabilirsiniz.
 
 <a id="walkthrough"></a>
 
