@@ -2,13 +2,22 @@
 
 [English](../README.md) | [한국어](README_ko.md) | [简体中文](README_zh.md) | [Русский](README_ru.md) | **日本語** | [Español](README_es.md) | [Português](README_pt.md) | [Français](README_fr.md) | [Deutsch](README_de.md) | [Tiếng Việt](README_vi.md) | [বাংলা](README_bn.md) | [Türkçe](README_tr.md)
 
-**[REA Video](https://github.com/JuneYaooo/rea-video) と [Capsule Cinema](https://github.com/JuneYaooo/capsule-cinema) のための専用 GUI**
+## 変えたいところだけ変えて、お気に入りのシーンはそのままに。
+
+映像に直接描いて、変更する範囲と保護する範囲を指定。候補を並べて比較し、気に入った部分だけを合成できます。
+
+**契約中の AI サブスクリプションを活用すると、従量課金の API に比べて費用を大幅に抑えられます。**<br>
+デスクトップの AI アプリでカットの分析や修正依頼を繰り返しても、プランの利用枠内なら追加の API 料金はかかりません。動画生成には別途料金がかかる場合があります。
+
+[**▶ 20 秒のアニメを見る（英語）**](assets/approve-en.mp4) · [サンプルを入手](assets/sample/Sail.zip) · [サブスクと API の料金比較](README_ja.md#subscription)
+
+[**v0.4.10**](https://github.com/foldablezombie/rea-video-gui/releases/tag/v0.4.10) · [macOS (Apple Silicon)](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.10/rea-video-gui-0.4.10-macos-arm64.zip) · [Windows x64](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.10/rea-video-gui-0.4.10-windows-x64.zip) · [Linux x64](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.10/rea-video-gui-0.4.10-linux-x64.tar.gz)
 
 [![rea-video-gui 0.4.8 · 原版と差し替え映像の比較画面。2〜4秒に小道具と動作の指示があります](assets/editor-ja.png)](assets/editor-ja.png)
 
-契約中の AI アプリで動画をリメイク。 独立して開発されたエディターです。REA Video の解析結果をタイムラインで開き、変更箇所と保護範囲を描き分けて、デスクトップ AI エージェント経由で Capsule Cinema に制作を依頼できます。
+**[REA Video](https://github.com/JuneYaooo/rea-video) と [Capsule Cinema](https://github.com/JuneYaooo/capsule-cinema) のための専用 GUI**
 
-[**v0.4.10**](https://github.com/foldablezombie/rea-video-gui/releases/tag/v0.4.10) · [macOS (Apple Silicon)](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.10/rea-video-gui-0.4.10-macos-arm64.zip) · [Windows x64](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.10/rea-video-gui-0.4.10-windows-x64.zip) · [Linux x64](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.10/rea-video-gui-0.4.10-linux-x64.tar.gz)
+契約中の AI アプリで動画をリメイク。 独立して開発されたエディターです。REA Video の解析結果をタイムラインで開き、変更箇所と保護範囲を描き分けて、デスクトップ AI エージェント経由で Capsule Cinema に制作を依頼できます。
 
 [**AI 動画編集ツールの比較**](README_ja.md#compare) · [契約中の AI アプリを使う理由](README_ja.md#subscription) · [画面で見る操作手順](README_ja.md#walkthrough)
 
@@ -17,7 +26,7 @@
 最も簡単な方法は、パソコンにソフトをインストールできる AI エージェントに次の一文を送ることです。
 
 ```text
-https://github.com/foldablezombie/rea-video-gui をインストールして。
+https://github.com/foldablezombie/rea-video-gui をインストールして。 README にある 3 つのスキルも記載順にインストールして。
 ```
 
 <div align="center">
@@ -96,23 +105,25 @@ https://github.com/foldablezombie/rea-video-gui をインストールして。
 
 ## インストールと起動
 
-### AI リメイクの全工程に必要な 2 つのスキル
+### Google Flow での AI リメイクに必要な 3 つのスキル
 
 - **[REA Video](https://github.com/JuneYaooo/rea-video)** · 元動画のカットや動きを分析して `VIDEO.md` を作成します。
 - **[Capsule Cinema](https://github.com/JuneYaooo/capsule-cinema)** · 分析結果と修正指示を制作レシピにまとめ、キーフレームとクリップを制作します。
+- **[Google Flow Skill](https://github.com/foldablezombie/google-flow-skill)** · ブラウザで Google Flow の消費クレジットの見積もりを確認し、承認したクリップを生成してダウンロードします。別途 Google API キーは不要です。
 
-分析から制作まで行うには両方が必要です。ローカルでの MP4 の表示、比較、既存クリップの結合は両方とも未導入でも可能です。
+元動画の分析から Google Flow でのクリップ生成まで行うには、上記の順に 3 つのスキルをインストールしてください。ローカルでの MP4 の表示、比較、既存クリップの結合はこれらのスキルがなくても可能です。
 
 ### AI エージェントでインストール
 
 ```text
 https://github.com/foldablezombie/rea-video-gui をインストールして。
-この OS 用の最新リリース、下の 2 つのスキルと依存ツール、FFmpeg と FFprobe をインストールして。課金される生成は実行せず、動作を確認して。
+この OS 用の最新リリース、依存ツール、FFmpeg と FFprobe をインストールして。下の 3 つのスキルを記載順にインストールし、課金される生成は実行せずに動作を確認して。
 https://github.com/JuneYaooo/rea-video
 https://github.com/JuneYaooo/capsule-cinema
+https://github.com/foldablezombie/google-flow-skill
 ```
 
-インストール後はエージェントを完全に終了して再起動し、両方のスキルが認識されているか確認してください。
+インストール後はエージェントを完全に終了して再起動し、3 つのスキルすべてが認識されているか確認してください。
 
 ### 手動インストール
 

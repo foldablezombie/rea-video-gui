@@ -2,13 +2,22 @@
 
 [English](../README.md) | [한국어](README_ko.md) | [简体中文](README_zh.md) | [Русский](README_ru.md) | [日本語](README_ja.md) | [Español](README_es.md) | [Português](README_pt.md) | [Français](README_fr.md) | [Deutsch](README_de.md) | [Tiếng Việt](README_vi.md) | [বাংলা](README_bn.md) | **Türkçe**
 
-**[REA Video](https://github.com/JuneYaooo/rea-video) ve [Capsule Cinema](https://github.com/JuneYaooo/capsule-cinema) için özel grafik arayüz**
+## İstediğinizi değiştirin. Sevdiğiniz ayrıntıları koruyun.
+
+Değiştirmek ve korumak istediğiniz alanları doğrudan video karesine çizin. Sürümleri karşılaştırın ve yalnızca onayladığınız kısmı uygulayın.
+
+**Mevcut yapay zekâ aboneliğinizle kullanım başına ücret alan bir API’ye kıyasla önemli ölçüde tasarruf edebilirsiniz.**<br>
+Masaüstü yapay zekâ uygulamanızda bir sahneyi defalarca analiz ettirip düzeltme isteyebilirsiniz. Abonelik kotanız dahilinde bu işlemler için ek API ücreti ödemezsiniz. Video üretimi ayrıca ücretlendirilebilir.
+
+[**▶ 20 saniyelik animasyonu izleyin (İngilizce)**](assets/approve-en.mp4) · [Örneği deneyin](assets/sample/Sail.zip) · [Abonelik ve API ücretlerini karşılaştırın](README_tr.md#subscription)
+
+[**v0.4.10**](https://github.com/foldablezombie/rea-video-gui/releases/tag/v0.4.10) · [macOS (Apple Silicon)](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.10/rea-video-gui-0.4.10-macos-arm64.zip) · [Windows x64](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.10/rea-video-gui-0.4.10-windows-x64.zip) · [Linux x64](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.10/rea-video-gui-0.4.10-linux-x64.tar.gz)
 
 [![rea-video-gui 0.4.8 · Özgün görüntü ve gece planının karşılaştırması ile 2–4 saniye arasındaki aksesuar ve hareket kanalları](assets/editor-tr.png)](assets/editor-tr.png)
 
-Mevcut yapay zekâ aboneliğinizle videoyu yeniden oluşturun. Bağımsız olarak geliştirilen bu düzenleyicide REA Video tarafından analiz edilen planları zaman çizelgesinde açın. Değişecek ve korunacak alanları işaretleyip talimatları masaüstü yapay zekâ aracınız üzerinden Capsule Cinema’ya iletin.
+**[REA Video](https://github.com/JuneYaooo/rea-video) ve [Capsule Cinema](https://github.com/JuneYaooo/capsule-cinema) için özel grafik arayüz**
 
-[**v0.4.10**](https://github.com/foldablezombie/rea-video-gui/releases/tag/v0.4.10) · [macOS (Apple Silicon)](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.10/rea-video-gui-0.4.10-macos-arm64.zip) · [Windows x64](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.10/rea-video-gui-0.4.10-windows-x64.zip) · [Linux x64](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.10/rea-video-gui-0.4.10-linux-x64.tar.gz)
+Mevcut yapay zekâ aboneliğinizle videoyu yeniden oluşturun. Bağımsız olarak geliştirilen bu düzenleyicide REA Video tarafından analiz edilen planları zaman çizelgesinde açın. Değişecek ve korunacak alanları işaretleyip talimatları masaüstü yapay zekâ aracınız üzerinden Capsule Cinema’ya iletin.
 
 [**Yapay zekâ destekli video düzenleyicileri**](README_tr.md#compare) · [Neden mevcut aboneliğinizi kullanmalısınız?](README_tr.md#subscription) · [Görsel kılavuz](README_tr.md#walkthrough)
 
@@ -17,7 +26,7 @@ Mevcut yapay zekâ aboneliğinizle videoyu yeniden oluşturun. Bağımsız olara
 Kurulum için bilgisayarınıza yazılım yükleyebilen bir yapay zekâ aracısına şu satırı gönderin.
 
 ```text
-https://github.com/foldablezombie/rea-video-gui projesini bilgisayarıma kur.
+https://github.com/foldablezombie/rea-video-gui projesini bilgisayarıma kur. README dosyasındaki üç beceriyi de belirtilen sırayla kur.
 ```
 
 <div align="center">
@@ -96,23 +105,25 @@ Aralığı seçin, talimatı yazın ve işaretli katmanları kontrol edin. Taleb
 
 ## Kurulum ve başlatma
 
-### Tüm yapay zekâ iş akışı için gereken iki beceri
+### Google Flow ile yapay zekâ destekli yeniden yapım için gereken üç beceri
 
 - **[REA Video](https://github.com/JuneYaooo/rea-video)** · Planları ve hareketi analiz ederek `VIDEO.md` oluşturur.
 - **[Capsule Cinema](https://github.com/JuneYaooo/capsule-cinema)** · Analizi ve talimatları üretim tarifine dönüştürür, ana kare ve klipleri hazırlar.
+- **[Google Flow Skill](https://github.com/foldablezombie/google-flow-skill)** · Tarayıcıda tahmini kredi kullanımını kontrol eder ve onayladığınız klipleri Google Flow ile üretip indirir. Ayrı bir Google API anahtarı gerekmez.
 
-Analizden üretime kadar tüm adımlar için iki beceriyi de kurun. Bunlar olmadan da MP4 dosyalarını yerel olarak açabilir, karşılaştırabilir ve mevcut klipleri birleştirebilirsiniz.
+Videoyu analiz etmek ve Google Flow ile yeni klipler üretmek için üç beceriyi de belirtilen sırayla kurun. Bunlar olmadan da MP4 dosyalarını yerel olarak açabilir, karşılaştırabilir ve mevcut klipleri birleştirebilirsiniz.
 
 ### Yapay zekâ aracısıyla kurulum
 
 ```text
 https://github.com/foldablezombie/rea-video-gui projesini bilgisayarıma kur.
-İşletim sistemime uygun son sürümü, aşağıdaki iki beceriyi ve bağımlılıklarını, FFmpeg ile FFprobe'u kur. Ücretli üretim başlatmadan kurulumu doğrula.
+İşletim sistemime uygun son sürümü, FFmpeg ile FFprobe'u ve aşağıdaki üç beceriyi listedeki sırayla bağımlılıklarıyla birlikte kur. Ücretli üretim başlatmadan kurulumu doğrula.
 https://github.com/JuneYaooo/rea-video
 https://github.com/JuneYaooo/capsule-cinema
+https://github.com/foldablezombie/google-flow-skill
 ```
 
-Aracıyı tamamen kapatıp yeniden açın ve iki beceriyi de tanıdığından emin olun.
+Aracıyı tamamen kapatıp yeniden açın ve üç beceriyi de tanıdığından emin olun.
 
 ### Elle kurulum
 

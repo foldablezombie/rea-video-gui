@@ -2,13 +2,22 @@
 
 **English** | [한국어](i18n/README_ko.md) | [简体中文](i18n/README_zh.md) | [Русский](i18n/README_ru.md) | [日本語](i18n/README_ja.md) | [Español](i18n/README_es.md) | [Português](i18n/README_pt.md) | [Français](i18n/README_fr.md) | [Deutsch](i18n/README_de.md) | [Tiếng Việt](i18n/README_vi.md) | [বাংলা](i18n/README_bn.md) | [Türkçe](i18n/README_tr.md)
 
-**A dedicated GUI for [REA Video](https://github.com/JuneYaooo/rea-video) and [Capsule Cinema](https://github.com/JuneYaooo/capsule-cinema)**
+## Change what you want. Keep what you love.
+
+Draw on a video frame to mark what to change and what to protect. Compare takes and apply only the part you approve.
+
+**You can save substantially on API fees with the AI subscription you already have.**<br>
+Run shot analyses and request revisions in your desktop AI app. Requests covered by your plan use your remaining allowance with no separate API fees. Video generation may cost extra.
+
+[**▶ Watch the 20-second animation**](i18n/assets/approve-en.mp4) · [Try the sample](i18n/assets/sample/Sail.zip) · [Compare subscription and API costs](README.md#subscription)
+
+[**v0.4.10**](https://github.com/foldablezombie/rea-video-gui/releases/tag/v0.4.10) · [macOS (Apple Silicon)](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.10/rea-video-gui-0.4.10-macos-arm64.zip) · [Windows x64](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.10/rea-video-gui-0.4.10-windows-x64.zip) · [Linux x64](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.10/rea-video-gui-0.4.10-linux-x64.tar.gz)
 
 [![rea-video-gui 0.4.8 · Editor comparing the original and replacement above the prop and action tracks at 2–4 seconds](i18n/assets/editor-en.png)](i18n/assets/editor-en.png)
 
-Use your existing AI subscription to remake a shot while keeping the original pacing. Mark what to change and protect on the REA Video timeline. Send the instructions to Capsule Cinema through your desktop agent, compare takes, and composite only the area you approve.<br><sub>rea-video-gui is developed independently of both projects.</sub>
+**A dedicated GUI for [REA Video](https://github.com/JuneYaooo/rea-video) and [Capsule Cinema](https://github.com/JuneYaooo/capsule-cinema)**
 
-[**v0.4.10**](https://github.com/foldablezombie/rea-video-gui/releases/tag/v0.4.10) · [macOS (Apple Silicon)](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.10/rea-video-gui-0.4.10-macos-arm64.zip) · [Windows x64](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.10/rea-video-gui-0.4.10-windows-x64.zip) · [Linux x64](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.10/rea-video-gui-0.4.10-linux-x64.tar.gz)
+Use your existing AI subscription to remake a shot while keeping the original pacing. Mark what to change and protect on the REA Video timeline. Send the instructions to Capsule Cinema through your desktop agent, compare takes, and composite only the area you approve.<br><sub>rea-video-gui is developed independently of both projects.</sub>
 
 [**Compare AI video editors**](README.md#compare) · [Why use your existing AI subscription?](README.md#subscription) · [Visual walkthrough](README.md#walkthrough)
 
@@ -17,7 +26,7 @@ Use your existing AI subscription to remake a shot while keeping the original pa
 The easiest way to install is to send this line to an AI agent that can install software on your computer.
 
 ```text
-Install https://github.com/foldablezombie/rea-video-gui and both skills listed in its README.
+Install https://github.com/foldablezombie/rea-video-gui and all three skills in the order listed in its README.
 ```
 
 <div align="center">
@@ -96,24 +105,26 @@ Paste the prompt, including the path to `request.json`, into a desktop AI assist
 
 ## Install and launch
 
-### Two required skills for the full AI remake workflow
+### Three required skills for AI remakes with Google Flow
 
 - **[REA Video](https://github.com/JuneYaooo/rea-video)** · Analyze shots and motion in the source video and write `VIDEO.md`.
 - **[Capsule Cinema](https://github.com/JuneYaooo/capsule-cinema)** · Turn the analysis and edit notes into a production recipe and prepare keyframes and clips.
+- **[Google Flow Skill](https://github.com/foldablezombie/google-flow-skill)** · Check the credit estimate in your browser, then generate and download approved clips in Google Flow without a separate Google API key.
 
-Install both skills for the analysis-to-production workflow. You can open MP4 files, compare edits and assemble existing clips locally without them.
+Install all three skills in the order listed to analyze footage and generate new clips with Google Flow. You can open MP4 files, compare edits and assemble existing clips locally without them.
 
 ### Install with an AI agent
 
 ```text
 Install https://github.com/foldablezombie/rea-video-gui for my OS using the latest release.
-Install both skills below with their dependencies, FFmpeg and FFprobe.
+Install the three skills below in order, along with their dependencies, FFmpeg and FFprobe.
 Verify the setup without running paid generation.
 https://github.com/JuneYaooo/rea-video
 https://github.com/JuneYaooo/capsule-cinema
+https://github.com/foldablezombie/google-flow-skill
 ```
 
-Quit and restart your agent after installation and check that it recognizes both skills.
+Quit and restart your agent after installation and check that it recognizes all three skills.
 
 ### Manual installation
 

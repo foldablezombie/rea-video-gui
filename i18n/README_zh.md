@@ -2,13 +2,22 @@
 
 [English](../README.md) | [한국어](README_ko.md) | **简体中文** | [Русский](README_ru.md) | [日本語](README_ja.md) | [Español](README_es.md) | [Português](README_pt.md) | [Français](README_fr.md) | [Deutsch](README_de.md) | [Tiếng Việt](README_vi.md) | [বাংলা](README_bn.md) | [Türkçe](README_tr.md)
 
-**适用于 [REA Video](https://github.com/JuneYaooo/rea-video) 和 [Capsule Cinema](https://github.com/JuneYaooo/capsule-cinema) 的专用图形界面**
+## 只改想改的地方，留下喜欢的画面。
+
+直接在视频画面上标出要修改和保护的区域。并排比较结果，只合成你满意的部分。
+
+**用好已有的 AI 订阅，可以大幅节省按量计费的 API 费用。**<br>
+在已订阅的桌面 AI 应用里反复分析镜头、提出修改，只要在套餐额度内，就无需另付 API 费用。生成视频可能另行收费。
+
+[**▶ 观看 20 秒动画（英语）**](assets/approve-en.mp4) · [下载示例](assets/sample/Sail.zip) · [对比订阅与 API 费用](README_zh.md#subscription)
+
+[**v0.4.10**](https://github.com/foldablezombie/rea-video-gui/releases/tag/v0.4.10) · [macOS (Apple Silicon)](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.10/rea-video-gui-0.4.10-macos-arm64.zip) · [Windows x64](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.10/rea-video-gui-0.4.10-windows-x64.zip) · [Linux x64](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.10/rea-video-gui-0.4.10-linux-x64.tar.gz)
 
 [![rea-video-gui 0.4.8 · 编辑器并排显示原片与替换片段，下方的道具和动作轨覆盖第 2 至第 4 秒](assets/editor-zh.png)](assets/editor-zh.png)
 
-用已订阅的 AI 应用翻拍视频。 rea-video-gui 是独立开发的编辑器。在时间线上打开 REA Video 的镜头分析，标出要修改和保护的区域，再通过桌面 AI 智能体将制作要求交给 Capsule Cinema。
+**适用于 [REA Video](https://github.com/JuneYaooo/rea-video) 和 [Capsule Cinema](https://github.com/JuneYaooo/capsule-cinema) 的专用图形界面**
 
-[**v0.4.10**](https://github.com/foldablezombie/rea-video-gui/releases/tag/v0.4.10) · [macOS (Apple Silicon)](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.10/rea-video-gui-0.4.10-macos-arm64.zip) · [Windows x64](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.10/rea-video-gui-0.4.10-windows-x64.zip) · [Linux x64](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.10/rea-video-gui-0.4.10-linux-x64.tar.gz)
+用已订阅的 AI 应用翻拍视频。 rea-video-gui 是独立开发的编辑器。在时间线上打开 REA Video 的镜头分析，标出要修改和保护的区域，再通过桌面 AI 智能体将制作要求交给 Capsule Cinema。
 
 [**AI 视频编辑工具对比**](README_zh.md#compare) · [为什么使用现有的 AI 订阅？](README_zh.md#subscription) · [看图操作](README_zh.md#walkthrough)
 
@@ -17,7 +26,7 @@
 最简单的安装方式是把下面这句话发给能在本机安装软件的 AI 智能体。
 
 ```text
-请帮我安装 https://github.com/foldablezombie/rea-video-gui
+请帮我安装 https://github.com/foldablezombie/rea-video-gui，并按 README 中的顺序安装三个技能。
 ```
 
 <div align="center">
@@ -96,23 +105,25 @@
 
 ## 安装与启动
 
-### 完整 AI 翻拍流程必需的两个技能
+### 使用 Google Flow 进行 AI 翻拍所需的三个技能
 
 - **[REA Video](https://github.com/JuneYaooo/rea-video)** · 分析原片的镜头和动作，生成 `VIDEO.md`。
 - **[Capsule Cinema](https://github.com/JuneYaooo/capsule-cinema)** · 把分析和修改要求整理成制作配方，制作关键帧和片段。
+- **[Google Flow Skill](https://github.com/foldablezombie/google-flow-skill)** · 在浏览器中查看 Google Flow 预计消耗的积分，确认后生成并下载片段。无需单独的 Google API 密钥。
 
-从分析到制作需要同时安装这两个技能。只在本地打开 MP4、对比画面或拼接已有片段时无需安装。
+从分析原片到使用 Google Flow 生成新片段，请按上述顺序安装这三个技能。只在本地打开 MP4、对比画面或拼接已有片段时无需安装。
 
 ### 通过 AI 智能体安装
 
 ```text
 请帮我安装 https://github.com/foldablezombie/rea-video-gui
-请安装适合我系统的最新发行版、下列两个技能及其依赖、FFmpeg 和 FFprobe。检查安装结果，不要执行付费生成。
+请安装适合我系统的最新发行版、FFmpeg 和 FFprobe，并按顺序安装下列三个技能及其依赖。检查安装结果，不要执行付费生成。
 https://github.com/JuneYaooo/rea-video
 https://github.com/JuneYaooo/capsule-cinema
+https://github.com/foldablezombie/google-flow-skill
 ```
 
-安装后彻底退出并重启智能体，确认它能识别两个技能。
+安装后彻底退出并重启智能体，确认它能识别全部三个技能。
 
 ### 手动安装
 

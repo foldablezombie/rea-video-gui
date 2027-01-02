@@ -2,13 +2,22 @@
 
 [English](../README.md) | [한국어](README_ko.md) | [简体中文](README_zh.md) | **Русский** | [日本語](README_ja.md) | [Español](README_es.md) | [Português](README_pt.md) | [Français](README_fr.md) | [Deutsch](README_de.md) | [Tiếng Việt](README_vi.md) | [বাংলা](README_bn.md) | [Türkçe](README_tr.md)
 
-**Специализированный графический интерфейс для [REA Video](https://github.com/JuneYaooo/rea-video) и [Capsule Cinema](https://github.com/JuneYaooo/capsule-cinema)**
+## Меняйте то, что хотите. Сохраняйте то, что нравится.
+
+Отметьте прямо на кадре, что изменить и что защитить. Сравните варианты и примените только понравившуюся часть.
+
+**С действующей подпиской на ИИ можно существенно сэкономить по сравнению с оплатой API по объёму использования.**<br>
+Повторно анализируйте сцену и запрашивайте правки в настольном приложении ИИ. В пределах лимита подписки дополнительной платы за API нет. Генерация видео может оплачиваться отдельно.
+
+[**▶ Посмотреть мультфильм (20 с, на английском)**](assets/approve-en.mp4) · [Скачать пример](assets/sample/Sail.zip) · [Сравнить стоимость подписки и API](README_ru.md#subscription)
+
+[**v0.4.10**](https://github.com/foldablezombie/rea-video-gui/releases/tag/v0.4.10) · [macOS (Apple Silicon)](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.10/rea-video-gui-0.4.10-macos-arm64.zip) · [Windows x64](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.10/rea-video-gui-0.4.10-windows-x64.zip) · [Linux x64](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.10/rea-video-gui-0.4.10-linux-x64.tar.gz)
 
 [![rea-video-gui 0.4.8 · Сравнение исходного и ночного планов над дорожками реквизита и действия на отрезке 2–4 секунды](assets/editor-ru.png)](assets/editor-ru.png)
 
-Создайте ремейк видео с вашей подпиской на ИИ. Это независимый проект. Откройте разбор REA Video на шкале времени, отметьте области для правки и защиты и передайте задание в Capsule Cinema через настольного ИИ-агента.
+**Специализированный графический интерфейс для [REA Video](https://github.com/JuneYaooo/rea-video) и [Capsule Cinema](https://github.com/JuneYaooo/capsule-cinema)**
 
-[**v0.4.10**](https://github.com/foldablezombie/rea-video-gui/releases/tag/v0.4.10) · [macOS (Apple Silicon)](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.10/rea-video-gui-0.4.10-macos-arm64.zip) · [Windows x64](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.10/rea-video-gui-0.4.10-windows-x64.zip) · [Linux x64](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.10/rea-video-gui-0.4.10-linux-x64.tar.gz)
+Создайте ремейк видео с вашей подпиской на ИИ. Это независимый проект. Откройте разбор REA Video на шкале времени, отметьте области для правки и защиты и передайте задание в Capsule Cinema через настольного ИИ-агента.
 
 [**Сравнение видеоредакторов с ИИ**](README_ru.md#compare) · [Зачем использовать свою подписку?](README_ru.md#subscription) · [Инструкция в картинках](README_ru.md#walkthrough)
 
@@ -17,7 +26,7 @@
 Для установки отправьте эту строку ИИ-агенту с правом устанавливать программы на компьютере.
 
 ```text
-Установи https://github.com/foldablezombie/rea-video-gui на мой компьютер.
+Установи https://github.com/foldablezombie/rea-video-gui на мой компьютер. Также установи три навыка в порядке, указанном в README.
 ```
 
 <div align="center">
@@ -96,23 +105,25 @@
 
 ## Установка и запуск
 
-### Два обязательных навыка для полного цикла с ИИ
+### Три обязательных навыка для создания ремейков с Google Flow
 
 - **[REA Video](https://github.com/JuneYaooo/rea-video)** · Анализирует планы и движение, создаёт `VIDEO.md`.
 - **[Capsule Cinema](https://github.com/JuneYaooo/capsule-cinema)** · Превращает анализ и указания в рецепт производства, готовит ключевые кадры и клипы.
+- **[Google Flow Skill](https://github.com/foldablezombie/google-flow-skill)** · Показывает в браузере примерный расход кредитов Google Flow, а после одобрения создаёт и скачивает клипы. Отдельный ключ Google API не нужен.
 
-Установите оба навыка для работы от анализа до производства. Локально открывать MP4, сравнивать и собирать готовые клипы можно без них.
+Для анализа видео и создания новых клипов в Google Flow установите все три навыка в указанном порядке. Локально открывать MP4, сравнивать и собирать готовые клипы можно без них.
 
 ### Установка через ИИ-агента
 
 ```text
 Установи https://github.com/foldablezombie/rea-video-gui на мой компьютер.
-Установи последнюю версию для моей ОС, два навыка ниже с зависимостями, FFmpeg и FFprobe. Проверь установку без платной генерации.
+Установи последнюю версию для моей ОС, FFmpeg и FFprobe, затем три навыка ниже в указанном порядке со всеми зависимостями. Проверь установку без платной генерации.
 https://github.com/JuneYaooo/rea-video
 https://github.com/JuneYaooo/capsule-cinema
+https://github.com/foldablezombie/google-flow-skill
 ```
 
-Полностью закройте и снова запустите агента. Убедитесь, что он видит оба навыка.
+Полностью закройте и снова запустите агента. Убедитесь, что он видит все три навыка.
 
 ### Установка вручную
 

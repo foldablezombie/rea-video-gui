@@ -2,13 +2,22 @@
 
 [English](../README.md) | [한국어](README_ko.md) | [简体中文](README_zh.md) | [Русский](README_ru.md) | [日本語](README_ja.md) | [Español](README_es.md) | **Português** | [Français](README_fr.md) | [Deutsch](README_de.md) | [Tiếng Việt](README_vi.md) | [বাংলা](README_bn.md) | [Türkçe](README_tr.md)
 
-**Uma interface gráfica dedicada ao [REA Video](https://github.com/JuneYaooo/rea-video) e ao [Capsule Cinema](https://github.com/JuneYaooo/capsule-cinema)**
+## Mude o que quiser. Preserve o que você gosta.
+
+Desenhe sobre o vídeo para indicar o que mudar e o que proteger. Compare as versões e aplique só a parte que aprovar.
+
+**Sua assinatura de IA pode gerar uma grande economia em relação a uma API paga por uso.**<br>
+Você pode repetir a análise de uma cena e pedir ajustes no aplicativo de IA para computador sem pagar tarifas extras de API dentro do limite do plano. A geração de vídeos pode ter custo adicional.
+
+[**▶ Ver a animação de 20 s (inglês)**](assets/approve-en.mp4) · [Testar o exemplo](assets/sample/Sail.zip) · [Comparar custos da assinatura e da API](README_pt.md#subscription)
+
+[**v0.4.10**](https://github.com/foldablezombie/rea-video-gui/releases/tag/v0.4.10) · [macOS (Apple Silicon)](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.10/rea-video-gui-0.4.10-macos-arm64.zip) · [Windows x64](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.10/rea-video-gui-0.4.10-windows-x64.zip) · [Linux x64](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.10/rea-video-gui-0.4.10-linux-x64.tar.gz)
 
 [![rea-video-gui 0.4.8 · Comparação do original e do clipe noturno com as faixas de objetos e ação de 2 a 4 segundos](assets/editor-pt.png)](assets/editor-pt.png)
 
-Recrie um vídeo com a assinatura de IA que você já tem. Este editor independente abre a análise do REA Video na linha do tempo. Marque o que alterar e o que proteger e envie as instruções ao Capsule Cinema pelo agente de IA do computador.
+**Uma interface gráfica dedicada ao [REA Video](https://github.com/JuneYaooo/rea-video) e ao [Capsule Cinema](https://github.com/JuneYaooo/capsule-cinema)**
 
-[**v0.4.10**](https://github.com/foldablezombie/rea-video-gui/releases/tag/v0.4.10) · [macOS (Apple Silicon)](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.10/rea-video-gui-0.4.10-macos-arm64.zip) · [Windows x64](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.10/rea-video-gui-0.4.10-windows-x64.zip) · [Linux x64](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.10/rea-video-gui-0.4.10-linux-x64.tar.gz)
+Recrie um vídeo com a assinatura de IA que você já tem. Este editor independente abre a análise do REA Video na linha do tempo. Marque o que alterar e o que proteger e envie as instruções ao Capsule Cinema pelo agente de IA do computador.
 
 [**Comparação de editores de vídeo com IA**](README_pt.md#compare) · [Por que aproveitar sua assinatura?](README_pt.md#subscription) · [Guia visual](README_pt.md#walkthrough)
 
@@ -17,7 +26,7 @@ Recrie um vídeo com a assinatura de IA que você já tem. Este editor independe
 Para instalar, envie esta linha a um agente de IA que possa instalar programas no computador.
 
 ```text
-Instale https://github.com/foldablezombie/rea-video-gui no meu computador.
+Instale https://github.com/foldablezombie/rea-video-gui no meu computador. Instale também as três habilidades na ordem indicada no README.
 ```
 
 <div align="center">
@@ -96,23 +105,25 @@ Selecione o trecho, escreva a instrução e confira as camadas marcadas. Cole o 
 
 ## Instalação e execução
 
-### Duas habilidades necessárias para todo o fluxo de IA
+### Três habilidades necessárias para recriar vídeos com IA e Google Flow
 
 - **[REA Video](https://github.com/JuneYaooo/rea-video)** · Analisa as cenas e os movimentos e cria `VIDEO.md`.
 - **[Capsule Cinema](https://github.com/JuneYaooo/capsule-cinema)** · Transforma a análise e as instruções em uma receita de produção e prepara quadros-chave e clipes.
+- **[Google Flow Skill](https://github.com/foldablezombie/google-flow-skill)** · Confira a estimativa de créditos no navegador, depois gere e baixe os clipes aprovados no Google Flow sem precisar de uma chave de API do Google separada.
 
-Instale ambas para ir da análise à produção. Você pode abrir MP4, comparar e montar clipes existentes localmente sem elas.
+Instale as três habilidades na ordem indicada para analisar o vídeo e gerar novos clipes com o Google Flow. Você pode abrir MP4, comparar e montar clipes existentes localmente sem elas.
 
 ### Instalação com um agente de IA
 
 ```text
 Instale https://github.com/foldablezombie/rea-video-gui no meu computador.
-Instale a versão mais recente para meu sistema, as duas habilidades abaixo e suas dependências, FFmpeg e FFprobe. Verifique a instalação sem executar geração paga.
+Instale a versão mais recente para meu sistema, FFmpeg e FFprobe, depois as três habilidades abaixo na ordem indicada com suas dependências. Verifique a instalação sem executar geração paga.
 https://github.com/JuneYaooo/rea-video
 https://github.com/JuneYaooo/capsule-cinema
+https://github.com/foldablezombie/google-flow-skill
 ```
 
-Encerre e reabra o agente e confira se ele reconhece as duas habilidades.
+Encerre e reabra o agente e confira se ele reconhece as três habilidades.
 
 ### Instalação manual
 

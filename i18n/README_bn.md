@@ -2,13 +2,22 @@
 
 [English](../README.md) | [한국어](README_ko.md) | [简体中文](README_zh.md) | [Русский](README_ru.md) | [日本語](README_ja.md) | [Español](README_es.md) | [Português](README_pt.md) | [Français](README_fr.md) | [Deutsch](README_de.md) | [Tiếng Việt](README_vi.md) | **বাংলা** | [Türkçe](README_tr.md)
 
-**[REA Video](https://github.com/JuneYaooo/rea-video) ও [Capsule Cinema](https://github.com/JuneYaooo/capsule-cinema)-এর জন্য বিশেষভাবে তৈরি গ্রাফিক্যাল ইন্টারফেস**
+## যা বদলাতে চান বদলান। যা পছন্দ তা রেখে দিন।
+
+ভিডিওর ফ্রেমে এঁকে দেখান কোন অংশ বদলাবেন আর কোন অংশ সুরক্ষিত রাখবেন। ফলাফল পাশাপাশি মিলিয়ে দেখে শুধু পছন্দের অংশটুকু জুড়ে দিন।
+
+**বর্তমান এআই সাবস্ক্রিপশন ব্যবহার করলে ব্যবহারভিত্তিক API খরচ অনেকটাই কমাতে পারেন।**<br>
+ডেস্কটপের এআই অ্যাপে একই শট বারবার বিশ্লেষণ করতে বা সংশোধন চাইতে পারেন। সাবস্ক্রিপশনের সীমার মধ্যে এসব অনুরোধের জন্য আলাদা API ফি লাগে না। ভিডিও তৈরিতে বাড়তি খরচ হতে পারে।
+
+[**▶ ২০ সেকেন্ডের অ্যানিমেশন দেখুন (ইংরেজি)**](assets/approve-en.mp4) · [নমুনা ডাউনলোড করুন](assets/sample/Sail.zip) · [সাবস্ক্রিপশন ও API খরচের তুলনা](README_bn.md#subscription)
+
+[**v0.4.10**](https://github.com/foldablezombie/rea-video-gui/releases/tag/v0.4.10) · [macOS (Apple Silicon)](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.10/rea-video-gui-0.4.10-macos-arm64.zip) · [Windows x64](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.10/rea-video-gui-0.4.10-windows-x64.zip) · [Linux x64](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.10/rea-video-gui-0.4.10-linux-x64.tar.gz)
 
 [![rea-video-gui 0.4.8 · মূল ও রাতের দৃশ্য পাশাপাশি এবং নিচে ২ থেকে ৪ সেকেন্ডের উপকরণ ও কাজের ট্র্যাক](assets/editor-bn.png)](assets/editor-bn.png)
 
-বর্তমান এআই সাবস্ক্রিপশন দিয়ে ভিডিওটি নতুন করে তৈরি করুন। এটি একটি স্বাধীন প্রকল্প। টাইমলাইনে REA Video-এর শট বিশ্লেষণ খুলুন। কোন অংশ বদলাবেন আর কোন অংশ সুরক্ষিত রাখবেন তা চিহ্নিত করে ডেস্কটপ এআই এজেন্টের মাধ্যমে Capsule Cinema-কে নির্দেশ দিন।
+**[REA Video](https://github.com/JuneYaooo/rea-video) ও [Capsule Cinema](https://github.com/JuneYaooo/capsule-cinema)-এর জন্য বিশেষভাবে তৈরি গ্রাফিক্যাল ইন্টারফেস**
 
-[**v0.4.10**](https://github.com/foldablezombie/rea-video-gui/releases/tag/v0.4.10) · [macOS (Apple Silicon)](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.10/rea-video-gui-0.4.10-macos-arm64.zip) · [Windows x64](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.10/rea-video-gui-0.4.10-windows-x64.zip) · [Linux x64](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.10/rea-video-gui-0.4.10-linux-x64.tar.gz)
+বর্তমান এআই সাবস্ক্রিপশন দিয়ে ভিডিওটি নতুন করে তৈরি করুন। এটি একটি স্বাধীন প্রকল্প। টাইমলাইনে REA Video-এর শট বিশ্লেষণ খুলুন। কোন অংশ বদলাবেন আর কোন অংশ সুরক্ষিত রাখবেন তা চিহ্নিত করে ডেস্কটপ এআই এজেন্টের মাধ্যমে Capsule Cinema-কে নির্দেশ দিন।
 
 [**এআই ভিডিও এডিটরের তুলনা**](README_bn.md#compare) · [বর্তমান সাবস্ক্রিপশন কেন ব্যবহার করবেন?](README_bn.md#subscription) · [ছবিতে ধাপে ধাপে নির্দেশনা](README_bn.md#walkthrough)
 
@@ -17,7 +26,7 @@
 আপনার কম্পিউটারে সফটওয়্যার ইনস্টল করতে পারে এমন এআই এজেন্টকে এই লাইনটি পাঠান।
 
 ```text
-আমার কম্পিউটারে https://github.com/foldablezombie/rea-video-gui ইনস্টল করে দাও।
+আমার কম্পিউটারে https://github.com/foldablezombie/rea-video-gui ইনস্টল করে দাও। README-তে দেওয়া ক্রমে তিনটি স্কিলও ইনস্টল করো।
 ```
 
 <div align="center">
@@ -96,23 +105,25 @@
 
 ## ইনস্টল ও চালু করা
 
-### এআই দিয়ে পুরো কাজের জন্য আবশ্যক দুটি স্কিল
+### Google Flow দিয়ে এআই রিমেকের জন্য প্রয়োজনীয় তিনটি স্কিল
 
 - **[REA Video](https://github.com/JuneYaooo/rea-video)** · শট ও গতি বিশ্লেষণ করে `VIDEO.md` তৈরি করে।
 - **[Capsule Cinema](https://github.com/JuneYaooo/capsule-cinema)** · বিশ্লেষণ ও নির্দেশ থেকে প্রোডাকশন রেসিপি বানিয়ে কিফ্রেম ও ক্লিপ প্রস্তুত করে।
+- **[Google Flow Skill](https://github.com/foldablezombie/google-flow-skill)** · ব্রাউজারে Google Flow-এর আনুমানিক ক্রেডিট খরচ দেখায় এবং অনুমোদনের পর ক্লিপ তৈরি করে ডাউনলোড করে। আলাদা Google API কী লাগে না।
 
-বিশ্লেষণ থেকে প্রযোজনা পর্যন্ত কাজের জন্য দুটিই ইনস্টল করুন। এগুলো ছাড়াও স্থানীয়ভাবে MP4 খুলতে, তুলনা করতে ও তৈরি ক্লিপ জোড়া দিতে পারবেন।
+ভিডিও বিশ্লেষণ থেকে Google Flow দিয়ে নতুন ক্লিপ তৈরি পর্যন্ত কাজের জন্য ওপরের ক্রমে তিনটি স্কিল ইনস্টল করুন। এগুলো ছাড়াও স্থানীয়ভাবে MP4 খুলতে, তুলনা করতে ও তৈরি ক্লিপ জোড়া দিতে পারবেন।
 
 ### এআই এজেন্ট দিয়ে ইনস্টল
 
 ```text
 আমার কম্পিউটারে https://github.com/foldablezombie/rea-video-gui ইনস্টল করে দাও।
-আমার সিস্টেমের সর্বশেষ উপযুক্ত সংস্করণ, নিচের দুটি স্কিল ও প্রয়োজনীয় সফটওয়্যার, FFmpeg এবং FFprobe ইনস্টল করো। কোনো অর্থপ্রদত্ত জেনারেশন না চালিয়ে ইনস্টলেশন পরীক্ষা করো।
+আমার সিস্টেমের সর্বশেষ উপযুক্ত সংস্করণ, FFmpeg ও FFprobe ইনস্টল করো। নিচের তিনটি স্কিল তালিকার ক্রমে প্রয়োজনীয় সফটওয়্যারসহ ইনস্টল করো। কোনো অর্থপ্রদত্ত জেনারেশন না চালিয়ে ইনস্টলেশন পরীক্ষা করো।
 https://github.com/JuneYaooo/rea-video
 https://github.com/JuneYaooo/capsule-cinema
+https://github.com/foldablezombie/google-flow-skill
 ```
 
-এজেন্টটি পুরোপুরি বন্ধ করে আবার খুলুন এবং দুটি স্কিল পাওয়া যাচ্ছে কি না দেখুন।
+এজেন্টটি পুরোপুরি বন্ধ করে আবার খুলুন এবং তিনটি স্কিলই পাওয়া যাচ্ছে কি না দেখুন।
 
 ### নিজে ইনস্টল করুন
 

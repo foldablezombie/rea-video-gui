@@ -2,13 +2,22 @@
 
 [English](../README.md) | **한국어** | [简体中文](README_zh.md) | [Русский](README_ru.md) | [日本語](README_ja.md) | [Español](README_es.md) | [Português](README_pt.md) | [Français](README_fr.md) | [Deutsch](README_de.md) | [Tiếng Việt](README_vi.md) | [বাংলা](README_bn.md) | [Türkçe](README_tr.md)
 
-**[REA Video](https://github.com/JuneYaooo/rea-video)와 [Capsule Cinema](https://github.com/JuneYaooo/capsule-cinema)를 위한 전용 GUI**
+## 원하는 부분만 바꾸고, 마음에 든 장면은 지키세요.
+
+영상 위에 그려서 바꿀 곳과 보호할 곳을 표시하세요. 원본과 AI 수정본을 나란히 비교하고 승인한 부분만 합성할 수 있습니다.
+
+**기존 AI 구독을 활용하면 API 사용량에 따라 요금을 낼 때보다 비용을 크게 아낄 수 있습니다.**<br>
+구독 한도 안에서는 AI 앱에 같은 장면의 분석과 수정을 여러 번 요청해도 별도 API 요금이 들지 않습니다. 영상 생성에는 추가 비용이 들 수 있습니다.
+
+[**▶ 20초 애니메이션 보기**](assets/approve-ko.mp4) · [예제 다운로드](assets/sample/Sail.zip) · [구독료와 API 비용 비교](README_ko.md#subscription)
+
+[**v0.4.10**](https://github.com/foldablezombie/rea-video-gui/releases/tag/v0.4.10) · [macOS (Apple Silicon)](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.10/rea-video-gui-0.4.10-macos-arm64.zip) · [Windows x64](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.10/rea-video-gui-0.4.10-windows-x64.zip) · [Linux x64](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.10/rea-video-gui-0.4.10-linux-x64.tar.gz)
 
 [![rea-video-gui 0.4.8 · 원본과 교체 클립을 나란히 보여 주는 편집기와 2–4초 구간의 소품·동작 트랙](assets/editor-ko.png)](assets/editor-ko.png)
 
-이미 구독하는 AI로 원본의 편집 리듬을 살려 영상을 리메이크하세요. REA Video가 분석한 컷 위에 바꿀 곳과 보호할 곳을 표시하고, AI 에이전트를 통해 Capsule Cinema에 제작을 요청하세요. 결과를 비교해 승인한 영역만 합성할 수 있습니다.<br><sub>rea-video-gui는 두 원본 프로젝트와 별도로 개발한 독립 편집기입니다.</sub>
+**[REA Video](https://github.com/JuneYaooo/rea-video)와 [Capsule Cinema](https://github.com/JuneYaooo/capsule-cinema)를 위한 전용 GUI**
 
-[**v0.4.10**](https://github.com/foldablezombie/rea-video-gui/releases/tag/v0.4.10) · [macOS (Apple Silicon)](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.10/rea-video-gui-0.4.10-macos-arm64.zip) · [Windows x64](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.10/rea-video-gui-0.4.10-windows-x64.zip) · [Linux x64](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.10/rea-video-gui-0.4.10-linux-x64.tar.gz)
+이미 구독하는 AI로 원본의 편집 리듬을 살려 영상을 리메이크하세요. REA Video가 분석한 컷 위에 바꿀 곳과 보호할 곳을 표시하고, AI 에이전트를 통해 Capsule Cinema에 제작을 요청하세요. 결과를 비교해 승인한 영역만 합성할 수 있습니다.<br><sub>rea-video-gui는 두 원본 프로젝트와 별도로 개발한 독립 편집기입니다.</sub>
 
 [**AI 영상 편집 도구 비교**](README_ko.md#compare) · [왜 기존 AI 구독을 활용하나요?](README_ko.md#subscription) · [화면으로 따라 하기](README_ko.md#walkthrough)
 
@@ -17,7 +26,7 @@
 **가장 쉬운 설치 방법** · PC에서 프로그램 설치 권한이 있는 AI 에이전트에게 아래 한 줄을 보내세요.
 
 ```text
-https://github.com/foldablezombie/rea-video-gui 설치해줘. README에 있는 두 스킬도 같이 설치해줘.
+https://github.com/foldablezombie/rea-video-gui 설치해 줘. README에 있는 세 스킬도 순서대로 설치해 줘.
 ```
 
 <div align="center">
@@ -96,25 +105,27 @@ AI 기능을 API 키로만 연결하는 편집기에서는 같은 장면을 다�
 
 ## 설치와 실행
 
-### AI 리메이크 필수 스킬
+### Google Flow를 활용한 AI 리메이크 필수 스킬 3가지
 
 - **[REA Video](https://github.com/JuneYaooo/rea-video)** · 원본의 컷과 움직임을 분석하고 `VIDEO.md`를 만듭니다.
 - **[Capsule Cinema](https://github.com/JuneYaooo/capsule-cinema)** · 분석과 수정 지시를 제작 레시피로 정리하고 키프레임과 클립 제작을 진행합니다.
+- **[Google Flow Skill](https://github.com/foldablezombie/google-flow-skill)** · 브라우저에서 Google Flow의 예상 크레딧 사용량을 확인하고, 사용자가 승인한 클립을 생성해 내려받습니다. 별도 Google API 키는 필요하지 않습니다.
 
-원본 분석부터 새 클립 제작까지 진행하려면 두 스킬을 모두 설치하세요. 기존 MP4를 열어 비교하고 준비한 클립을 조립하는 로컬 작업은 두 스킬 없이도 가능합니다.
+원본을 분석하고 Google Flow에서 새 클립을 만들려면 위의 세 스킬을 순서대로 설치하세요. 기존 MP4를 열어 비교하고 준비한 클립을 조립하는 로컬 작업은 스킬 없이도 가능합니다.
 
 ### AI 에이전트로 한 번에 설치하기
 
 ```text
-https://github.com/foldablezombie/rea-video-gui 설치해줘.
+https://github.com/foldablezombie/rea-video-gui 설치해 줘.
 내 운영체제에 맞는 최신 릴리스를 사용해 줘.
-아래 두 스킬과 각 스킬에 필요한 도구, FFmpeg와 FFprobe도 설치해 줘.
+아래 세 스킬을 순서대로 설치하고 각 스킬에 필요한 도구, FFmpeg와 FFprobe도 설치해 줘.
 유료 생성 없이 정상 동작을 확인해 줘.
 https://github.com/JuneYaooo/rea-video
 https://github.com/JuneYaooo/capsule-cinema
+https://github.com/foldablezombie/google-flow-skill
 ```
 
-설치가 끝나면 에이전트를 완전히 종료한 뒤 다시 열어 두 스킬을 인식하는지 확인하세요.
+설치가 끝나면 에이전트를 완전히 종료한 뒤 다시 열어 세 스킬을 인식하는지 확인하세요.
 
 ### 직접 설치하기
 

@@ -2,13 +2,22 @@
 
 [English](../README.md) | [한국어](README_ko.md) | [简体中文](README_zh.md) | [Русский](README_ru.md) | [日本語](README_ja.md) | [Español](README_es.md) | [Português](README_pt.md) | [Français](README_fr.md) | [Deutsch](README_de.md) | **Tiếng Việt** | [বাংলা](README_bn.md) | [Türkçe](README_tr.md)
 
-**Giao diện đồ họa chuyên dụng cho [REA Video](https://github.com/JuneYaooo/rea-video) và [Capsule Cinema](https://github.com/JuneYaooo/capsule-cinema)**
+## Chỉnh đúng chỗ bạn muốn. Giữ lại điều bạn thích.
+
+Vẽ trực tiếp lên khung hình để đánh dấu vùng cần sửa và vùng cần bảo vệ. So sánh các phiên bản rồi chỉ ghép phần bạn chọn.
+
+**Gói AI hiện có có thể giúp bạn tiết kiệm đáng kể so với API tính phí theo mức sử dụng.**<br>
+Bạn có thể phân tích lại cảnh quay và yêu cầu chỉnh sửa nhiều lần trong ứng dụng AI trên máy tính mà không mất thêm phí API trong hạn mức của gói. Việc tạo video có thể phát sinh phí riêng.
+
+[**▶ Xem hoạt hình 20 giây (tiếng Anh)**](assets/approve-en.mp4) · [Thử dự án mẫu](assets/sample/Sail.zip) · [So sánh chi phí gói AI và API](README_vi.md#subscription)
+
+[**v0.4.10**](https://github.com/foldablezombie/rea-video-gui/releases/tag/v0.4.10) · [macOS (Apple Silicon)](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.10/rea-video-gui-0.4.10-macos-arm64.zip) · [Windows x64](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.10/rea-video-gui-0.4.10-windows-x64.zip) · [Linux x64](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.10/rea-video-gui-0.4.10-linux-x64.tar.gz)
 
 [![rea-video-gui 0.4.8 · Bản gốc và cảnh đêm đặt cạnh nhau, bên dưới là các rãnh đạo cụ và hành động từ giây 2 đến giây 4](assets/editor-vi.png)](assets/editor-vi.png)
 
-Làm lại video bằng gói AI bạn đang dùng. Đây là dự án độc lập. Mở các cảnh do REA Video phân tích trên dòng thời gian, đánh dấu vùng cần sửa và vùng cần bảo vệ, rồi gửi yêu cầu đến Capsule Cinema qua tác nhân AI trên máy.
+**Giao diện đồ họa chuyên dụng cho [REA Video](https://github.com/JuneYaooo/rea-video) và [Capsule Cinema](https://github.com/JuneYaooo/capsule-cinema)**
 
-[**v0.4.10**](https://github.com/foldablezombie/rea-video-gui/releases/tag/v0.4.10) · [macOS (Apple Silicon)](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.10/rea-video-gui-0.4.10-macos-arm64.zip) · [Windows x64](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.10/rea-video-gui-0.4.10-windows-x64.zip) · [Linux x64](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.10/rea-video-gui-0.4.10-linux-x64.tar.gz)
+Làm lại video bằng gói AI bạn đang dùng. Đây là dự án độc lập. Mở các cảnh do REA Video phân tích trên dòng thời gian, đánh dấu vùng cần sửa và vùng cần bảo vệ, rồi gửi yêu cầu đến Capsule Cinema qua tác nhân AI trên máy.
 
 [**So sánh các trình chỉnh sửa video bằng AI**](README_vi.md#compare) · [Vì sao nên dùng gói AI hiện tại?](README_vi.md#subscription) · [Hướng dẫn bằng hình ảnh](README_vi.md#walkthrough)
 
@@ -17,7 +26,7 @@ Làm lại video bằng gói AI bạn đang dùng. Đây là dự án độc l�
 Để cài đặt, hãy gửi dòng sau cho tác nhân AI có quyền cài phần mềm trên máy.
 
 ```text
-Hãy cài https://github.com/foldablezombie/rea-video-gui trên máy của tôi.
+Hãy cài https://github.com/foldablezombie/rea-video-gui trên máy của tôi. Cài cả ba kỹ năng theo thứ tự trong README.
 ```
 
 <div align="center">
@@ -96,23 +105,25 @@ Chọn đoạn, nhập chỉ dẫn và kiểm tra các lớp đã đánh dấu. 
 
 ## Cài đặt và khởi chạy
 
-### Hai kỹ năng bắt buộc cho toàn bộ quy trình AI
+### Ba kỹ năng cần thiết để làm lại video bằng AI với Google Flow
 
 - **[REA Video](https://github.com/JuneYaooo/rea-video)** · Phân tích cảnh và chuyển động, tạo `VIDEO.md`.
 - **[Capsule Cinema](https://github.com/JuneYaooo/capsule-cinema)** · Chuyển phân tích và chỉ dẫn thành công thức sản xuất, chuẩn bị khung hình chính và đoạn phim.
+- **[Google Flow Skill](https://github.com/foldablezombie/google-flow-skill)** · Kiểm tra số tín dụng dự kiến trong trình duyệt, sau đó tạo và tải các đoạn phim đã duyệt bằng Google Flow mà không cần khóa API Google riêng.
 
-Cài cả hai để làm từ phân tích đến sản xuất. Bạn có thể mở MP4, so sánh và ghép các đoạn phim có sẵn trên máy mà không cần hai kỹ năng này.
+Cài cả ba kỹ năng theo thứ tự trên để phân tích video gốc và tạo đoạn phim mới bằng Google Flow. Bạn có thể mở MP4, so sánh và ghép các đoạn phim có sẵn trên máy mà không cần các kỹ năng này.
 
 ### Cài bằng tác nhân AI
 
 ```text
 Hãy cài https://github.com/foldablezombie/rea-video-gui trên máy của tôi.
-Hãy cài bản phát hành mới nhất cho hệ điều hành của tôi, hai kỹ năng bên dưới cùng các thành phần phụ thuộc, FFmpeg và FFprobe. Kiểm tra cài đặt mà không chạy tác vụ tạo nội dung có phí.
+Hãy cài phiên bản mới nhất cho hệ điều hành của tôi, FFmpeg và FFprobe, rồi cài ba kỹ năng bên dưới theo thứ tự cùng các thành phần phụ thuộc. Kiểm tra cài đặt mà không chạy tác vụ tạo nội dung có phí.
 https://github.com/JuneYaooo/rea-video
 https://github.com/JuneYaooo/capsule-cinema
+https://github.com/foldablezombie/google-flow-skill
 ```
 
-Thoát hẳn rồi mở lại tác nhân và kiểm tra xem nó có nhận cả hai kỹ năng không.
+Thoát hẳn rồi mở lại tác nhân và kiểm tra xem nó có nhận cả ba kỹ năng không.
 
 ### Cài thủ công
 

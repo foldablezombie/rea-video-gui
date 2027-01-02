@@ -2,13 +2,22 @@
 
 [English](../README.md) | [한국어](README_ko.md) | [简体中文](README_zh.md) | [Русский](README_ru.md) | [日本語](README_ja.md) | [Español](README_es.md) | [Português](README_pt.md) | [Français](README_fr.md) | **Deutsch** | [Tiếng Việt](README_vi.md) | [বাংলা](README_bn.md) | [Türkçe](README_tr.md)
 
-**Eine eigene grafische Oberfläche für [REA Video](https://github.com/JuneYaooo/rea-video) und [Capsule Cinema](https://github.com/JuneYaooo/capsule-cinema)**
+## Ändere, was du willst. Behalte, was du liebst.
+
+Zeichne direkt ins Videobild, was du ändern und was du schützen möchtest. Vergleiche die Varianten und übernimm nur den gewünschten Bereich.
+
+**Mit deinem bestehenden KI-Abo kannst du gegenüber einer nutzungsbasierten API deutlich sparen.**<br>
+Du kannst in deiner KI-Desktop-App eine Szene mehrfach analysieren lassen und Änderungen anfordern. Innerhalb deines Kontingents fallen dafür keine zusätzlichen API-Gebühren an. Die Videogenerierung kann extra kosten.
+
+[**▶ 20-Sekunden-Animation ansehen (Englisch)**](assets/approve-en.mp4) · [Beispiel ausprobieren](assets/sample/Sail.zip) · [Abo- und API-Kosten vergleichen](README_de.md#subscription)
+
+[**v0.4.10**](https://github.com/foldablezombie/rea-video-gui/releases/tag/v0.4.10) · [macOS (Apple Silicon)](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.10/rea-video-gui-0.4.10-macos-arm64.zip) · [Windows x64](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.10/rea-video-gui-0.4.10-windows-x64.zip) · [Linux x64](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.10/rea-video-gui-0.4.10-linux-x64.tar.gz)
 
 [![rea-video-gui 0.4.8 · Original und Nachtszene über den Spuren für Requisiten und Handlung von Sekunde 2 bis 4](assets/editor-de.png)](assets/editor-de.png)
 
-Gestalte Videos mit deinem bestehenden KI-Abo neu. Dieser unabhängig entwickelte Editor zeigt die von REA Video erkannten Einstellungen auf der Zeitleiste. Markiere Änderungen und Schutzbereiche und übergib den Auftrag über deinen KI-Desktop-Agenten an Capsule Cinema.
+**Eine eigene grafische Oberfläche für [REA Video](https://github.com/JuneYaooo/rea-video) und [Capsule Cinema](https://github.com/JuneYaooo/capsule-cinema)**
 
-[**v0.4.10**](https://github.com/foldablezombie/rea-video-gui/releases/tag/v0.4.10) · [macOS (Apple Silicon)](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.10/rea-video-gui-0.4.10-macos-arm64.zip) · [Windows x64](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.10/rea-video-gui-0.4.10-windows-x64.zip) · [Linux x64](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.10/rea-video-gui-0.4.10-linux-x64.tar.gz)
+Gestalte Videos mit deinem bestehenden KI-Abo neu. Dieser unabhängig entwickelte Editor zeigt die von REA Video erkannten Einstellungen auf der Zeitleiste. Markiere Änderungen und Schutzbereiche und übergib den Auftrag über deinen KI-Desktop-Agenten an Capsule Cinema.
 
 [**KI-Videoeditoren im Vergleich**](README_de.md#compare) · [Warum dein bestehendes KI-Abo nutzen?](README_de.md#subscription) · [Anleitung in Bildern](README_de.md#walkthrough)
 
@@ -17,7 +26,7 @@ Gestalte Videos mit deinem bestehenden KI-Abo neu. Dieser unabhängig entwickelt
 Sende diese Zeile an einen KI-Agenten, der auf deinem Rechner Software installieren kann.
 
 ```text
-Installiere https://github.com/foldablezombie/rea-video-gui auf meinem Rechner.
+Installiere https://github.com/foldablezombie/rea-video-gui auf meinem Rechner. Installiere auch alle drei Skills in der Reihenfolge im README.
 ```
 
 <div align="center">
@@ -96,23 +105,25 @@ Wähle den Abschnitt, beschreibe die Änderung und prüfe die angekreuzten Ebene
 
 ## Installation und Start
 
-### Zwei erforderliche Skills für den gesamten KI-Workflow
+### Drei erforderliche Skills für KI-Remakes mit Google Flow
 
 - **[REA Video](https://github.com/JuneYaooo/rea-video)** · Analysiert Einstellungen und Bewegungen und erstellt `VIDEO.md`.
 - **[Capsule Cinema](https://github.com/JuneYaooo/capsule-cinema)** · Erstellt aus Analyse und Anweisungen ein Produktionsrezept und bereitet Schlüsselbilder und Clips vor.
+- **[Google Flow Skill](https://github.com/foldablezombie/google-flow-skill)** · Prüfe den geschätzten Credit-Verbrauch im Browser. Erstelle die freigegebenen Clips in Google Flow und lade sie ohne separaten Google-API-Schlüssel herunter.
 
-Für den Ablauf von der Analyse bis zur Produktion brauchst du beide Skills. MP4-Dateien kannst du auch ohne sie lokal öffnen, vergleichen und vorhandene Clips zusammenfügen.
+Installiere alle drei Skills in der angegebenen Reihenfolge, um das Material zu analysieren und neue Clips mit Google Flow zu erstellen. MP4-Dateien kannst du auch ohne sie lokal öffnen, vergleichen und vorhandene Clips zusammenfügen.
 
 ### Installation per KI-Agent
 
 ```text
 Installiere https://github.com/foldablezombie/rea-video-gui auf meinem Rechner.
-Installiere die neueste Version für mein System, die beiden folgenden Skills mit ihren Abhängigkeiten sowie FFmpeg und FFprobe. Prüfe die Installation ohne kostenpflichtige Generierung.
+Installiere die neueste Version für mein System, FFmpeg und FFprobe sowie die drei folgenden Skills in dieser Reihenfolge mit ihren Abhängigkeiten. Prüfe die Installation ohne kostenpflichtige Generierung.
 https://github.com/JuneYaooo/rea-video
 https://github.com/JuneYaooo/capsule-cinema
+https://github.com/foldablezombie/google-flow-skill
 ```
 
-Beende den Agenten vollständig, starte ihn neu und prüfe, ob er beide Skills erkennt.
+Beende den Agenten vollständig, starte ihn neu und prüfe, ob er alle drei Skills erkennt.
 
 ### Manuelle Installation
 
