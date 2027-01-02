@@ -9,7 +9,7 @@ const AgentControl=(()=>{
  const number=v=>typeof v==='number'&&Number.isFinite(v);
  const unit=v=>number(v)&&v>=0&&v<=1;
  const equal=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
- const blockedUI=()=>document.body.inert||$('save').dataset.saving||document.querySelector('dialog[open]:not(#agentPanel)');
+ const blockedUI=()=>document.body.inert||$('save').dataset.saving||document.querySelector('dialog[open]:not(.deskDock):not(#agentPanel)');
  const key=()=>({project:D.name,source:P.source,fps,size:D.size});
  const delay=()=>new Promise(resolve=>setTimeout(resolve,30));
  const noReplay=['apply','save','copySelected'];
@@ -33,7 +33,7 @@ const AgentControl=(()=>{
   const draft=Sketch.agentState(),clip=off('video')?null:at('video',head);
   const base=draft?.base??(mode==='src'||!clip?'source':clip.clip||P.base);
   const offset=draft?.offset??(mode==='src'||!clip?0:clip.offset-clip.a);
-  const s={app:'0.4.8',project:D.name,fps,size:D.size,frames:N,version,mode:draft?'sketch':mode,
+  const s={app:'0.4.10',project:D.name,fps,size:D.size,frames:N,version,mode:draft?'sketch':mode,
    track:active,selected,editRevision:rev,paused,time:secs(head),frame:head,range:draft?.range||[secs(R.a),secs(R.b)],base,offset,
    shot:shotAt(head)?.id??null,units:D.units.filter(u=>crosses(u,draft?{a:frame(draft.range[0]),b:frame(draft.range[1])}:R)).map(u=>u.id),
    dirty:dirty||!!draft?.changed,playing:!!rate,modal:!!blockedUI(),activeSketch:draft?.id??null,

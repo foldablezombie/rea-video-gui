@@ -1,4 +1,4 @@
-# rea-video-gui 0.4.8 · 使い方
+# rea-video-gui 0.4.10 · 使い方
 
 [← README](../README_ja.md)
 
@@ -36,7 +36,7 @@
 
 区間を選び、指示を書いて、チェックしたレイヤーを確認します。コピーした依頼文と `request.json` のパスを、プロジェクトフォルダーを読めるデスクトップ AI アプリに貼り付けて送信します。コピーだけでは送信されません。
 
-### 0.4.8 · クイック操作 `⌘K / Ctrl+K`
+### 0.4.10 · クイック操作 `⌘K / Ctrl+K`
 
 **☰** から設定、配役、詳細制作、履歴を開きます。左でレイヤーを選び、映像の下のツールで印を付け、右のプロパティで指示を書きます。適用とキャンセルは **•••** にあります。
 
@@ -63,7 +63,7 @@ G トラックの生成単位を選び、REA 分析を確認します。制作�
 
 標準ではエージェントがスキルと手順を選びます。設定で工程ごとに担当を指定できます。部分修正や制作依頼では短い指示と、範囲・資料・承認条件を含む `request.json` のパスをコピーします。
 
-## 依頼・確認 · 0.4.8
+## 依頼・確認 · 0.4.10
 
 PC アプリで依頼を実行します。`$rea-video` が全体を分析し、`$capsule-cinema` が結果を制作に利用します。分析画面では `complete.json` の到着後、レポートと不足資料を確認し、分析ファイルを ZIP で保存できます。
 
@@ -73,7 +73,7 @@ PC アプリで依頼を実行します。`$rea-video` が全体を分析し、`
 
 動画の承認でこの範囲の画面全体が置き換わります。音声は維持されます。
 
-## 0.4.8 · D / X / Enter
+## 0.4.10 · D / X / Enter
 
 **修正を追加** · **修正の設定** · **修正の適用範囲** · **作業範囲** · **空のトラックを隠す**
 
@@ -120,13 +120,13 @@ Remake257 の 20〜29 秒で、お菓子をシャンプーの泡に変えてく�
 
 アーカイブをすべて展開し、ファイルをまとめたまま起動します。Tauri 2 の専用ウィンドウで編集できます。
 
-- **macOS · Apple Silicon**　`rea-video-gui-0.4.8-macos-arm64.zip` → `rea-video-gui.app`
-- **Windows x64**　`rea-video-gui-0.4.8-windows-x64.zip` → `rea-video-gui.exe` · WebView2
-- **Linux x64 · glibc**　`rea-video-gui-0.4.8-linux-x64.tar.gz` → `./rea-video-gui` · WebKitGTK 4.1 + GStreamer
+- **macOS · Apple Silicon**　`rea-video-gui-0.4.10-macos-arm64.zip` → `rea-video-gui.app`
+- **Windows x64**　`rea-video-gui-0.4.10-windows-x64.zip` → `rea-video-gui.exe` · WebView2
+- **Linux x64 · glibc**　`rea-video-gui-0.4.10-linux-x64.tar.gz` → `./rea-video-gui` · WebKitGTK 4.1 + GStreamer
 
 ```sh
-tar -xzf rea-video-gui-0.4.8-linux-x64.tar.gz
-cd rea-video-gui-0.4.8-linux-x64
+tar -xzf rea-video-gui-0.4.10-linux-x64.tar.gz
+cd rea-video-gui-0.4.10-linux-x64
 ./rea-video-gui
 ```
 
@@ -191,7 +191,7 @@ Esc で文字入力を終了します。J または L を繰り返すと最大4�
 
 「`保存履歴`」で旧版または JSON を開き、保存すると新版ができます。他のウィンドウで先に保存されたら、再読み込み前に JSON をダウンロードしてください。
 
-`JSONを保存` → `downloads/` · 0.4.8
+`JSONを保存` → `downloads/` · 0.4.10
 
 ## REA Video の解析から Capsule Cinema での組み立てまで
 

@@ -8,7 +8,7 @@
 
 Mevcut yapay zekâ aboneliğinizle videoyu yeniden oluşturun. Bağımsız olarak geliştirilen bu düzenleyicide REA Video tarafından analiz edilen planları zaman çizelgesinde açın. Değişecek ve korunacak alanları işaretleyip talimatları masaüstü yapay zekâ aracınız üzerinden Capsule Cinema’ya iletin.
 
-[**v0.4.8**](https://github.com/foldablezombie/rea-video-gui/releases/tag/v0.4.8) · [macOS (Apple Silicon)](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.8/rea-video-gui-0.4.8-macos-arm64.zip) · [Windows x64](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.8/rea-video-gui-0.4.8-windows-x64.zip) · [Linux x64](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.8/rea-video-gui-0.4.8-linux-x64.tar.gz)
+[**v0.4.10**](https://github.com/foldablezombie/rea-video-gui/releases/tag/v0.4.10) · [macOS (Apple Silicon)](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.10/rea-video-gui-0.4.10-macos-arm64.zip) · [Windows x64](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.10/rea-video-gui-0.4.10-windows-x64.zip) · [Linux x64](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.10/rea-video-gui-0.4.10-linux-x64.tar.gz)
 
 [**Yapay zekâ destekli video düzenleyicileri**](README_tr.md#compare) · [Neden mevcut aboneliğinizi kullanmalısınız?](README_tr.md#subscription) · [Görsel kılavuz](README_tr.md#walkthrough)
 
@@ -118,9 +118,9 @@ Aracıyı tamamen kapatıp yeniden açın ve iki beceriyi de tanıdığından em
 
 [GitHub Releases](https://github.com/foldablezombie/rea-video-gui/releases) üzerinden sisteminize uygun arşivi indirin. Tamamını çıkarın ve çalıştırma dosyasını klasörlerle birlikte tutun. [FFmpeg](https://ffmpeg.org/download.html) ile FFprobe’u kurun ve her iki komutu da PATH’e ekleyin.
 
-- **macOS · Apple Silicon**　`rea-video-gui-0.4.8-macos-arm64.zip` → `rea-video-gui.app`
-- **Windows x64 · WebView2**　`rea-video-gui-0.4.8-windows-x64.zip` → `rea-video-gui.exe`
-- **Linux x64 · glibc · WebKitGTK 4.1 · GStreamer**　`rea-video-gui-0.4.8-linux-x64.tar.gz` → `./rea-video-gui`
+- **macOS · Apple Silicon**　`rea-video-gui-0.4.10-macos-arm64.zip` → `rea-video-gui.app`
+- **Windows x64 · WebView2**　`rea-video-gui-0.4.10-windows-x64.zip` → `rea-video-gui.exe`
+- **Linux x64 · glibc · WebKitGTK 4.1 · GStreamer**　`rea-video-gui-0.4.10-linux-x64.tar.gz` → `./rea-video-gui`
 
 ## Hızlı başlangıç · İkinci planı gece sahnesine çevirin
 
@@ -225,7 +225,7 @@ Metin ve anahtar kareler üretim talimatı olarak kaydedilir. Uygulama video ür
 
 ### Klasörü sürükleyince kopya oluşur mu?
 
-0.4.8 masaüstü uygulaması özgün klasörü açar. Tarayıcı bırakılan dosyaları `imports/` içine kopyalar. Özgün klasör için `Göz at…` düğmesini kullanın.
+0.4.10 masaüstü uygulaması özgün klasörü açar. Tarayıcı bırakılan dosyaları `imports/` içine kopyalar. Özgün klasör için `Göz at…` düğmesini kullanın.
 
 ### Kurguya nasıl devam ederim?
 

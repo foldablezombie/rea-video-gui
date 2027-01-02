@@ -1,4 +1,4 @@
-# rea-video-gui 0.4.8 · User guide
+# rea-video-gui 0.4.10 · User guide
 
 [← README](../../README.md)
 
@@ -36,7 +36,7 @@ Check only the layer you want to send and choose **Agent request**. Verify **1 e
 
 Paste the prompt, including the path to `request.json`, into a desktop AI assistant that can read your project folder. Review it and press send. Copying alone sends nothing.
 
-### 0.4.8 · Quick actions `⌘K / Ctrl+K`
+### 0.4.10 · Quick actions `⌘K / Ctrl+K`
 
 Open **☰** for settings, cast, advanced production and history. Choose a layer on the left, mark the video with the tools below it and write instructions in Properties on the right. Use **Text request** for changes that need no drawing. Use **Done** to apply and leave the sketch. **••• → Discard changes** reverts edits since the last apply. [Design notes in Korean](../../DESIGN.md)
 
@@ -73,7 +73,7 @@ Search by action or key, click a binding and press the new combination. Esc canc
 
 You can assign `$rea-video`, `$capsule-cinema` or both in sequence. A canvas request includes the selected current layers. A history request describes changes from the previous save.
 
-## 0.4.8 · Remake with a desktop assistant
+## 0.4.10 · Remake with a desktop assistant
 
 **Desktop file picker** · On startup and via **Open folder**, use the system dialog. On macOS you can pick a project folder or a video together in one dialog. Windows and Linux default to folder selection. Choose **▾ → Start with video** for a video file. A specified project or successful automatic resume opens directly.
 
@@ -94,7 +94,7 @@ Use **Analysis → Explore analysis** to search reports, shots and media. HTML p
 The app watches each request folder under `workflow/jobs/`. It detects files, not remote progress. See [Desktop return formats](../../AGENTS.md). Results are validated before use. Media candidates are limited to 150 MB. MKV sources stay in place and use a local MP4 preview.
 
 
-## Requests & results · 0.4.8
+## Requests & results · 0.4.10
 
 Open **Requests & results** to group layers from several frames or write a text-only request. Import selected plan items, compare a candidate with the source and current edit, then approve, reject or restore a decision.
 
@@ -106,7 +106,7 @@ Select a timeline range and optionally check cards. Open **Requests & results**,
 
 Use **JSON · Copy** for a template with the project identity, frame range and layer IDs. Import selected rows from the agent’s plan. The sample plan fits the six-second Sail example. In **Compare results**, attach a matching PNG/JPEG at one frame or an MP4/MOV matching resolution, FPS and exact frame count (150 MB maximum). Check the intended request before attaching a result. Scrub the three panels and click an image to enlarge it. A keyframe approval changes one frame on the keyframe track. Clip approval changes V1 across the request range. Masks are guidance only. Use **Decision history** to revert a decision. Conflicting later edits block restoration.
 
-## 0.4.8 · D / X / Enter
+## 0.4.10 · D / X / Enter
 
 **Click a card to edit it. Use checkboxes to choose what to copy.** Opening a card keeps the other checkmarks. The arrows beside its name undo and redo changes to that item. Only the instruction is shared with the agent. The title stays in the editor.
 
@@ -205,13 +205,13 @@ In Remake257, replace the crackers with shampoo foam from 20 to 29 seconds. Have
 
 Extract the whole archive and keep its contents together. Launch the executable to open a dedicated Tauri 2 editor window. Windows packages are unsigned and macOS uses a local signature.
 
-- **macOS · Apple Silicon**　`rea-video-gui-0.4.8-macos-arm64.zip` → `rea-video-gui.app`
-- **Windows x64**　`rea-video-gui-0.4.8-windows-x64.zip` → `rea-video-gui.exe` · WebView2
-- **Linux x64 · glibc**　`rea-video-gui-0.4.8-linux-x64.tar.gz` → `./rea-video-gui` · WebKitGTK 4.1 + GStreamer
+- **macOS · Apple Silicon**　`rea-video-gui-0.4.10-macos-arm64.zip` → `rea-video-gui.app`
+- **Windows x64**　`rea-video-gui-0.4.10-windows-x64.zip` → `rea-video-gui.exe` · WebView2
+- **Linux x64 · glibc**　`rea-video-gui-0.4.10-linux-x64.tar.gz` → `./rea-video-gui` · WebKitGTK 4.1 + GStreamer
 
 ```sh
-tar -xzf rea-video-gui-0.4.8-linux-x64.tar.gz
-cd rea-video-gui-0.4.8-linux-x64
+tar -xzf rea-video-gui-0.4.10-linux-x64.tar.gz
+cd rea-video-gui-0.4.10-linux-x64
 ./rea-video-gui
 ```
 

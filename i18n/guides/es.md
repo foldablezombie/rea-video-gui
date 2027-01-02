@@ -1,4 +1,4 @@
-# rea-video-gui 0.4.8 · Guía de uso
+# rea-video-gui 0.4.10 · Guía de uso
 
 [← README](../README_es.md)
 
@@ -36,7 +36,7 @@ Marca solo la capa que quieres enviar y pulsa **Pedir al agente**. Revisa la ins
 
 Selecciona el tramo, escribe la instrucción y revisa las capas marcadas. Pega el texto y la ruta de `request.json` en un asistente de escritorio con acceso a la carpeta del proyecto y envíalos. Copiar no envía nada.
 
-### 0.4.8 · Acciones rápidas `⌘K / Ctrl+K`
+### 0.4.10 · Acciones rápidas `⌘K / Ctrl+K`
 
 Abre **☰** para acceder a los ajustes, el reparto, la producción avanzada y el historial. Selecciona una capa a la izquierda, marca el vídeo con las herramientas de abajo y escribe las instrucciones a la derecha. Usa **•••** para aplicar o cancelar.
 
@@ -63,7 +63,7 @@ General · Idioma de la interfaz · Atajos de teclado · Boceto · Línea de tie
 
 El agente elige las habilidades y el método por defecto. Puedes asignarlas por etapa en Preferencias. Para una edición parcial o una producción, se copian una instrucción breve y la ruta de `request.json`, que contiene el alcance, las referencias y las aprobaciones necesarias.
 
-## Solicitudes · 0.4.8
+## Solicitudes · 0.4.10
 
 Ejecuta la solicitud en el cliente de escritorio. `$rea-video` analiza y revisa el original. `$capsule-cinema` reutiliza los resultados. Cuando llegue `complete.json`, revisa los informes y los archivos que faltan en Análisis y guarda el ZIP.
 
@@ -73,7 +73,7 @@ En **Solicitudes y resultados**, agrupa capas de varios fotogramas o escribe una
 
 La aprobación del vídeo sustituye los fotogramas completos del intervalo. Se conserva el audio.
 
-## 0.4.8 · D / X / Enter
+## 0.4.10 · D / X / Enter
 
 **Añadir cambio** · **Propiedades** · **Rango del cambio** · **Rango de trabajo** · **Ocultar pistas vacías**
 
@@ -120,13 +120,13 @@ En Remake257, sustituye las galletas por espuma de champú del segundo 20 al 29.
 
 Extrae el paquete completo, conserva su estructura y abre el editor en su ventana propia de Tauri 2.
 
-- **macOS · Apple Silicon**　`rea-video-gui-0.4.8-macos-arm64.zip` → `rea-video-gui.app`
-- **Windows x64**　`rea-video-gui-0.4.8-windows-x64.zip` → `rea-video-gui.exe` · WebView2
-- **Linux x64 · glibc**　`rea-video-gui-0.4.8-linux-x64.tar.gz` → `./rea-video-gui` · WebKitGTK 4.1 + GStreamer
+- **macOS · Apple Silicon**　`rea-video-gui-0.4.10-macos-arm64.zip` → `rea-video-gui.app`
+- **Windows x64**　`rea-video-gui-0.4.10-windows-x64.zip` → `rea-video-gui.exe` · WebView2
+- **Linux x64 · glibc**　`rea-video-gui-0.4.10-linux-x64.tar.gz` → `./rea-video-gui` · WebKitGTK 4.1 + GStreamer
 
 ```sh
-tar -xzf rea-video-gui-0.4.8-linux-x64.tar.gz
-cd rea-video-gui-0.4.8-linux-x64
+tar -xzf rea-video-gui-0.4.10-linux-x64.tar.gz
+cd rea-video-gui-0.4.10-linux-x64
 ./rea-video-gui
 ```
 
@@ -191,7 +191,7 @@ Entrega al agente el último `HANDOFF.md`. Cada `exports/<version>/` contiene gu
 
 Abre otra versión o importa JSON en `Historial`. Guardar crea una versión nueva. Si se ha guardado en otra ventana, descarga el JSON antes de recargar.
 
-`Descargar JSON` → `downloads/` · 0.4.8
+`Descargar JSON` → `downloads/` · 0.4.10
 
 ## Del análisis de REA Video al montaje con Capsule Cinema
 

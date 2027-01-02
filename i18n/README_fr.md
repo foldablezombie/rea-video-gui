@@ -8,7 +8,7 @@
 
 Recréez une vidéo avec votre abonnement IA actuel. Cet éditeur indépendant ouvre le découpage de REA Video sur la timeline. Marquez les zones à modifier et à protéger, puis transmettez vos consignes à Capsule Cinema par votre agent IA de bureau.
 
-[**v0.4.8**](https://github.com/foldablezombie/rea-video-gui/releases/tag/v0.4.8) · [macOS (Apple Silicon)](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.8/rea-video-gui-0.4.8-macos-arm64.zip) · [Windows x64](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.8/rea-video-gui-0.4.8-windows-x64.zip) · [Linux x64](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.8/rea-video-gui-0.4.8-linux-x64.tar.gz)
+[**v0.4.10**](https://github.com/foldablezombie/rea-video-gui/releases/tag/v0.4.10) · [macOS (Apple Silicon)](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.10/rea-video-gui-0.4.10-macos-arm64.zip) · [Windows x64](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.10/rea-video-gui-0.4.10-windows-x64.zip) · [Linux x64](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.10/rea-video-gui-0.4.10-linux-x64.tar.gz)
 
 [**Comparatif des éditeurs vidéo IA**](README_fr.md#compare) · [Pourquoi utiliser votre abonnement actuel ?](README_fr.md#subscription) · [Guide en images](README_fr.md#walkthrough)
 
@@ -118,9 +118,9 @@ Quittez complètement l’agent, relancez-le et vérifiez qu’il reconnaît les
 
 Téléchargez l’archive de votre système sur [GitHub Releases](https://github.com/foldablezombie/rea-video-gui/releases). Décompressez-la entièrement et gardez le lanceur avec les dossiers fournis. Installez [FFmpeg](https://ffmpeg.org/download.html) avec FFprobe et ajoutez les deux commandes au PATH.
 
-- **macOS · Apple Silicon**　`rea-video-gui-0.4.8-macos-arm64.zip` → `rea-video-gui.app`
-- **Windows x64 · WebView2**　`rea-video-gui-0.4.8-windows-x64.zip` → `rea-video-gui.exe`
-- **Linux x64 · glibc · WebKitGTK 4.1 · GStreamer**　`rea-video-gui-0.4.8-linux-x64.tar.gz` → `./rea-video-gui`
+- **macOS · Apple Silicon**　`rea-video-gui-0.4.10-macos-arm64.zip` → `rea-video-gui.app`
+- **Windows x64 · WebView2**　`rea-video-gui-0.4.10-windows-x64.zip` → `rea-video-gui.exe`
+- **Linux x64 · glibc · WebKitGTK 4.1 · GStreamer**　`rea-video-gui-0.4.10-linux-x64.tar.gz` → `./rea-video-gui`
 
 ## Prise en main · Passer le deuxième plan en nuit
 
@@ -225,7 +225,7 @@ Le texte et les images clés servent de consignes. L’application ne génère p
 
 ### Le dépôt d’un dossier crée-t-il une copie ?
 
-L’application de bureau 0.4.8 ouvre l’original. Le navigateur copie les fichiers déposés dans `imports/`. Utilisez `Parcourir…` pour ouvrir l’original.
+L’application de bureau 0.4.10 ouvre l’original. Le navigateur copie les fichiers déposés dans `imports/`. Utilisez `Parcourir…` pour ouvrir l’original.
 
 ### Comment reprendre un montage ?
 

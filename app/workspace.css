@@ -391,7 +391,7 @@ header #rmMore svg{width:15px;height:15px}
 #rmProblem:not([hidden]){border-left:3px solid #ff8c84;background:#45292e;color:#ffddd8;padding:8px;margin-block:6px}
 #rmPreviewRows .rvWarning{color:#ffd49e}
 
-/* 0.4.8 · The time being viewed can differ from the layer's edit anchor. */
+/* 0.4.10 · The time being viewed can differ from the layer's edit anchor. */
 #skPaper #rmPeek:not([hidden]){
  position:absolute;inset:8px 8px auto;z-index:12;max-width:fit-content;margin:auto;
  display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:5px;

@@ -33,7 +33,7 @@ jobs:
       - run: python -X utf8 packaging/github_bundle.py ${{ matrix.target }}
       - uses: actions/upload-artifact@v4
         with:
-          name: rea-video-gui-0.4.8-${{ matrix.target }}
+          name: rea-video-gui-0.4.10-${{ matrix.target }}
           path: |
             builds/github/*.zip
             builds/github/*.tar.gz

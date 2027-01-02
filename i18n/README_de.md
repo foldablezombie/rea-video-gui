@@ -8,7 +8,7 @@
 
 Gestalte Videos mit deinem bestehenden KI-Abo neu. Dieser unabhängig entwickelte Editor zeigt die von REA Video erkannten Einstellungen auf der Zeitleiste. Markiere Änderungen und Schutzbereiche und übergib den Auftrag über deinen KI-Desktop-Agenten an Capsule Cinema.
 
-[**v0.4.8**](https://github.com/foldablezombie/rea-video-gui/releases/tag/v0.4.8) · [macOS (Apple Silicon)](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.8/rea-video-gui-0.4.8-macos-arm64.zip) · [Windows x64](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.8/rea-video-gui-0.4.8-windows-x64.zip) · [Linux x64](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.8/rea-video-gui-0.4.8-linux-x64.tar.gz)
+[**v0.4.10**](https://github.com/foldablezombie/rea-video-gui/releases/tag/v0.4.10) · [macOS (Apple Silicon)](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.10/rea-video-gui-0.4.10-macos-arm64.zip) · [Windows x64](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.10/rea-video-gui-0.4.10-windows-x64.zip) · [Linux x64](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.10/rea-video-gui-0.4.10-linux-x64.tar.gz)
 
 [**KI-Videoeditoren im Vergleich**](README_de.md#compare) · [Warum dein bestehendes KI-Abo nutzen?](README_de.md#subscription) · [Anleitung in Bildern](README_de.md#walkthrough)
 
@@ -118,9 +118,9 @@ Beende den Agenten vollständig, starte ihn neu und prüfe, ob er beide Skills e
 
 Lade das Archiv für dein System von [GitHub Releases](https://github.com/foldablezombie/rea-video-gui/releases) herunter. Entpacke es vollständig und lass die Startdatei und die enthaltenen Ordner zusammen. Installiere [FFmpeg](https://ffmpeg.org/download.html) mit FFprobe und füge beide Programme zum PATH hinzu.
 
-- **macOS · Apple Silicon**　`rea-video-gui-0.4.8-macos-arm64.zip` → `rea-video-gui.app`
-- **Windows x64 · WebView2**　`rea-video-gui-0.4.8-windows-x64.zip` → `rea-video-gui.exe`
-- **Linux x64 · glibc · WebKitGTK 4.1 · GStreamer**　`rea-video-gui-0.4.8-linux-x64.tar.gz` → `./rea-video-gui`
+- **macOS · Apple Silicon**　`rea-video-gui-0.4.10-macos-arm64.zip` → `rea-video-gui.app`
+- **Windows x64 · WebView2**　`rea-video-gui-0.4.10-windows-x64.zip` → `rea-video-gui.exe`
+- **Linux x64 · glibc · WebKitGTK 4.1 · GStreamer**　`rea-video-gui-0.4.10-linux-x64.tar.gz` → `./rea-video-gui`
 
 ## Schnellstart · Die zweite Einstellung zur Nachtszene machen
 
@@ -225,7 +225,7 @@ Text und Schlüsselbilder dienen als Anweisungen. Die App erzeugt kein neues Bil
 
 ### Wird der Ordner beim Ablegen kopiert?
 
-Die Desktop-App 0.4.8 öffnet das Original. Der Browser kopiert abgelegte Dateien nach `imports/`. Nutze dort `Durchsuchen…` für das Original.
+Die Desktop-App 0.4.10 öffnet das Original. Der Browser kopiert abgelegte Dateien nach `imports/`. Nutze dort `Durchsuchen…` für das Original.
 
 ### Wie setze ich den Schnitt fort?
 

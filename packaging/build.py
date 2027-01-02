@@ -2,7 +2,7 @@
 import argparse, hashlib, json, os, plistlib, shutil, stat, subprocess, sys, tarfile, zipfile
 from pathlib import Path
 from fetch import ROOT,download,lock,path
-VERSION='0.4.8'
+VERSION='0.4.10'
 OUT=ROOT/'builds'
 PRODUCT='rea-video-gui'
 
@@ -37,7 +37,7 @@ def prepare_launcher(target,runtime):
         (runtime.parent/'MacOS').mkdir(exist_ok=True)
         with (runtime.parent/'Info.plist').open('wb') as f:
             plistlib.dump(dict(CFBundleName=PRODUCT,CFBundleExecutable=PRODUCT,CFBundleDisplayName=PRODUCT,
-                CFBundleIdentifier='local.rea-video-gui.tauri',CFBundleVersion='0.4.8',
+                CFBundleIdentifier='local.rea-video-gui.tauri',CFBundleVersion='0.4.10',
                 CFBundleIconFile='rea.icns',NSHighResolutionCapable=True,
                 NSAppTransportSecurity=dict(NSAllowsLocalNetworking=True),
                 CFBundleShortVersionString=VERSION,CFBundlePackageType='APPL',LSMinimumSystemVersion='11.0',

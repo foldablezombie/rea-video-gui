@@ -10,13 +10,14 @@ function zoom(src,label,video=false){
 }
 $('close').onclick=()=>$('dialog').close();$('dialog').onclose=()=>$('media').replaceChildren();
 // Some system WebViews do not implement JavaScript confirm/prompt panels.
-function ask(message,accept='OK'){
- if(!window.__REA_DESKTOP__)return Promise.resolve(window.confirm(message));
+function ask(message,accept='OK',preview=null){
+ if(!window.__REA_DESKTOP__&&!preview)return Promise.resolve(window.confirm(message));
  if(document.getElementById('question'))return Promise.resolve(false);
  return new Promise(resolve=>{
   const dialog=tag('dialog'),controls=tag('div',undefined,'row between');
   dialog.id='question';
   controls.append(button(tr('취소'),()=>dialog.close()),button(accept,()=>dialog.close('yes'),'primary'));
+  if(preview)dialog.append(preview);
   dialog.append(tag('p',message),controls);
   dialog.onclose=()=>{dialog.remove();resolve(dialog.returnValue==='yes')};
   document.body.append(dialog);dialog.showModal()
@@ -152,6 +153,7 @@ async function scan(){
  optionList($('options'),r.options,'0');$('optionRow').hidden=false;
 }
 async function navigate(url){
+ await Desk.flush();
  await Prefs.flush();await Prefs.session(true);
  if(P&&!await Sketch.replaceProject('저장하지 않은 편집이 있습니다. 내용을 버리고 폴더를 바꿀까요?'))return;
  dirty=false;location.assign(languageURL(url,LANGUAGE_CHOICE))
@@ -239,7 +241,7 @@ $('confirmBrowse').onclick=()=>{
 async function quitEditor(fromWindow=false){
  const changed=dirty||Sketch.hasDraft();
  if(Prefs.get('confirm')&&(changed||!fromWindow)&&!await ask(changed?tr('저장하지 않은 편집을 버리고 종료할까요?'):tr('편집기를 종료할까요?')))return;
- stop();await Prefs.flush();await Prefs.session(true);
+ stop();await Desk.flush();await Prefs.flush();await Prefs.session(true);
  if(changed){
   if(Prefs.get('confirm'))await Sketch.discardRecovery();
   else await Sketch.autosave()

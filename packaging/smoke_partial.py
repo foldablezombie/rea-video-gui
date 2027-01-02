@@ -2,6 +2,7 @@
 
 The QA endpoint and test code exist only in a temporary copy of the app.
 """
+import base64
 import json
 import os
 from pathlib import Path
@@ -21,6 +22,16 @@ def main():
         subprocess.run(['ditto', stage, bundle], check=True)
         resources = bundle / 'Contents/Resources'
         web = resources / 'app'
+        # A local stub in the disposable copy prevents any real account access.
+        fake = root / 'mock-cli'
+        fake.write_text('''#!/bin/sh
+cat >/dev/null
+echo '{"type":"item.completed","item":{"type":"agent_message","text":"QA reply"}}'
+echo '{"type":"turn.completed","usage":{"input_tokens":3,"output_tokens":2}}'
+''')
+        fake.chmod(0o755)
+        with (web / 'desk.py').open('a') as out:
+            out.write('\ndef binary(name):return '+repr(str(fake))+' if name in agents else None\n')
         endpoint = web / 'local.py'
         marker = "            if route=='editions':"
         source = endpoint.read_text()
@@ -29,8 +40,12 @@ def main():
                 preferences.write(runtime.DATA/'report.json',d)
                 return self.send({})
 """ + marker))
+        candidate = root / 'candidate.mp4'
+        subprocess.run([resources / 'bin/ffmpeg', '-v', 'error', '-f', 'lavfi', '-i',
+                        'color=c=yellow:size=1280x720:rate=24', '-frames:v', '36', '-c:v', 'libx264', candidate], check=True)
         with (web / 'workflow.js').open('a') as out:
-            out.write('\n' + (ROOT / 'tests/partial_editor.js').read_text())
+            out.write('\nwindow.qaCandidate=' + json.dumps(base64.b64encode(candidate.read_bytes()).decode()) + ';\n')
+            out.write('\nwindow.mockDesk=true;\n' + (ROOT / 'tests/partial_editor.js').read_text())
             out.write("""
 window.addEventListener('load',async()=>{
  try {

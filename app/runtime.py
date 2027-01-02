@@ -9,7 +9,7 @@ import subprocess
 import sys
 import webbrowser
 
-VERSION='0.4.8'
+VERSION='0.4.10'
 ROOT=Path(__file__).resolve().parent
 def default_data():
     if sys.platform=='win32': return Path(os.getenv('LOCALAPPDATA',Path.home()/'AppData/Local'))

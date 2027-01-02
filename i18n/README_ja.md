@@ -8,7 +8,7 @@
 
 契約中の AI アプリで動画をリメイク。 独立して開発されたエディターです。REA Video の解析結果をタイムラインで開き、変更箇所と保護範囲を描き分けて、デスクトップ AI エージェント経由で Capsule Cinema に制作を依頼できます。
 
-[**v0.4.8**](https://github.com/foldablezombie/rea-video-gui/releases/tag/v0.4.8) · [macOS (Apple Silicon)](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.8/rea-video-gui-0.4.8-macos-arm64.zip) · [Windows x64](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.8/rea-video-gui-0.4.8-windows-x64.zip) · [Linux x64](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.8/rea-video-gui-0.4.8-linux-x64.tar.gz)
+[**v0.4.10**](https://github.com/foldablezombie/rea-video-gui/releases/tag/v0.4.10) · [macOS (Apple Silicon)](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.10/rea-video-gui-0.4.10-macos-arm64.zip) · [Windows x64](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.10/rea-video-gui-0.4.10-windows-x64.zip) · [Linux x64](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.10/rea-video-gui-0.4.10-linux-x64.tar.gz)
 
 [**AI 動画編集ツールの比較**](README_ja.md#compare) · [契約中の AI アプリを使う理由](README_ja.md#subscription) · [画面で見る操作手順](README_ja.md#walkthrough)
 
@@ -118,9 +118,9 @@ https://github.com/JuneYaooo/capsule-cinema
 
 [GitHub Releases](https://github.com/foldablezombie/rea-video-gui/releases) からお使いの OS 用のファイルをダウンロードしてすべて展開し、実行ファイルと同梱フォルダーを一緒に保管してください。[FFmpeg](https://ffmpeg.org/download.html) をインストールし、ffmpeg と ffprobe の両方に PATH を通してください。
 
-- **macOS · Apple Silicon**　`rea-video-gui-0.4.8-macos-arm64.zip` → `rea-video-gui.app`
-- **Windows x64 · WebView2**　`rea-video-gui-0.4.8-windows-x64.zip` → `rea-video-gui.exe`
-- **Linux x64 · glibc · WebKitGTK 4.1 · GStreamer**　`rea-video-gui-0.4.8-linux-x64.tar.gz` → `./rea-video-gui`
+- **macOS · Apple Silicon**　`rea-video-gui-0.4.10-macos-arm64.zip` → `rea-video-gui.app`
+- **Windows x64 · WebView2**　`rea-video-gui-0.4.10-windows-x64.zip` → `rea-video-gui.exe`
+- **Linux x64 · glibc · WebKitGTK 4.1 · GStreamer**　`rea-video-gui-0.4.10-linux-x64.tar.gz` → `./rea-video-gui`
 
 ## まずは2番目のカットを夜にしてみましょう
 
@@ -225,7 +225,7 @@ G トラックの生成単位を選び、REA 分析を確認します。制作�
 
 ### ドロップするとコピーされますか？
 
-デスクトップ版 0.4.8 は元の場所から開きます。ブラウザーでは `imports/` にコピーされます。元の場所から開くには `参照…` を使います。
+デスクトップ版 0.4.10 は元の場所から開きます。ブラウザーでは `imports/` にコピーされます。元の場所から開くには `参照…` を使います。
 
 ### 前の作業を再開するには？
 

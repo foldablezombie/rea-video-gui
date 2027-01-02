@@ -1,11 +1,11 @@
 <!doctype html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>rea-video-gui 0.4.8</title>
-<link rel="stylesheet" href="studio.css"><link rel="stylesheet" href="sketch.css"><link rel="stylesheet" href="remix.css"><link rel="stylesheet" href="agent.css"><link rel="stylesheet" href="preferences.css"><link rel="stylesheet" href="review.css"><link rel="stylesheet" href="finishing.css"><link rel="stylesheet" href="workflow.css"><link rel="stylesheet" href="analysis.css"><link rel="stylesheet" href="editions.css"><link rel="stylesheet" href="workspace.css"></head><body>
+<title>rea-video-gui 0.4.10</title>
+<link rel="stylesheet" href="studio.css"><link rel="stylesheet" href="sketch.css"><link rel="stylesheet" href="remix.css"><link rel="stylesheet" href="agent.css"><link rel="stylesheet" href="preferences.css"><link rel="stylesheet" href="review.css"><link rel="stylesheet" href="finishing.css"><link rel="stylesheet" href="workflow.css"><link rel="stylesheet" href="analysis.css"><link rel="stylesheet" href="editions.css"><link rel="stylesheet" href="workspace.css"><link rel="stylesheet" href="desk.css"></head><body>
 <header>
 <button id="projectMenu" aria-haspopup="true" aria-expanded="false" aria-controls="projectCommands" title="프로젝트">☰</button>
 <div class="brand"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#76ebcd"/><path d="M9 10H31M9 30H31M10 16H14M10 23H14M20 15L29 20L20 25Z" fill="#142824" stroke="#142824" stroke-width="2.6" stroke-linejoin="round"/></svg>
-<div><h1>rea-video-gui <small>0.4.8</small></h1><small id="projectName">로컬 프로젝트</small></div></div>
+<div><h1>rea-video-gui <small>0.4.10</small></h1><small id="projectName">로컬 프로젝트</small></div></div>
 <div id="projectCommands" hidden><button id="openFolder"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 19V5h7l2 3h9v3H7l-4 8h16l3-8"/></svg>폴더 열기</button>
 <button id="startOptions" hidden aria-haspopup="dialog">▾</button>
 <nav><button data-page="general">전체 설정</button><button data-page="cast">배역표</button><button data-page="production">제작</button><button data-page="files">저장 기록</button></nav><div id="fileOptions"></div></div>
@@ -14,7 +14,7 @@
 <select data-language aria-label="Language"></select><button class="quit" title="종료">⏻</button><button class="prefOpen" id="prefOpen" title="환경설정" aria-label="환경설정">⚙</button><button id="help" title="단축키 (?)" data-icon="keyboard"></button>
 <button class="primary" id="save" disabled data-icon="save">버전 저장</button>
 </header>
-<div id="wfBar" hidden><div id="wfSteps"></div><button id="edGuide" aria-label="사용 가이드">?</button><span id="wfHint" class="grow" role="status"></span><button id="wfNext" class="primary"></button><button id="wfJobs">☰</button></div>
+<div id="wfBar" hidden><div id="wfSteps"></div><button id="edGuide" aria-label="사용 가이드">?</button><span id="wfHint" class="grow" role="status"></span><button id="wfNext" class="primary"></button><div id="deskActions"><button id="deskOpen" aria-expanded="false" type="button">AI</button><button id="deskHub" aria-expanded="false" aria-haspopup="true" title="작업 목록">▾</button><div id="deskMenu" hidden></div></div><button id="wfJobs" hidden>☰</button></div>
 <dialog id="wfDialog"><div class="row between"><h2 id="wfTitle"></h2><button id="wfClose">×</button></div><div id="wfBody" class="stack"></div><p role="alert" id="wfError"></p></dialog>
 <main>
 <aside id="navigator">
@@ -100,7 +100,7 @@
     <div class="row"><select id="skKind" aria-label="수정 유형"></select><input id="skName" maxlength="150" placeholder="대상" aria-label="대상"></div>
     <input id="skReplacement" maxlength="300" placeholder="교체 후" aria-label="교체 후" hidden>
     <label id="skMeaningField" hidden><span>스케치 의미</span><select id="skMeaning" aria-label="스케치 의미"><option value="mask">칠한 영역만 수정</option><option value="pointer">대상 가리키기</option><option value="shape">새 모양 참고</option></select></label>
-    <textarea id="skInstruction" aria-label="이 레이어의 수정 지시" maxlength="2000" placeholder="무엇을 바꿀까요?" rows="2"></textarea>
+    <small id="deskTarget"></small><textarea id="skInstruction" aria-label="이 레이어의 수정 지시" maxlength="2000" placeholder="무엇을 바꿀까요?" rows="2"></textarea>
   </div></div>
   <details id="rmLive"><summary>선택한 지시 미리보기</summary><pre id="rmText" tabindex="0"></pre></details>
   <details id="rmTrack"><summary>수정 적용 구간</summary><div class="row"><label>In<input id="rmIn" type="number" min="0" step=".001"></label><label>Out<input id="rmOut" type="number" min="0" step=".001"></label></div></details>
@@ -285,7 +285,7 @@
 </dialog>
 <dialog id="itemReview"><div class="row between"><b>수정 사항</b><button id="itemClose">닫기</button></div>
 <div id="rmBrief" hidden></div><div id="itemContext" role="status" hidden></div><div id="itemFlags" role="status" hidden></div><div id="itemImages"></div><label>복사 미리보기<textarea rows="12" id="itemPrompt"></textarea></label>
-<div class="row between"><small id="itemMessage" role="status"></small><button id="itemDelta" hidden></button><button id="itemConfirm" class="primary">복사</button></div></dialog>
+<div class="row between"><small id="itemMessage" role="status"></small><button id="itemDelta" hidden></button><button id="deskSend" hidden>AI</button><button id="itemConfirm" class="primary">복사</button></div></dialog>
 <dialog id="agentPanel" aria-labelledby="agentTitle">
  <div class="row"><h3 id="agentTitle" class="grow">로컬 제어</h3><button id="agentClose" title="닫기">×</button></div>
  <p id="agentScope">이 컴퓨터의 에이전트가 현재 프로젝트의 프레임과 편집 상태를 읽고, 스케치를 수정하거나 저장할 수 있습니다.</p>
@@ -330,4 +330,4 @@
 <dialog id="edDesk"><div id="edWindow"><div class="row edHead">
 <div id="edTabs" class="row"></div><div class="grow"></div><button id="edExpand" title="전체 화면" aria-pressed="false" data-icon="expand"></button>
 <button id="edClose">닫기</button></div><div id="edMain"></div><small role="status" id="edStatus"></small></div></dialog>
-<script src="locale.js"></script><script src="i18n.js"></script><script src="studio.js"></script><script src="preferences.js"></script><script src="tools.js"></script><script src="drop.js"></script><script src="production.js"></script><script src="artboard.js"></script><script src="requests.js"></script><script src="editor.js"></script><script src="remix.js"></script><script src="sketch.js"></script><script src="finishing.js"></script><script src="review.js"></script><script src="agent.js"></script><script src="analysis.js"></script><script src="editions.js"></script><script src="workflow.js"></script><script src="workspace.js"></script><script>Workspace.mount();Prefs.mount();init().then(AgentControl.mount).then(Workflow.mount).catch(error)</script></body></html>
+<script src="locale.js"></script><script src="i18n.js"></script><script src="desk-context.js"></script><script src="desk.js"></script><script src="studio.js"></script><script src="preferences.js"></script><script src="tools.js"></script><script src="drop.js"></script><script src="production.js"></script><script src="artboard.js"></script><script src="requests.js"></script><script src="editor.js"></script><script src="remix.js"></script><script src="sketch.js"></script><script src="finishing.js"></script><script src="review.js"></script><script src="agent.js"></script><script src="analysis.js"></script><script src="editions.js"></script><script src="workflow.js"></script><script src="workspace.js"></script><script>Workspace.mount();Desk.mount();Prefs.mount();init().then(AgentControl.mount).then(Workflow.mount).catch(error)</script></body></html>

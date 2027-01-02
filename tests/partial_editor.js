@@ -5,6 +5,101 @@ async function testPartialEditor(sketch){
  const press=(code,mods={},target=document.body)=>target.dispatchEvent(new KeyboardEvent('keydown',{bubbles:true,cancelable:true,code,...mods}));
  const rect=id=>$(id).getBoundingClientRect();
  const wait=async fn=>{for(let i=0;i<150;i++){if(fn())return;await new Promise(r=>setTimeout(r,40))}throw Error('timeout '+fn)};
+ // Use the production buttons, with isolated storage and no CLI execution.
+ await wait(()=>rect('deskOpen').width>0);await wait(()=>rect('askHere').width>0);
+ $('deskOpen').click();await wait(()=>$('aiDesk').open&&$('deskSetup').querySelector('select'));
+ assert($('aiDesk').clientWidth>240&&!$('aiDesk').matches(':modal'),'nonmodal desk');
+ assert(many('#deskChat button[aria-pressed=true]').filter(b=>b.clientWidth).length===1,'visible active scope');
+ assert($('deskChat').scrollWidth<=$('deskChat').clientWidth+1&&rect('deskAttachment').height<38,'compact attachment');
+ assert(rect('aiDesk').bottom<=document.querySelector('main').getBoundingClientRect().bottom+2,'desk covers timeline');
+ $('deskEntry').value='검토 초안';$('deskEntry').dispatchEvent(new Event('input'));
+ $('deskClose').click();await new Promise(r=>setTimeout(r,40));
+ $('deskOpen').click();await wait(()=>$('deskEntry')===document.activeElement);
+ assert($('deskEntry').value==='검토 초안','draft reopen');
+ $('deskClose').click();await new Promise(r=>setTimeout(r,40));
+ $('askHere').click();await wait(()=>$('deskEntry')===document.activeElement);
+ assert(!$('deskEntry').value,'frame and editor drafts are independent');
+ $('deskClose').click();await new Promise(r=>setTimeout(r,40));
+ $('deskOpen').click();await wait(()=>$('deskEntry')===document.activeElement);
+ assert($('deskEntry').value==='검토 초안','editor draft restored after frame switch');
+ $('deskEntry').value='';$('deskEntry').dispatchEvent(new Event('input'));
+ $('deskAll').click();await wait(()=>$('deskScope').textContent.includes('0–'+(N-1)));
+ await new Promise(r=>setTimeout(r,15));
+ $('deskPoint').click();await wait(()=>$('deskScope').textContent.includes(head+'–'+head+' f'));
+ await new Promise(r=>setTimeout(r,15));
+ $('deskSettings').click();await wait(()=>!$('deskSetup').hidden);
+ const setup=$('deskSetup'),buttons=()=>many('#deskSetup button');
+ buttons().find(b=>b.textContent.includes('추출')).click();await wait(()=>buttons().length>=9);
+ assert($('deskEvidence').children.length===8,'eight evidence types');
+ const shotData=D.shots;
+ D.shots=Array.from({length:7},(_,i)=>({a:head+i,b:head+i+1,id:14+i,seen:'full phrase '+i,detail:{camera:'static',action:'wave'}}));
+ const proof=DeskContext.evidence({a:head,b:head+7});
+ assert(proof.find(x=>x.key==='camera').value==='static'&&proof.find(x=>x.key==='motion').value==='wave','camera motion split');
+ assert(proof[1].source.includes('20')&&proof[1].value.includes('full phrase 6'),'full evidence');
+ const proofArea={a:head,b:head+7,frame:head};
+ assert(DeskContext.summary(proofArea,[],true).includes('full phrase 0'),'original facts');
+ assert(!DeskContext.summary(proofArea,[],false,{name:'after'}).includes('full phrase 0'),'candidate separated');
+ const currentClip=at('video',head);
+ if(currentClip){
+  const previousClip=currentClip.clip;
+  try{
+   currentClip.clip='test-edited';
+   assert(!DeskContext.summary(proofArea,[]).includes('full phrase 0'),'edited footage separated');
+  }finally{if(previousClip===undefined)delete currentClip.clip;else currentClip.clip=previousClip}
+ }
+ D.shots=shotData;
+ await $('deskSettings').onclick();await $('deskRange').onclick();await $('deskSettings').onclick();
+ assert(!$('deskEvidence').children.length,'old evidence cleared');
+ setup.querySelector('[data-aspect=hook]').value='preserve';
+ setup.querySelector('input').value='QA template';
+ await buttons().find(b=>b.textContent==='저장').onclick();
+ await wait(()=>setup.querySelector('option[value="QA template"]'));
+ await $('deskApply').onclick();
+ const checkDesk=await api('desk',{op:'list'});
+ assert(checkDesk.style.hook==='preserve'&&checkDesk.templates['QA template'],'rules round trip');
+ $('aiDesk').close();await new Promise(r=>setTimeout(r,40));
+ $('askHere').click();await wait(()=>$('deskEntry')===document.activeElement);
+ assert($('deskFrame').checked&&$('deskScope').textContent.includes(head+'–'+head+' f'),'ask here');
+ if(window.mockDesk===true){
+  $('deskEntry').value='QA question';$('deskRun').click();await wait(()=>$('question'));
+  assert($('question').textContent.includes('PNG')&&$('question').textContent.includes('QA question'),'preview');
+  const proofImg=$('deskProof').querySelector('img');await proofImg.decode();
+  assert(proofImg.naturalWidth===1280&&proofImg.src.startsWith('data:image/png;base64,'),'rendered PNG');
+  $('question').querySelector('button').click();await wait(()=>!$('question')&&!$('deskRun').disabled);
+  assert(!(await api('desk',{op:'list'})).jobs.length&&$('deskEntry').value==='QA question','cancel preserves question');
+  press('Enter',{metaKey:true},$('deskEntry'));await wait(()=>$('question'));
+  $('question').querySelector('.primary').click();
+  await wait(()=>$('deskLog').textContent.includes('QA reply')&&$('deskTotal').textContent.includes('5 토큰'));
+  const qa=(await api('desk',{op:'list'})).jobs[0];
+  assert(qa.attachment.sha256?.length===64,'confirmed snapshot');
+  const searchDesk=value=>{$('deskSearch').value=value;$('deskSearch').dispatchEvent(new Event('input'))};
+  searchDesk('no-such-entry');
+  assert(!many('#deskLog article').length&&$('deskLog').textContent.includes('검색 결과'),'empty history message');
+  searchDesk(qa.id.slice(0,8));
+  assert(many('#deskLog article').length===1,'history search by request id');
+  searchDesk('QA question');
+  await $('deskLog').querySelector('button').onclick();
+  assert(!$('deskSearch').value&&$('deskRun').disabled,'all history resets search and blocks sending');
+  await many('#deskLog article button').find(b=>b.textContent.includes('이어서 질문')).onclick();
+  assert($('deskScope').textContent.includes(head+'–'+head+' f'),'thread bounds restored');
+  await $('deskReturn').onclick();
+  assert(!$('deskSearch').value&&$('deskFrame').checked,'return to frame');
+  assert(qa.attachment?.n===head&&qa.state==='done','attachment '+JSON.stringify(qa));
+ }
+ $('aiDesk').close();await new Promise(r=>setTimeout(r,40));
+ press('Enter',{altKey:true,isComposing:true});assert(!$('aiDesk').open,'IME');
+ press('Enter',{altKey:true});await wait(()=>$('aiDesk').open&&$('deskEntry')===document.activeElement);
+ $('aiDesk').close();
+ await new Promise(r=>setTimeout(r,40));
+ await Desk.open({thread:'fixed',area:{a:1,b:8},requestVersion:'earlier',text:'old text'});
+ assert(!$('deskMismatch').hidden&&rect('deskMismatch').height>15&&$('deskMismatch').textContent.includes('earlier')&&$('deskRun').disabled&&$('deskCopy').disabled,'old request locked');
+ await $('deskLog').querySelector('button').onclick();
+ assert(!$('deskRange').clientWidth&&$('deskScope').textContent.includes('1–7 f'),'fixed thread scope');
+ if(window.mockDesk){
+  const other=many('#deskLog article button').find(b=>b.textContent.includes('이어서 질문'));
+  assert(other?.disabled,'cross-thread reply blocked');
+ }
+ $('deskClose').click();
  const ready=()=>wait(()=>state()?.ready);
  const card=i=>many('#rmList .rmRow button.grow')[i];
  const check=()=>many('#rmList input:checked').length;
@@ -99,6 +194,25 @@ async function testPartialEditor(sketch){
  assert($('requestNote').textContent.includes(tr('요청 제외'))&&card(1).getAttribute('aria-pressed')==='true','editing without including');
  many('#rmList input')[1].click();assert(check()===1&&state().layers[1].checked,'copy selection');
  assert($('requestNote').textContent.includes(tr('복사 대상')),'current inclusion');
+ await Desk.open();
+ const activeScope=id=>$(id).getAttribute('aria-pressed')==='true'&&$(id).clientWidth>0;
+ assert(activeScope('deskSelected')&&$('deskFrame').checked,'selected sketch auto attach');
+ const toggleSecond=()=>many('#rmList input')[1].click();
+ toggleSecond();await wait(()=>activeScope('deskRange')&&!$('deskFrame').checked);
+ toggleSecond();await wait(()=>activeScope('deskSelected')&&$('deskFrame').checked);
+ $('deskRole').value='analysis';$('deskRole').dispatchEvent(new Event('change'));
+ assert(activeScope('deskRange')&&!$('deskFrame').checked,'analysis removes sketch attachment');
+ $('deskRole').value='direction';$('deskRole').dispatchEvent(new Event('change'));
+ assert(activeScope('deskSelected')&&$('deskFrame').checked,'direction restores selection');
+ $('deskFrame').click();
+ toggleSecond();await wait(()=>activeScope('deskRange'));
+ toggleSecond();await wait(()=>activeScope('deskSelected'));
+ assert(!$('deskFrame').checked,'explicit attachment opt-out survives reselect');
+ $('deskFrame').click();
+ toggleSecond();await wait(()=>activeScope('deskRange'));
+ assert($('deskFrame').checked,'explicit image preference');
+ toggleSecond();await wait(()=>activeScope('deskSelected'));
+ $('deskClose').click();await new Promise(r=>setTimeout(r,40));
  many('#rmList input')[0].click();assert(check()===2,'multi');
  card(1).click();assert(check()===2,'retain both');
  // After explicitly adopting a nearby frame no extra click or typing should
@@ -393,6 +507,9 @@ async function testPartialEditor(sketch){
   assert($('rmPreview').open&&!$('itemReview').open&&$('rmProblem').textContent===tr('검토 필요'),'reject wrong ID even with same count');
   api=requestApi;await $('rmPrepare').onclick();
   assert(writes===1&&$('itemReview').open&&!$('rmPreview').open,'single save on retry '+writes+' '+$('rmProblem').textContent);
+  $('deskSend').click();await wait(()=>$('deskEntry')===document.activeElement);
+  assert($('deskEntry').value.includes('request.json')&&!rect('deskAll').width,'fixed handoff review');
+  $('deskClose').click();await wait(()=>!$('aiDesk').open);
   const clipboard=Object.getOwnPropertyDescriptor(navigator,'clipboard');
   let copiedText='';
   try{
@@ -441,5 +558,43 @@ async function testPartialEditor(sketch){
   assert(blocked&&saves===1&&!$('rmPreview').open,'block duplicate requests during save');
   assert(!Sketch.active()&&!note.value&&!lateDrafts,'no obsolete draft after rewrite');
  }finally{api=realApi}
+ if(window.qaCandidate){
+  const task=P.review.tasks.find(t=>t.text==='revised instruction');
+  assert(task.b-task.a===36,'fixture length');
+  await document.querySelector('[data-rv="compare"]').onclick();
+  const addCandidate=async(i,blob,kind,suffix)=>{
+   let callback;const original=attach;
+   const key=(await api('attach?kind='+kind+'&suffix='+suffix,blob)).key;
+   try{
+    attach=(k,handle)=>{callback=()=>handle(key,'test.'+suffix)};
+    await $('rvBody').querySelectorAll('button')[i].onclick();
+   }finally{attach=original}
+   await callback();
+   assert(P.review.tasks.flatMap(t=>t.candidates).some(c=>c.key===key),'candidate registered');
+   await wait(()=>$('rvActions').querySelector('.primary')&&!$('rvActions').querySelector('.primary').disabled)
+  };
+  await addCandidate(1,await (await fetch('sketch-frame?key=source&n=0')).blob(),'ref','png');
+  $('reviewAB').click();assert(document.querySelector('.rvScreens').dataset.show==='before','compare A');
+  press('Backslash',{},$('reviewAB'));assert(document.querySelector('.rvScreens').dataset.show==='after','compare B');
+  document.querySelector('.deskCompare button:nth-child(2)').click();
+  $('deskReview').click();await wait(()=>$('deskEntry')===document.activeElement);
+  assert($('deskScope').textContent.includes('24–24 f')&&$('deskEntry').value.includes('revised instruction'),'key scope');
+  $('deskClose').click();
+  await addCandidate(0,new Blob([Uint8Array.from(atob(window.qaCandidate),c=>c.charCodeAt(0))],{type:'video/mp4'}),'clip','mp4');
+  const start=document.querySelector('.fnBox input[type=number]');
+  input(start,'');assert($('nextSample').disabled&&$('deskReview').disabled,'invalid trim');
+  input(start,task.a+1);
+  for(const frame of [13,14,30,46,47,13]){
+   $('nextSample').click();
+   await wait(()=>!$('rvActions').querySelector('.primary').disabled);
+   assert(+$('rvScrub').value===frame,'trimmed checkpoint '+frame)
+  }
+  $('deskReview').click();await wait(()=>$('deskEntry')===document.activeElement);
+  assert($('deskScope').textContent.includes('13–47 f · 0.542–2.000 s'),'trimmed scope');
+  $('deskClose').click();
+  assert($('fnMask').hidden,'trim requires mask');
+  await $('rvActions').querySelector('.primary').onclick();assert($('fnCanvas'),'mask review');
+  report.trimmed='13–47 f'
+ }
  return report
 }

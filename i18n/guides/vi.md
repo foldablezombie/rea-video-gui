@@ -1,4 +1,4 @@
-# rea-video-gui 0.4.8 · Hướng dẫn
+# rea-video-gui 0.4.10 · Hướng dẫn
 
 [← README](../README_vi.md)
 
@@ -36,7 +36,7 @@ Chỉ chọn lớp cần gửi và nhấn **Yêu cầu tác nhân**. Kiểm tra 
 
 Chọn đoạn, nhập chỉ dẫn và kiểm tra các lớp đã đánh dấu. Dán yêu cầu cùng đường dẫn `request.json` vào ứng dụng AI trên máy có quyền đọc thư mục dự án rồi gửi. Thao tác sao chép không tự gửi dữ liệu.
 
-### 0.4.8 · Thao tác nhanh `⌘K / Ctrl+K`
+### 0.4.10 · Thao tác nhanh `⌘K / Ctrl+K`
 
 Mở **☰** để xem cài đặt, phân vai, sản xuất nâng cao và lịch sử. Chọn lớp bên trái, đánh dấu bằng công cụ dưới video và nhập chỉ dẫn bên phải. Mở **•••** để áp dụng hoặc hủy chỉnh sửa.
 
@@ -63,7 +63,7 @@ Chung · Ngôn ngữ hiển thị · Phím tắt · Phác thảo · Dòng thời
 
 Theo mặc định, tác nhân tự chọn kỹ năng và phương pháp. Bạn có thể chỉ định kỹ năng cho từng bước trong cài đặt. Với chỉnh sửa từng phần hoặc sản xuất, nội dung sao chép gồm chỉ dẫn ngắn và đường dẫn đến `request.json` chứa phạm vi, tài liệu và yêu cầu phê duyệt.
 
-## Yêu cầu · 0.4.8
+## Yêu cầu · 0.4.10
 
 Chạy yêu cầu trong ứng dụng máy tính. `$rea-video` phân tích và kiểm tra toàn bộ video. `$capsule-cinema` dùng lại kết quả để sản xuất. Khi nhận `complete.json`, hãy xem báo cáo, kiểm tra tệp còn thiếu trong mục Phân tích và lưu ZIP.
 
@@ -73,7 +73,7 @@ Trong **Yêu cầu và kết quả**, nhóm các lớp từ nhiều khung hình 
 
 Duyệt video sẽ thay toàn bộ hình trong đoạn này. Giữ nguyên âm thanh.
 
-## 0.4.8 · D / X / Enter
+## 0.4.10 · D / X / Enter
 
 **Thêm chỉnh sửa** · **Thuộc tính** · **Khoảng chỉnh sửa** · **Khoảng làm việc** · **Ẩn rãnh trống**
 
@@ -120,13 +120,13 @@ Trong Remake257, từ giây 20 đến 29, thay bánh quy bằng bọt dầu gộ
 
 Giải nén toàn bộ gói và giữ nguyên cấu trúc. Trình biên tập mở trong cửa sổ Tauri 2 riêng.
 
-- **macOS · Apple Silicon**　`rea-video-gui-0.4.8-macos-arm64.zip` → `rea-video-gui.app`
-- **Windows x64**　`rea-video-gui-0.4.8-windows-x64.zip` → `rea-video-gui.exe` · WebView2
-- **Linux x64 · glibc**　`rea-video-gui-0.4.8-linux-x64.tar.gz` → `./rea-video-gui` · WebKitGTK 4.1 + GStreamer
+- **macOS · Apple Silicon**　`rea-video-gui-0.4.10-macos-arm64.zip` → `rea-video-gui.app`
+- **Windows x64**　`rea-video-gui-0.4.10-windows-x64.zip` → `rea-video-gui.exe` · WebView2
+- **Linux x64 · glibc**　`rea-video-gui-0.4.10-linux-x64.tar.gz` → `./rea-video-gui` · WebKitGTK 4.1 + GStreamer
 
 ```sh
-tar -xzf rea-video-gui-0.4.8-linux-x64.tar.gz
-cd rea-video-gui-0.4.8-linux-x64
+tar -xzf rea-video-gui-0.4.10-linux-x64.tar.gz
+cd rea-video-gui-0.4.10-linux-x64
 ./rea-video-gui
 ```
 
@@ -191,7 +191,7 @@ Gửi đường dẫn `HANDOFF.md` mới nhất cho trợ lý. Mỗi `exports/<v
 
 Mở bản cũ hoặc nhập JSON qua `Lịch sử`. Lưu tạo bản mới. Nếu cửa sổ khác đã lưu, hãy tải JSON trước khi làm mới.
 
-`Tải JSON` → `downloads/` · 0.4.8
+`Tải JSON` → `downloads/` · 0.4.10
 
 ## Từ phân tích bằng REA Video đến dựng phim với Capsule Cinema
 

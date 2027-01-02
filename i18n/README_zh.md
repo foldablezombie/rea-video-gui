@@ -8,7 +8,7 @@
 
 用已订阅的 AI 应用翻拍视频。 rea-video-gui 是独立开发的编辑器。在时间线上打开 REA Video 的镜头分析，标出要修改和保护的区域，再通过桌面 AI 智能体将制作要求交给 Capsule Cinema。
 
-[**v0.4.8**](https://github.com/foldablezombie/rea-video-gui/releases/tag/v0.4.8) · [macOS (Apple Silicon)](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.8/rea-video-gui-0.4.8-macos-arm64.zip) · [Windows x64](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.8/rea-video-gui-0.4.8-windows-x64.zip) · [Linux x64](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.8/rea-video-gui-0.4.8-linux-x64.tar.gz)
+[**v0.4.10**](https://github.com/foldablezombie/rea-video-gui/releases/tag/v0.4.10) · [macOS (Apple Silicon)](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.10/rea-video-gui-0.4.10-macos-arm64.zip) · [Windows x64](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.10/rea-video-gui-0.4.10-windows-x64.zip) · [Linux x64](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.10/rea-video-gui-0.4.10-linux-x64.tar.gz)
 
 [**AI 视频编辑工具对比**](README_zh.md#compare) · [为什么使用现有的 AI 订阅？](README_zh.md#subscription) · [看图操作](README_zh.md#walkthrough)
 
@@ -118,9 +118,9 @@ https://github.com/JuneYaooo/capsule-cinema
 
 从 [GitHub Releases](https://github.com/foldablezombie/rea-video-gui/releases) 下载适合你系统的压缩包，完整解压并将启动程序和附带的文件夹放在一起。请安装 [FFmpeg](https://ffmpeg.org/download.html)，确保在 PATH 中可以找到 ffmpeg 和 ffprobe。
 
-- **macOS · Apple Silicon**　`rea-video-gui-0.4.8-macos-arm64.zip` → `rea-video-gui.app`
-- **Windows x64 · WebView2**　`rea-video-gui-0.4.8-windows-x64.zip` → `rea-video-gui.exe`
-- **Linux x64 · glibc · WebKitGTK 4.1 · GStreamer**　`rea-video-gui-0.4.8-linux-x64.tar.gz` → `./rea-video-gui`
+- **macOS · Apple Silicon**　`rea-video-gui-0.4.10-macos-arm64.zip` → `rea-video-gui.app`
+- **Windows x64 · WebView2**　`rea-video-gui-0.4.10-windows-x64.zip` → `rea-video-gui.exe`
+- **Linux x64 · glibc · WebKitGTK 4.1 · GStreamer**　`rea-video-gui-0.4.10-linux-x64.tar.gz` → `./rea-video-gui`
 
 ## 快速上手 · 把第二个镜头换成夜景
 
@@ -225,7 +225,7 @@ https://github.com/JuneYaooo/capsule-cinema
 
 ### 拖入文件夹会产生副本吗？
 
-0.4.8 桌面版直接打开原件。浏览器模式会将拖入的文件复制到 `imports/`。需要打开原件时请用`浏览…`。
+0.4.10 桌面版直接打开原件。浏览器模式会将拖入的文件复制到 `imports/`。需要打开原件时请用`浏览…`。
 
 ### 如何继续之前的编辑？
 

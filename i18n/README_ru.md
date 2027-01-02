@@ -8,7 +8,7 @@
 
 Создайте ремейк видео с вашей подпиской на ИИ. Это независимый проект. Откройте разбор REA Video на шкале времени, отметьте области для правки и защиты и передайте задание в Capsule Cinema через настольного ИИ-агента.
 
-[**v0.4.8**](https://github.com/foldablezombie/rea-video-gui/releases/tag/v0.4.8) · [macOS (Apple Silicon)](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.8/rea-video-gui-0.4.8-macos-arm64.zip) · [Windows x64](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.8/rea-video-gui-0.4.8-windows-x64.zip) · [Linux x64](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.8/rea-video-gui-0.4.8-linux-x64.tar.gz)
+[**v0.4.10**](https://github.com/foldablezombie/rea-video-gui/releases/tag/v0.4.10) · [macOS (Apple Silicon)](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.10/rea-video-gui-0.4.10-macos-arm64.zip) · [Windows x64](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.10/rea-video-gui-0.4.10-windows-x64.zip) · [Linux x64](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.10/rea-video-gui-0.4.10-linux-x64.tar.gz)
 
 [**Сравнение видеоредакторов с ИИ**](README_ru.md#compare) · [Зачем использовать свою подписку?](README_ru.md#subscription) · [Инструкция в картинках](README_ru.md#walkthrough)
 
@@ -118,9 +118,9 @@ https://github.com/JuneYaooo/capsule-cinema
 
 Скачайте архив для вашей системы из [GitHub Releases](https://github.com/foldablezombie/rea-video-gui/releases). Распакуйте его целиком и оставьте программу рядом с папками из архива. Установите [FFmpeg](https://ffmpeg.org/download.html) с FFprobe и добавьте обе программы в PATH.
 
-- **macOS · Apple Silicon**　`rea-video-gui-0.4.8-macos-arm64.zip` → `rea-video-gui.app`
-- **Windows x64 · WebView2**　`rea-video-gui-0.4.8-windows-x64.zip` → `rea-video-gui.exe`
-- **Linux x64 · glibc · WebKitGTK 4.1 · GStreamer**　`rea-video-gui-0.4.8-linux-x64.tar.gz` → `./rea-video-gui`
+- **macOS · Apple Silicon**　`rea-video-gui-0.4.10-macos-arm64.zip` → `rea-video-gui.app`
+- **Windows x64 · WebView2**　`rea-video-gui-0.4.10-windows-x64.zip` → `rea-video-gui.exe`
+- **Linux x64 · glibc · WebKitGTK 4.1 · GStreamer**　`rea-video-gui-0.4.10-linux-x64.tar.gz` → `./rea-video-gui`
 
 ## Быстрый старт · Превратите второй план в ночную сцену
 
@@ -225,7 +225,7 @@ https://github.com/JuneYaooo/capsule-cinema
 
 ### Создаётся ли копия при перетаскивании?
 
-Настольная версия 0.4.8 открывает оригинал. Браузер копирует файлы в `imports/`. Чтобы открыть оригинал в браузере, нажмите `Обзор…`.
+Настольная версия 0.4.10 открывает оригинал. Браузер копирует файлы в `imports/`. Чтобы открыть оригинал в браузере, нажмите `Обзор…`.
 
 ### Как продолжить монтаж?
 

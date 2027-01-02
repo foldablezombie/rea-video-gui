@@ -1,4 +1,4 @@
-# rea-video-gui 0.4.8 · Kullanım kılavuzu
+# rea-video-gui 0.4.10 · Kullanım kılavuzu
 
 [← README](../README_tr.md)
 
@@ -36,7 +36,7 @@ Yalnızca göndereceğiniz katmanı işaretleyip **Aracı isteği** düğmesine 
 
 Aralığı seçin, talimatı yazın ve işaretli katmanları kontrol edin. Talebi ve `request.json` yolunu proje klasörünü okuyabilen masaüstü uygulamasına yapıştırıp gönderin. Yalnızca kopyalamak veri göndermez.
 
-### 0.4.8 · Hızlı işlemler `⌘K / Ctrl+K`
+### 0.4.10 · Hızlı işlemler `⌘K / Ctrl+K`
 
 Ayarlar, oyuncular, gelişmiş yapım ve geçmiş için **☰** menüsünü açın. Soldan bir katman seçin, videonun altındaki araçlarla işaretleyin ve talimatı sağa yazın. Uygulamak veya iptal etmek için **•••** menüsünü açın.
 
@@ -63,7 +63,7 @@ Genel · Arayüz dili · Klavye kısayolları · Eskiz · Zaman çizelgesi · Ar
 
 Varsayılan olarak becerileri ve yöntemi aracı seçer. Ayarlarda her aşama için beceri atayabilirsiniz. Kısmi düzenleme ve üretim isteklerinde kısa bir talimat ile kapsam, kaynak ve onay koşullarını içeren `request.json` dosyasının yolu kopyalanır.
 
-## İstekler · 0.4.8
+## İstekler · 0.4.10
 
 İsteği masaüstü uygulamasında çalıştırın. `$rea-video` kaynağın tamamını analiz edip inceler. `$capsule-cinema` bu sonuçları kullanır. `complete.json` geldiğinde Analiz bölümünden raporları ve eksik dosyaları kontrol edip ZIP dosyasını kaydedin.
 
@@ -73,7 +73,7 @@ Varsayılan olarak becerileri ve yöntemi aracı seçer. Ayarlarda her aşama i�
 
 Video onayı bu aralıktaki karelerin tamamını değiştirir. Ses korunur.
 
-## 0.4.8 · D / X / Enter
+## 0.4.10 · D / X / Enter
 
 **Düzenleme ekle** · **Özellikler** · **Düzenleme aralığı** · **Çalışma aralığı** · **Boş izleri gizle**
 
@@ -120,13 +120,13 @@ Remake257 projesinde 20 ile 29. saniyeler arasında bisküvileri şampuan köpü
 
 Arşivin tamamını klasör yapısını koruyarak çıkarın. Düzenleyici ayrı bir Tauri 2 penceresinde açılır.
 
-- **macOS · Apple Silicon**　`rea-video-gui-0.4.8-macos-arm64.zip` → `rea-video-gui.app`
-- **Windows x64**　`rea-video-gui-0.4.8-windows-x64.zip` → `rea-video-gui.exe` · WebView2
-- **Linux x64 · glibc**　`rea-video-gui-0.4.8-linux-x64.tar.gz` → `./rea-video-gui` · WebKitGTK 4.1 + GStreamer
+- **macOS · Apple Silicon**　`rea-video-gui-0.4.10-macos-arm64.zip` → `rea-video-gui.app`
+- **Windows x64**　`rea-video-gui-0.4.10-windows-x64.zip` → `rea-video-gui.exe` · WebView2
+- **Linux x64 · glibc**　`rea-video-gui-0.4.10-linux-x64.tar.gz` → `./rea-video-gui` · WebKitGTK 4.1 + GStreamer
 
 ```sh
-tar -xzf rea-video-gui-0.4.8-linux-x64.tar.gz
-cd rea-video-gui-0.4.8-linux-x64
+tar -xzf rea-video-gui-0.4.10-linux-x64.tar.gz
+cd rea-video-gui-0.4.10-linux-x64
 ./rea-video-gui
 ```
 
@@ -191,7 +191,7 @@ En son `HANDOFF.md` dosyasını ajana verin. Her `exports/<version>/` talimatı,
 
 `Geçmiş` üzerinden eski sürümü açın veya JSON alın. Kayıt yeni sürüm oluşturur. Başka pencere kaydettiyse yenilemeden önce JSON indirin.
 
-`JSON indir` → `downloads/` · 0.4.8
+`JSON indir` → `downloads/` · 0.4.10
 
 ## REA Video analizinden Capsule Cinema ile kurguya
 

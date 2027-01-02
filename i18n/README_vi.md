@@ -8,7 +8,7 @@
 
 Làm lại video bằng gói AI bạn đang dùng. Đây là dự án độc lập. Mở các cảnh do REA Video phân tích trên dòng thời gian, đánh dấu vùng cần sửa và vùng cần bảo vệ, rồi gửi yêu cầu đến Capsule Cinema qua tác nhân AI trên máy.
 
-[**v0.4.8**](https://github.com/foldablezombie/rea-video-gui/releases/tag/v0.4.8) · [macOS (Apple Silicon)](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.8/rea-video-gui-0.4.8-macos-arm64.zip) · [Windows x64](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.8/rea-video-gui-0.4.8-windows-x64.zip) · [Linux x64](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.8/rea-video-gui-0.4.8-linux-x64.tar.gz)
+[**v0.4.10**](https://github.com/foldablezombie/rea-video-gui/releases/tag/v0.4.10) · [macOS (Apple Silicon)](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.10/rea-video-gui-0.4.10-macos-arm64.zip) · [Windows x64](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.10/rea-video-gui-0.4.10-windows-x64.zip) · [Linux x64](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.10/rea-video-gui-0.4.10-linux-x64.tar.gz)
 
 [**So sánh các trình chỉnh sửa video bằng AI**](README_vi.md#compare) · [Vì sao nên dùng gói AI hiện tại?](README_vi.md#subscription) · [Hướng dẫn bằng hình ảnh](README_vi.md#walkthrough)
 
@@ -118,9 +118,9 @@ Thoát hẳn rồi mở lại tác nhân và kiểm tra xem nó có nhận cả 
 
 Tải gói phù hợp với hệ điều hành từ [GitHub Releases](https://github.com/foldablezombie/rea-video-gui/releases). Giải nén toàn bộ và giữ tệp chạy cùng các thư mục đi kèm. Cài [FFmpeg](https://ffmpeg.org/download.html) kèm FFprobe và thêm cả hai lệnh vào PATH.
 
-- **macOS · Apple Silicon**　`rea-video-gui-0.4.8-macos-arm64.zip` → `rea-video-gui.app`
-- **Windows x64 · WebView2**　`rea-video-gui-0.4.8-windows-x64.zip` → `rea-video-gui.exe`
-- **Linux x64 · glibc · WebKitGTK 4.1 · GStreamer**　`rea-video-gui-0.4.8-linux-x64.tar.gz` → `./rea-video-gui`
+- **macOS · Apple Silicon**　`rea-video-gui-0.4.10-macos-arm64.zip` → `rea-video-gui.app`
+- **Windows x64 · WebView2**　`rea-video-gui-0.4.10-windows-x64.zip` → `rea-video-gui.exe`
+- **Linux x64 · glibc · WebKitGTK 4.1 · GStreamer**　`rea-video-gui-0.4.10-linux-x64.tar.gz` → `./rea-video-gui`
 
 ## Bắt đầu nhanh · Chuyển cảnh thứ hai sang ban đêm
 
@@ -225,7 +225,7 @@ Văn bản và khung hình chính được lưu thành chỉ dẫn. Ứng dụng
 
 ### Thả thư mục có tạo bản sao không?
 
-Ứng dụng máy tính 0.4.8 mở bản gốc. Trình duyệt sao chép tệp được thả vào `imports/`. Dùng `Duyệt…` để mở bản gốc trong trình duyệt.
+Ứng dụng máy tính 0.4.10 mở bản gốc. Trình duyệt sao chép tệp được thả vào `imports/`. Dùng `Duyệt…` để mở bản gốc trong trình duyệt.
 
 ### Làm sao tiếp tục chỉnh sửa?
 

@@ -8,7 +8,7 @@
 
 Use your existing AI subscription to remake a shot while keeping the original pacing. Mark what to change and protect on the REA Video timeline. Send the instructions to Capsule Cinema through your desktop agent, compare takes, and composite only the area you approve.<br><sub>rea-video-gui is developed independently of both projects.</sub>
 
-[**v0.4.8**](https://github.com/foldablezombie/rea-video-gui/releases/tag/v0.4.8) · [macOS (Apple Silicon)](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.8/rea-video-gui-0.4.8-macos-arm64.zip) · [Windows x64](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.8/rea-video-gui-0.4.8-windows-x64.zip) · [Linux x64](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.8/rea-video-gui-0.4.8-linux-x64.tar.gz)
+[**v0.4.10**](https://github.com/foldablezombie/rea-video-gui/releases/tag/v0.4.10) · [macOS (Apple Silicon)](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.10/rea-video-gui-0.4.10-macos-arm64.zip) · [Windows x64](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.10/rea-video-gui-0.4.10-windows-x64.zip) · [Linux x64](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.10/rea-video-gui-0.4.10-linux-x64.tar.gz)
 
 [**Compare AI video editors**](README.md#compare) · [Why use your existing AI subscription?](README.md#subscription) · [Visual walkthrough](README.md#walkthrough)
 
@@ -119,9 +119,9 @@ Quit and restart your agent after installation and check that it recognizes both
 
 Download the archive for your system from [GitHub Releases](https://github.com/foldablezombie/rea-video-gui/releases). Extract it completely and keep the launcher with its folders. Install [FFmpeg](https://ffmpeg.org/download.html) with FFprobe and make both commands available on your PATH.
 
-- **macOS · Apple Silicon**　`rea-video-gui-0.4.8-macos-arm64.zip` → `rea-video-gui.app`
-- **Windows x64 · WebView2**　`rea-video-gui-0.4.8-windows-x64.zip` → `rea-video-gui.exe`
-- **Linux x64 · glibc · WebKitGTK 4.1 · GStreamer**　`rea-video-gui-0.4.8-linux-x64.tar.gz` → `./rea-video-gui`
+- **macOS · Apple Silicon**　`rea-video-gui-0.4.10-macos-arm64.zip` → `rea-video-gui.app`
+- **Windows x64 · WebView2**　`rea-video-gui-0.4.10-windows-x64.zip` → `rea-video-gui.exe`
+- **Linux x64 · glibc · WebKitGTK 4.1 · GStreamer**　`rea-video-gui-0.4.10-linux-x64.tar.gz` → `./rea-video-gui`
 
 ## Quick start · Turn the second shot into a night scene
 
@@ -295,7 +295,7 @@ Text and keyframes are production notes. The app never generates footage or uplo
 
 ### Does dropping a folder make a copy?
 
-The 0.4.8 desktop app opens the original. Browser drops copy files to `imports/`. In a browser, use `Browse…` to open the original.
+The 0.4.10 desktop app opens the original. Browser drops copy files to `imports/`. In a browser, use `Browse…` to open the original.
 
 ### How do I resume an edit?
 

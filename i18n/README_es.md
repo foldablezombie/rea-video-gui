@@ -8,7 +8,7 @@
 
 Recrea un vídeo con la suscripción de IA que ya tienes. Este editor independiente abre el desglose de REA Video en la línea de tiempo. Marca qué cambiar y qué proteger y envía las instrucciones a Capsule Cinema a través de tu agente de IA de escritorio.
 
-[**v0.4.8**](https://github.com/foldablezombie/rea-video-gui/releases/tag/v0.4.8) · [macOS (Apple Silicon)](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.8/rea-video-gui-0.4.8-macos-arm64.zip) · [Windows x64](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.8/rea-video-gui-0.4.8-windows-x64.zip) · [Linux x64](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.8/rea-video-gui-0.4.8-linux-x64.tar.gz)
+[**v0.4.10**](https://github.com/foldablezombie/rea-video-gui/releases/tag/v0.4.10) · [macOS (Apple Silicon)](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.10/rea-video-gui-0.4.10-macos-arm64.zip) · [Windows x64](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.10/rea-video-gui-0.4.10-windows-x64.zip) · [Linux x64](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.10/rea-video-gui-0.4.10-linux-x64.tar.gz)
 
 [**Comparativa de editores de vídeo con IA**](README_es.md#compare) · [¿Por qué aprovechar tu suscripción?](README_es.md#subscription) · [Guía visual](README_es.md#walkthrough)
 
@@ -118,9 +118,9 @@ Cierra el agente por completo, vuelve a abrirlo y comprueba que reconoce ambas h
 
 Descarga el archivo de tu sistema en [GitHub Releases](https://github.com/foldablezombie/rea-video-gui/releases). Extráelo por completo y deja el ejecutable junto a las carpetas incluidas. Instala [FFmpeg](https://ffmpeg.org/download.html) con FFprobe y añade ambos comandos al PATH.
 
-- **macOS · Apple Silicon**　`rea-video-gui-0.4.8-macos-arm64.zip` → `rea-video-gui.app`
-- **Windows x64 · WebView2**　`rea-video-gui-0.4.8-windows-x64.zip` → `rea-video-gui.exe`
-- **Linux x64 · glibc · WebKitGTK 4.1 · GStreamer**　`rea-video-gui-0.4.8-linux-x64.tar.gz` → `./rea-video-gui`
+- **macOS · Apple Silicon**　`rea-video-gui-0.4.10-macos-arm64.zip` → `rea-video-gui.app`
+- **Windows x64 · WebView2**　`rea-video-gui-0.4.10-windows-x64.zip` → `rea-video-gui.exe`
+- **Linux x64 · glibc · WebKitGTK 4.1 · GStreamer**　`rea-video-gui-0.4.10-linux-x64.tar.gz` → `./rea-video-gui`
 
 ## Inicio rápido · Convierte el segundo plano en una escena nocturna
 
@@ -225,7 +225,7 @@ El texto y los fotogramas clave son instrucciones. La aplicación no genera víd
 
 ### ¿Se copia la carpeta al arrastrarla?
 
-La aplicación de escritorio 0.4.8 abre el original. El navegador copia los archivos en `imports/`. Para abrir el original, usa `Examinar…`.
+La aplicación de escritorio 0.4.10 abre el original. El navegador copia los archivos en `imports/`. Para abrir el original, usa `Examinar…`.
 
 ### ¿Cómo retomo una edición?
 

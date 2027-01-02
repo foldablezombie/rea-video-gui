@@ -8,7 +8,7 @@
 
 বর্তমান এআই সাবস্ক্রিপশন দিয়ে ভিডিওটি নতুন করে তৈরি করুন। এটি একটি স্বাধীন প্রকল্প। টাইমলাইনে REA Video-এর শট বিশ্লেষণ খুলুন। কোন অংশ বদলাবেন আর কোন অংশ সুরক্ষিত রাখবেন তা চিহ্নিত করে ডেস্কটপ এআই এজেন্টের মাধ্যমে Capsule Cinema-কে নির্দেশ দিন।
 
-[**v0.4.8**](https://github.com/foldablezombie/rea-video-gui/releases/tag/v0.4.8) · [macOS (Apple Silicon)](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.8/rea-video-gui-0.4.8-macos-arm64.zip) · [Windows x64](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.8/rea-video-gui-0.4.8-windows-x64.zip) · [Linux x64](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.8/rea-video-gui-0.4.8-linux-x64.tar.gz)
+[**v0.4.10**](https://github.com/foldablezombie/rea-video-gui/releases/tag/v0.4.10) · [macOS (Apple Silicon)](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.10/rea-video-gui-0.4.10-macos-arm64.zip) · [Windows x64](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.10/rea-video-gui-0.4.10-windows-x64.zip) · [Linux x64](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.10/rea-video-gui-0.4.10-linux-x64.tar.gz)
 
 [**এআই ভিডিও এডিটরের তুলনা**](README_bn.md#compare) · [বর্তমান সাবস্ক্রিপশন কেন ব্যবহার করবেন?](README_bn.md#subscription) · [ছবিতে ধাপে ধাপে নির্দেশনা](README_bn.md#walkthrough)
 
@@ -118,9 +118,9 @@ https://github.com/JuneYaooo/capsule-cinema
 
 [GitHub Releases](https://github.com/foldablezombie/rea-video-gui/releases) থেকে আপনার সিস্টেমের জন্য আর্কাইভটি ডাউনলোড করে পুরোটা আনজিপ করুন। চালু করার ফাইল ও সব ফোল্ডার একসঙ্গে রাখুন। FFprobe সহ [FFmpeg](https://ffmpeg.org/download.html) ইনস্টল করে দুটি কমান্ডই PATH-এ যোগ করুন।
 
-- **macOS · Apple Silicon**　`rea-video-gui-0.4.8-macos-arm64.zip` → `rea-video-gui.app`
-- **Windows x64 · WebView2**　`rea-video-gui-0.4.8-windows-x64.zip` → `rea-video-gui.exe`
-- **Linux x64 · glibc · WebKitGTK 4.1 · GStreamer**　`rea-video-gui-0.4.8-linux-x64.tar.gz` → `./rea-video-gui`
+- **macOS · Apple Silicon**　`rea-video-gui-0.4.10-macos-arm64.zip` → `rea-video-gui.app`
+- **Windows x64 · WebView2**　`rea-video-gui-0.4.10-windows-x64.zip` → `rea-video-gui.exe`
+- **Linux x64 · glibc · WebKitGTK 4.1 · GStreamer**　`rea-video-gui-0.4.10-linux-x64.tar.gz` → `./rea-video-gui`
 
 ## দ্রুত শুরু · দ্বিতীয় শটটিকে রাতের দৃশ্যে বদলান
 
@@ -225,7 +225,7 @@ REA বিশ্লেষণ দেখতে G ট্র্যাকে ইউ�
 
 ### ফোল্ডার টেনে ছাড়লে কি কপি হয়?
 
-ডেস্কটপ অ্যাপ 0.4.8 মূল ফোল্ডার খোলে। ব্রাউজারে টেনে ছাড়লে ফাইল `imports/` ফোল্ডারে কপি হয়। মূল ফোল্ডার খুলতে `ব্রাউজ…` ব্যবহার করুন।
+ডেস্কটপ অ্যাপ 0.4.10 মূল ফোল্ডার খোলে। ব্রাউজারে টেনে ছাড়লে ফাইল `imports/` ফোল্ডারে কপি হয়। মূল ফোল্ডার খুলতে `ব্রাউজ…` ব্যবহার করুন।
 
 ### আগের কাজ কীভাবে চালাব?
 

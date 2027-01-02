@@ -95,7 +95,7 @@ function remakeWorkspace({el,canvas,kinds,tools,retime,wipe,current,referenceOff
  el('Remove').addEventListener('click',menusOff);
  document.addEventListener('pointerdown',e=>{if(!e.target.closest('#rmManage,#rmContext,#skManage,#rmCopyMenu,#rmMore'))menusOff()},true);
  document.addEventListener('keydown',e=>{
-  if(menu.hidden&&manage.hidden&&options.hidden)return;
+  if(e.isComposing||document.querySelector('dialog[open]:not(.deskDock)')||menu.hidden&&manage.hidden&&options.hidden)return;
   if(e.code==='Escape'){menusOff();e.preventDefault();e.stopImmediatePropagation()}
  },true);
  window.addEventListener('blur',menusOff);
@@ -411,7 +411,7 @@ function remakeWorkspace({el,canvas,kinds,tools,retime,wipe,current,referenceOff
  });
  ui('Missing').after(ui('Warnings'));
  ui('Items').after(ui('Fields'),scopeBar,ui('Props'));
- ui('Dock').append(ui('Writing'),el('Instruction'));
+ ui('Dock').append(ui('Writing'),$('deskTarget'),el('Instruction'));
  parts.push(ui('Dock'));
  $('inspect').before(ui('Dock'));
  ui('Selected').title=tr('요청 검토');
@@ -452,7 +452,7 @@ function remakeWorkspace({el,canvas,kinds,tools,retime,wipe,current,referenceOff
   el('Layout').focus({preventScroll:true})
  }
  function hide(){
-  if(!bubble.hidden){ui('Dock').append(el('Instruction'),$('requestNote'));ui('Props').before(ui('Fields'),scopeBar);ui('OK').hidden=ui('CancelText').hidden=true;bubble.hidden=true;fieldStart=null}
+  if(!bubble.hidden){ui('Dock').append($('deskTarget'),el('Instruction'),$('requestNote'));ui('Props').before(ui('Fields'),scopeBar);ui('OK').hidden=ui('CancelText').hidden=true;bubble.hidden=true;fieldStart=null}
  }
  function scopeLabel(){
   const s=state(),l=current(),a=range(l),track=ui('Track');
@@ -745,10 +745,16 @@ function remakeWorkspace({el,canvas,kinds,tools,retime,wipe,current,referenceOff
  function custom(units,v){
   const vars={project:D.name,stage:tr('스케치'),units:units.join(', ')||'—',version:v};
   const text=(D.requests?.sketch??tr('해당 구간의 키프레임 시안을 준비하고 승인을 기다리세요.')).replace(/\{(project|stage|units|version)\}/g,(_,k)=>vars[k]);
-  return [Prefs.prompt('sketch',text),text].filter(Boolean).join('\n')
+  return [Prefs.prompt('sketch',text),text,Desk.rules()].filter(Boolean).join('\n')
  }
  function live(){
   const s=state();if(!s)return;
+  const hint=$('deskTarget');
+  if(hint){
+   const layer=current(),span=range(layer);
+   hint.textContent=[title(layer,s),time(s.at),spanText(span)].join(' · ');
+   hint.title=hint.textContent;
+  }
   const lines=[],units=new Set();
   for(const x of basket.siblings())if(basket.has(x.key))lines.push(title(x.l,x.s));
   for(const [i,l] of selection().entries()){
@@ -1114,7 +1120,7 @@ function remakeWorkspace({el,canvas,kinds,tools,retime,wipe,current,referenceOff
  ui('Write').onclick=()=>write();ui('FloatButton').onclick=()=>write(true);
  function floatFields(){
   if(!fieldStart)fieldStart=beginFields();
-  bubble.hidden=false;ui('Fields').prepend(el('Instruction'));ui('Float').append(ui('Fields'),$('requestNote'));bubble.append(scopeBar);ui('OK').hidden=ui('CancelText').hidden=false;
+  bubble.hidden=false;ui('Fields').prepend($('deskTarget'),el('Instruction'));ui('Float').append(ui('Fields'),$('requestNote'));bubble.append(scopeBar);ui('OK').hidden=ui('CancelText').hidden=false;
   scopeLabel();ui('Scope').disabled=current().locked||current().kind==='protect'||!!state().rangeLocked
  }
  function editAt(x,y){
@@ -1595,6 +1601,7 @@ function remakeWorkspace({el,canvas,kinds,tools,retime,wipe,current,referenceOff
      if(modal.open)modal.close();(id?message:notify)(tr('복사했습니다.')+' · '+data.changes.length)}
     catch{showText(tr('텍스트를 복사하세요.'),field.value)}finally{confirm.disabled=pending()}
    };
+   if(!direct)Desk.bind(field,()=>!confirm.disabled&&!pending()&&valid(),area,data,task);
    if(direct==='agent')return {prompt:field.value,data,path,valid};
    if(direct)return confirm.onclick();
    if(!modal.open)modal.showModal();field.scrollTop=0
@@ -1616,6 +1623,6 @@ function remakeWorkspace({el,canvas,kinds,tools,retime,wipe,current,referenceOff
   const records=selectedEntries();
   return records.length?editorRequestRange(records,area):{a:area.a,b:area.b}
  }
- return {requestScope,omissions,toggleLock(){if(ready()&&!empty(current()))toggleLayers([current()],'locked')},pauseView(){stop();hide();menusOff()},copyFrame,commands,dismiss,selectionIds,included,include,reset(){basket.reset();prepared=null;ui('FirstText').value='';el('Open').classList.remove('primary')},properties,resolveBase,handles,paintMask,delivery,selectLayer,context,dim:()=>isolate&&preview==null,copyArea,copyTask:t=>review([],null,false,t),checkpoint,layout,startTool,preferences,initial,copySelected,choices,focused,write,brushSize,cards,live,pick,navigate,counts,mainList,enter,leave,position,tracks,pointerDown,range,manual,quick:()=>quick,shortcut,sync,overlay,compare,rename,
+ return {selectedEntries,requestScope,omissions,toggleLock(){if(ready()&&!empty(current()))toggleLayers([current()],'locked')},pauseView(){stop();hide();menusOff()},copyFrame,commands,dismiss,selectionIds,included,include,reset(){basket.reset();prepared=null;ui('FirstText').value='';el('Open').classList.remove('primary')},properties,resolveBase,handles,paintMask,delivery,selectLayer,context,dim:()=>isolate&&preview==null,copyArea,copyTask:t=>review([],null,false,t),checkpoint,layout,startTool,preferences,initial,copySelected,choices,focused,write,brushSize,cards,live,pick,navigate,counts,mainList,enter,leave,position,tracks,pointerDown,range,manual,quick:()=>quick,shortcut,sync,overlay,compare,rename,
   begin,finish,stop,peek,previewing:()=>preview!=null,locked:()=>!!state()?.rangeLocked}
 }

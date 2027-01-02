@@ -1,4 +1,4 @@
-# rea-video-gui 0.4.8 · 使用指南
+# rea-video-gui 0.4.10 · 使用指南
 
 [← README](../README_zh.md)
 
@@ -36,7 +36,7 @@
 
 选定区间并写下指令，确认勾选的图层。将复制的指令和 `request.json` 路径粘贴到能读取项目文件夹的桌面 AI 应用中，再发送。仅复制不会上传文件。
 
-### 0.4.8 · 快捷操作 `⌘K / Ctrl+K`
+### 0.4.10 · 快捷操作 `⌘K / Ctrl+K`
 
 从 **☰** 打开设置、角色表、高级制作和历史记录。在左侧选择图层，用视频下方的工具标记，在右侧属性中填写指令。通过 **•••** 应用或取消编辑。
 
@@ -63,7 +63,7 @@
 
 默认由智能体自行选择技能和方法，也可在偏好设置中为各阶段指定技能。局部修改和制作请求只复制简短指令及一个 `request.json` 路径。文件中包含范围、参考资料和审批要求。
 
-## 请求与审核 · 0.4.8
+## 请求与审核 · 0.4.10
 
 在桌面客户端运行复制的请求。`$rea-video` 负责完整分析与复核，`$capsule-cinema` 复用分析结果进行制作。收到 `complete.json` 后，在分析面板中检查报告、缺失文件并导出分析 ZIP。
 
@@ -73,7 +73,7 @@
 
 批准视频会替换此区间的完整画面，音频不变。
 
-## 0.4.8 · D / X / Enter
+## 0.4.10 · D / X / Enter
 
 **添加修改** · **修改属性** · **修改范围** · **工作范围** · **隐藏空轨道**
 
@@ -120,13 +120,13 @@
 
 完整解压并保留文件结构。启动后会打开独立的 Tauri 2 编辑窗口。
 
-- **macOS · Apple Silicon**　`rea-video-gui-0.4.8-macos-arm64.zip` → `rea-video-gui.app`
-- **Windows x64**　`rea-video-gui-0.4.8-windows-x64.zip` → `rea-video-gui.exe` · WebView2
-- **Linux x64 · glibc**　`rea-video-gui-0.4.8-linux-x64.tar.gz` → `./rea-video-gui` · WebKitGTK 4.1 + GStreamer
+- **macOS · Apple Silicon**　`rea-video-gui-0.4.10-macos-arm64.zip` → `rea-video-gui.app`
+- **Windows x64**　`rea-video-gui-0.4.10-windows-x64.zip` → `rea-video-gui.exe` · WebView2
+- **Linux x64 · glibc**　`rea-video-gui-0.4.10-linux-x64.tar.gz` → `./rea-video-gui` · WebKitGTK 4.1 + GStreamer
 
 ```sh
-tar -xzf rea-video-gui-0.4.8-linux-x64.tar.gz
-cd rea-video-gui-0.4.8-linux-x64
+tar -xzf rea-video-gui-0.4.10-linux-x64.tar.gz
+cd rea-video-gui-0.4.10-linux-x64
 ./rea-video-gui
 ```
 
@@ -191,7 +191,7 @@ cd rea-video-gui-0.4.8-linux-x64
 
 在`保存历史`打开旧版本或导入 JSON。保存时新增版本。如果另一窗口已保存，刷新前先下载 JSON。
 
-`下载 JSON` → `downloads/` · 0.4.8
+`下载 JSON` → `downloads/` · 0.4.10
 
 ## 从 REA Video 拆解到 Capsule Cinema 合成
 

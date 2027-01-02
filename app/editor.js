@@ -198,7 +198,7 @@ function editorReturnFocus(fallback){
  const field=document.activeElement;
  const range=field?.matches('textarea,input[type=text]')?[field.selectionStart,field.selectionEnd,field.selectionDirection]:null;
  return ()=>{
-  if(document.querySelector('dialog[open]'))return;
+  if(document.querySelector('dialog[open]:not(.deskDock)'))return;
   const usable=node=>node?.isConnected&&!node.disabled&&!node.closest('[inert]')&&node.getClientRects().length;
   const target=usable(field)&&field.matches('button,input,textarea,select,[tabindex]')?field:fallback;
   if(!usable(target))return;
@@ -207,8 +207,9 @@ function editorReturnFocus(fallback){
  }
 }
 function editorKeys(e){
- if(!P||e.defaultPrevented||e.isComposing||e.altKey)return;
- const modal=document.querySelector('dialog[open]');
+ if(!P||e.defaultPrevented||e.isComposing||e.keyCode===229||e.altKey)return;
+ if(typeof Desk!=='undefined'&&Desk.keys(e))return;
+ const modal=document.querySelector('dialog[open]:not(.deskDock)');
  const input=e.target.closest('textarea,input:not([type=range]),select,[contenteditable=true]');
  const drawing=Sketch.active(),raw=e;
  const instruction=input&&['skInstruction','rmFirstText'].includes(input.id);

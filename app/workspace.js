@@ -164,7 +164,7 @@ const Workspace=(()=>{
    if(['ArrowUp','ArrowDown'].includes(e.code)){e.preventDefault();focusRow(cursor+(e.code==='ArrowUp'?-1:1))}
   };
   document.addEventListener('keydown',e=>{
-   if(!P||e.defaultPrevented||e.isComposing||!(e.metaKey||e.ctrlKey)||e.shiftKey||e.altKey||e.code!=='KeyK'||document.querySelector('dialog[open]')||
+   if(!P||e.defaultPrevented||e.isComposing||!(e.metaKey||e.ctrlKey)||e.shiftKey||e.altKey||e.code!=='KeyK'||document.querySelector('dialog[open]:not(.deskDock)')||
     e.target.closest('textarea,input,select,[contenteditable]'))return;
    const key=Prefs.key(e,Sketch.active()?'draw':'edit');
    if(key.code!=='KeyK'||!(key.metaKey||key.ctrlKey))return;
@@ -180,7 +180,7 @@ const Workspace=(()=>{
    if(!project.hidden&&!project.contains(e.target)&&!toggle.contains(e.target))menu(false)
   },true);
   document.addEventListener('keydown',e=>{
-   if(!project.hidden&&e.code==='Escape'&&!document.querySelector('dialog[open]')){menu(false);toggle.focus();e.preventDefault();e.stopImmediatePropagation()}
+   if(!project.hidden&&e.code==='Escape'&&!document.querySelector('dialog[open]:not(.deskDock)')){menu(false);toggle.focus();e.preventDefault();e.stopImmediatePropagation()}
   },true);
   const badge=tag('span','','mono');badge.id='scopeSummary';badge.hidden=true;
   top.append(badge,$('rmSelected').parentElement);

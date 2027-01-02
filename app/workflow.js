@@ -1,5 +1,5 @@
 'use strict';
-// An explicit clipboard handoff is the only bridge to the desktop client.
+// File handoff and optional read-only discussion.
 const Workflow=(()=>{
  const dialog=$('wfDialog'),body=$('wfBody'),bar=$('wfBar');
  const ko=LANGUAGE==='ko', L=(k,e)=>ko?k:(MESSAGES[k]||e);
@@ -244,14 +244,14 @@ const Workflow=(()=>{
    j.kind==='video'?(j.task.b-j.task.a)+' frames · '+fps+' fps':'',
    j.kind==='video'&&j.mode==='flow'?'Google Flow · browser only':'',
    L('실패 사유는 요청 파일 옆 error.txt에 남기세요.','Write failures to error.txt beside the request.')];
-  return [task[j.kind],Prefs.prompt(step,custom),custom,report,...legacy,j.path].filter(Boolean).join('\n')
+  return [task[j.kind],Prefs.prompt(step,custom),custom,report,...legacy,j.kind==='analysis'?'':Desk.rules(),j.path].filter(Boolean).join('\n')
  }
  async function inspect(j){
   await Analysis.open(j.id,j.status==='done'?null:()=>run(()=>receive(j,'',j.status==='partial')))
  }
  function details(j){
   panel(labels[j.kind]+' · '+j.id.slice(0,8),'detail');
-  text(statuses[j.status]+'  ·  '+rangeLabel(j.task),'wfNote');
+  text(statuses[j.status]+'  ·  '+DeskContext.span(j.task),'wfNote');
   if(j.analysisStatus)text(Analysis.contextText(j.analysisStatus,j.clarifications),'wfNote');
   if(j.kind==='analysis'&&['done','ready','partial'].includes(j.status)){
    add(btn(L('전체 분석 자료 보기','Explore analysis'),()=>inspect(j),j.status!=='done'))
@@ -265,12 +265,15 @@ const Workflow=(()=>{
   if(j.status==='partial')text(L('검토 기록이나 기본 자료가 일부 누락됐습니다. 자료 목록을 확인한 뒤 부분 적용하거나 다시 요청하세요.','Some standard files or review records are missing. Inspect the package, then import partial results or retry.'));
   if(j.status==='failed')text(L('에이전트가 중단 사유를 남겼습니다.','The client reported a problem.')+' '+j.path.replace(/request\.json$/,'error.txt'));
   if(['prepared','waiting','failed','invalid','collecting'].includes(j.status)){
+   if(j.version!==version)text(L('이전 요청','Previous request')+' '+j.version+' · '+L('현재 버전','Current version')+' '+version+' · '+L('현재 편집본을 사용하려면 새 번호로 재요청하세요.','Retry with a new ID to use the current edit.'),'wfNote');
    const area=tag('textarea');area.value=promptFor(j);area.readOnly=true;area.setAttribute('aria-label',labels[j.kind]);add(area);
+   add(btn(L('AI 검토','AI review')+' · '+labels[j.kind],()=>Desk.open({thread:j.task?.id||j.id,requestVersion:j.version,frame:j.frame,role:({key:'production',video:'production',analysis:'analysis',plan:'direction'})[j.kind],text:j.version===version?area.value:j.task.text||j.task.title,area:j.task})));
    const help=L('① 요청문을 복사합니다.\n② '+env.client+'에서 이 폴더에 접근 가능한 대화에 붙여넣고 직접 전송하세요.\n③ 완료되면 이 프로젝트로 돌아오세요. 결과 파일을 자동으로 찾습니다.',
     '1. Copy the request.\n2. Paste and send it in a '+env.client+' chat with folder access.\n3. Return here when done. The result file is detected automatically.');
    text(help);
    if(j.copied)text(L('✓ 복사됨 · 전송 여부는 PC 앱에서 확인하세요.','✓ Copied · Check delivery in the desktop client.'),'wfNote');
    add(btn(j.copied?L('다시 복사','Copy again'):env.client+' · '+L('요청문 복사','Copy request'),async()=>{
+    if(j.version!==version&&!await ask(L('이전 버전의 제작 요청을 복사할까요?','Copy this earlier production request?')+' '+j.version,tr('복사')))return;
     try{await navigator.clipboard.writeText(area.value)}
     catch{area.focus();area.select();throw Error(L('선택된 요청문을 직접 복사하세요.','Copy the selected request manually.'))}
     await sync('copied',{id:j.id});details(active())
@@ -299,10 +302,10 @@ const Workflow=(()=>{
   panel(L('작업 목록','Requests'),'jobs');
   if(!info.jobs.length)text(L('아직 요청이 없습니다. 상단 단계에서 작업을 시작하세요.','No requests yet. Start with a step above.'));
   for(const j of [...info.jobs].reverse()){
-   const row=pickRow(labels[j.kind]+' · '+j.id.slice(0,8)+' · '+j.task.title.slice(0,36),statuses[j.status],async()=>{
+   const row=pickRow(labels[j.kind]+' · '+j.task.title.slice(0,36),statuses[j.status],async()=>{
    await sync('select',{id:j.id});details(active())
   },j.id===info.active);
-   row.dataset.job=j.id;add(row)
+   row.dataset.job=j.id;DeskContext.card(row,j);add(row)
   }
   add(line(btn(L('새 수정 요청','New edit'),production),btn(L('AI 작업 환경','Desktop setup'),configure),
     btn(L('편집으로 돌아가기','Back to editing'),async()=>{await sync('dismiss');close()})))
@@ -394,7 +397,7 @@ const Workflow=(()=>{
  // Share workflow records without creating duplicate review tasks or re-sending prompts.
  function reviewJobs(){
   return (info?.jobs||[]).filter(j=>['key','video'].includes(j.kind)).slice().reverse().map(j=>({
-   id:j.id,task:j.task.id,active:info.active===j.id,
+   id:j.id,task:j.task.id,frame:j.frame,active:info.active===j.id,
    title:j.task.title||labels[j.kind],bounds:j.task,version:j.version,
    label:labels[j.kind]+' · '+statuses[j.status],candidate:j.candidate
   }))

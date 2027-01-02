@@ -410,7 +410,8 @@ class Project:
             state=json.loads((self.DATA/'exports'/stamp/'edit.json').read_text(encoding="utf-8")) if stamp else self.INITIAL
             self.validate(state)
             manifest=self.DATA/'exports'/stamp/'changes.json'
-            return dict(workspace=self.workspace(),requests=self.request_templates(),delta=changes.read_manifest(manifest) if stamp else None,capsuleCheck=bool(planning.capsule_paths(self)),units=self.units,unitSource=self.plan_source,topics=self.topics,models=planning.MODELS,
+            stored=preferences.read(self.DATA/'desk-v1.json')
+            return dict(deskRules=dict(rules=stored.get('rules',''),style=stored.get('style',{})),workspace=self.workspace(),requests=self.request_templates(),delta=changes.read_manifest(manifest) if stamp else None,capsuleCheck=bool(planning.capsule_paths(self)),units=self.units,unitSource=self.plan_source,topics=self.topics,models=planning.MODELS,
                         options=planning.CHOICES,settings=self.settings,name=self.name,root=str(self.PROJECT),kind=self.kind,output=str(self.DATA),
                         importName=self.PROJECT.name if self.PROJECT.is_relative_to(runtime.DATA/'imports') else '',
                         saveRoot=str(self.save_root or ''),fps=float(self.FPS),size=self.size,shots=self.SHOTS,refs=self.REFS,bases=self.BASES,state=state,version=stamp,duration=self.SHEET['duration'],
@@ -494,7 +495,7 @@ class Local(BaseHTTPRequestHandler):
                 if q.get('lang') in runtime.LANGS:
                     html=html.replace(b'src="locale.js"',b'src="locale.js?lang='+q['lang'].encode()+b'"')
                 return self.send(html,kind='text/html; charset=utf-8')
-            if route in ('workspace.js','workspace.css','editions.js','editions.css','finishing.js','finishing.css','analysis.js','analysis.css','workflow.js','workflow.css','review.js','review.css','preferences.js','preferences.css','agent.js','agent.css','studio.css','sketch.css','editor.js','remix.js','remix.css','sketch.js','artboard.js','requests.js','studio.js','production.js','tools.js','i18n.js','drop.js'):
+            if route in ('desk-context.js','desk.js','desk.css','workspace.js','workspace.css','editions.js','editions.css','finishing.js','finishing.css','analysis.js','analysis.css','workflow.js','workflow.css','review.js','review.css','preferences.js','preferences.css','agent.js','agent.css','studio.css','sketch.css','editor.js','remix.js','remix.css','sketch.js','artboard.js','requests.js','studio.js','production.js','tools.js','i18n.js','drop.js'):
                 return self.send((HERE/route).read_bytes(),kind=('text/css' if route.endswith('css') else 'text/javascript')+'; charset=utf-8')
             if route=='wave':
                 return self.send(ctx.waveform(q['key']))
@@ -570,6 +571,10 @@ class Local(BaseHTTPRequestHandler):
             if route=='analysis-data':
                 check(ctx is not None,analysis_store.INVALID)
                 return self.send(workflow.analysis_action(ctx,d))
+            if route=='desk':
+                import desk
+                check(ctx is not None and isinstance(d,dict),'다시 열어 주세요.')
+                return self.send(desk.dispatch(ctx,d))
             if route=='workflow':
                 with LOCK: result=workflow.dispatch(ctx,d,probe)
                 return self.send(result)

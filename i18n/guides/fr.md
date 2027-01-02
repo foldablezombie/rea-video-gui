@@ -1,4 +1,4 @@
-# rea-video-gui 0.4.8 · Guide pratique
+# rea-video-gui 0.4.10 · Guide pratique
 
 [← README](../README_fr.md)
 
@@ -36,7 +36,7 @@ Cochez le seul calque à transmettre et cliquez sur **Requête à l’agent**. V
 
 Sélectionnez le passage, écrivez votre consigne et vérifiez les calques cochés. Collez la demande et le chemin de `request.json` dans un assistant de bureau qui peut lire le dossier du projet, puis envoyez le message. La copie seule ne transmet rien.
 
-### 0.4.8 · Actions rapides `⌘K / Ctrl+K`
+### 0.4.10 · Actions rapides `⌘K / Ctrl+K`
 
 Le menu **☰** regroupe les réglages, la distribution, la production avancée et l’historique. Choisissez un calque à gauche, annotez la vidéo avec les outils situés dessous et écrivez les consignes à droite. Ouvrez **•••** pour appliquer ou annuler la modification.
 
@@ -63,7 +63,7 @@ Général · Langue d’affichage · Raccourcis clavier · Croquis · Chronologi
 
 Par défaut, l’agent choisit les compétences et la méthode. Vous pouvez les attribuer par étape dans les préférences. Pour une retouche ou une production, le texte copié inclut une consigne courte et le chemin de `request.json` qui précise le périmètre, les références et les autorisations.
 
-## Demandes · 0.4.8
+## Demandes · 0.4.10
 
 Exécutez la demande dans le client de bureau. `$rea-video` analyse et vérifie la source. `$capsule-cinema` réutilise les résultats. Après réception de `complete.json`, vérifiez les rapports et les fichiers manquants dans Analyse, puis enregistrez le ZIP.
 
@@ -73,7 +73,7 @@ Dans **Demandes et résultats**, regroupez les calques de plusieurs images ou r�
 
 La validation vidéo remplace les images entières de cette plage. Le son reste intact.
 
-## 0.4.8 · D / X / Enter
+## 0.4.10 · D / X / Enter
 
 **Ajouter une retouche** · **Propriétés** · **Plage de retouche** · **Plage de travail** · **Masquer les pistes vides**
 
@@ -120,13 +120,13 @@ Dans Remake257, remplace les biscuits par de la mousse de shampoing entre 20 et 
 
 Décompressez le paquet complet, gardez sa structure et ouvrez la fenêtre dédiée de Tauri 2.
 
-- **macOS · Apple Silicon**　`rea-video-gui-0.4.8-macos-arm64.zip` → `rea-video-gui.app`
-- **Windows x64**　`rea-video-gui-0.4.8-windows-x64.zip` → `rea-video-gui.exe` · WebView2
-- **Linux x64 · glibc**　`rea-video-gui-0.4.8-linux-x64.tar.gz` → `./rea-video-gui` · WebKitGTK 4.1 + GStreamer
+- **macOS · Apple Silicon**　`rea-video-gui-0.4.10-macos-arm64.zip` → `rea-video-gui.app`
+- **Windows x64**　`rea-video-gui-0.4.10-windows-x64.zip` → `rea-video-gui.exe` · WebView2
+- **Linux x64 · glibc**　`rea-video-gui-0.4.10-linux-x64.tar.gz` → `./rea-video-gui` · WebKitGTK 4.1 + GStreamer
 
 ```sh
-tar -xzf rea-video-gui-0.4.8-linux-x64.tar.gz
-cd rea-video-gui-0.4.8-linux-x64
+tar -xzf rea-video-gui-0.4.10-linux-x64.tar.gz
+cd rea-video-gui-0.4.10-linux-x64
 ./rea-video-gui
 ```
 
@@ -191,7 +191,7 @@ Transmettez au besoin le dernier `HANDOFF.md` à l’agent. Chaque `exports/<ver
 
 Ouvrez une ancienne version ou importez un JSON dans `Historique`. Enregistrer crée une nouvelle version. Si une autre fenêtre a enregistré, téléchargez le JSON avant de recharger.
 
-`Télécharger le JSON` → `downloads/` · 0.4.8
+`Télécharger le JSON` → `downloads/` · 0.4.10
 
 ## De l’analyse REA Video au montage dans Capsule Cinema
 

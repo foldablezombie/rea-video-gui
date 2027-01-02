@@ -102,7 +102,7 @@ const Finishing=(()=>{
   for(const x of [a,b]){x.min=c.a;x.max=c.b;x.step=1;x.style.width='88px'}
   const read=()=>{
    const x=+a.value,y=+b.value;
-   if(!Number.isInteger(x)||!Number.isInteger(y)||x<c.a||y>c.b||x>=y)throw Error(tr('구간은 한 프레임 이상이어야 합니다.'));
+   if(!a.value||!b.value||!Number.isInteger(x)||!Number.isInteger(y)||x<c.a||y>c.b||x>=y)throw Error(tr('구간은 한 프레임 이상이어야 합니다.'));
    return {a:x,b:y}
   };
   return {a,b,read,node:row(label('In · f',a),label('Out · f',b),tag('small','[In, Out)'))}
@@ -160,7 +160,7 @@ const Finishing=(()=>{
    const r=await call('loop',{scope:area.read(),pad:pad.checked?Math.round(fps):0});
    const player=tag('video');player.loop=true;player.muted=true;player.controls=true;
    player.src='preview?key='+encodeURIComponent(r.file);
-   play.replaceChildren(tag('small',['원본','현재 편집본','후보'].map(tr).join('   /   ')+' · '+r.a+'–'+r.b+' f'),player);
+   play.replaceChildren(tag('small',['원본','현재 편집본','후보'].map(tr).join('   /   ')+' · '+DeskContext.span(r)),player);
    ui.note('');await player.play().catch(()=>{})
   });
   const exportBtn=ui.btn('전후 비교 MP4',async()=>{
@@ -180,7 +180,7 @@ const Finishing=(()=>{
   const {body,actions,btn,commit,note}=ui;
   const canvas=()=>{const x=tag('canvas');[x.width,x.height]=D.size;return x};
   const view=canvas(),edit=canvas(),protect=canvas(),tint=canvas();
-  let frameNo=clamp(head,scope.a,scope.b-1),data,images,dirtyMask=false,previous=null;
+  let frameNo=clamp(head,scope.a,scope.b-1),data,images,dirtyMask=false;
   const call=(action,args={})=>op('finishing',action,{task:t.id,candidate:c.id,scope,...args});
   const strip=el('range',frameNo),zoomLevel=el('range',1),brush=el('range',Math.max(5,Math.round(D.size[0]/35)));
   strip.min=scope.a;strip.max=scope.b-1;strip.className='grow';strip.id='fnStrip';
@@ -207,8 +207,11 @@ const Finishing=(()=>{
    }
    context.putImageData(pixels,0,0)
   }
+  const history=Desk.maskHistory(edit,protect,interp,(dirty)=>{
+   dirtyMask=dirty;ui.dirty(dirty);paint();warnings();note(tr(dirty?'저장 전':'저장됨'))
+  });
   function mark(){
-   previous??=[edit,protect].map(x=>x.getContext('2d').getImageData(0,0,w,h));
+   history.push();
    dirtyMask=true;ui.dirty(true);apply.disabled=true;note(tr('저장 전'))
   }
   async function load(n){
@@ -228,7 +231,7 @@ const Finishing=(()=>{
    if(!wrap.isConnected)return;
    data=r;images=prepared;frameNo=f;strip.value=f;marker.textContent=time(f)+' · '+f+' f';
    for(const [x,k] of [[edit,'edit'],[protect,'protect']])x.getContext('2d').drawImage(prepared[k],0,0);
-   view.style.pointerEvents='';dirtyMask=false;previous=null;ui.dirty(false);paint();warnings();
+   view.style.pointerEvents='';dirtyMask=false;history.reset();ui.dirty(false);paint();warnings();
    info.textContent=[tr('보호 영역 침범')+' '+r.hit+' px',tr('영역 밖')+' '+r.outside+' px',r.valid?'✓':'⚠ '+tr('마스크를 확인하세요.')].join(' · ');
    note('')
   }
@@ -264,11 +267,13 @@ const Finishing=(()=>{
   }
   view.onpointerdown=e=>{if(!images||e.button!==0)return;view.setPointerCapture(e.pointerId);mark();stroke(e)};
   view.onpointermove=e=>{if(last&&view.hasPointerCapture(e.pointerId))stroke(e)};
-  view.onlostpointercapture=view.onpointerup=view.onpointercancel=()=>last=null;
+  view.onlostpointercapture=view.onpointerup=()=>{if(last)history.finish();last=null};
+  view.onpointercancel=()=>{if(last)history.cancel();last=null};
+  view.oncontextmenu=e=>e.preventDefault();
   zoomLevel.oninput=()=>view.style.width=(100*+zoomLevel.value)+'%';
   strip.onchange=()=>ui.run(()=>load(+strip.value));strip.oninput=()=>marker.textContent=time(+strip.value);
   base.onchange=diff.onchange=overlay.onchange=paint;
-  interp.onchange=()=>{mark();note(tr('기준 프레임 저장'))};
+  interp.onchange=()=>{interp.checked=!interp.checked;mark();interp.checked=!interp.checked;history.finish();note(tr('기준 프레임 저장'))};
   async function save(remove){
    if(!data)return;
    const upload=async x=>{
@@ -277,7 +282,7 @@ const Finishing=(()=>{
    };
    const r=await call('anchor',{frame:frameNo,remove,interpolate:interp.checked,...(remove?{}:{edit:await upload(edit),protect:await upload(protect)})});
    await commit(r);c=r.review.tasks.find(x=>x.id===t.id).candidates.find(x=>x.id===c.id);
-   dirtyMask=false;previous=null;await load(frameNo)
+   dirtyMask=false;history.reset();await load(frameNo)
   }
   const check=btn('구간 검사',async()=>{
    if(dirtyMask)return note(tr('기준 프레임 저장'),true);
@@ -289,13 +294,13 @@ const Finishing=(()=>{
    if(!await ask(tr('선택 영역 승인')+' · '+scope.a+'–'+scope.b+' f\n'+tr('보호 영역과 음원은 유지합니다.')))return;
    const r=await call('patch',{confirm:true,reason});await commit(r);ui.applied(r.result)
   },'primary');
-  apply.disabled=true;apply.id='fnApply';
+  apply.disabled=true;apply.id='fnApply';apply.title=tr('구간 검사');
   const saveBtn=btn('기준 프레임 저장',()=>save(false));saveBtn.id='fnAnchor';
   body.append(row(tool,label('펜 굵기',brush),label('확대',zoomLevel),base),
    row(label('겹치기',overlay),label('실제 변경',diff),tag('small',['🟢 '+tr('수정 영역'),'🟠 '+tr('보호'),'🔴 '+tr('보호 영역 침범'),'🟣 '+tr('영역 밖')].join(' · '))),
    wrap,row(btn('‹',()=>load(frameNo-1)),strip,btn('›',()=>load(frameNo+1)),marker),info,
-   row(btn('실행 취소',()=>{if(previous){[edit,protect].forEach((x,i)=>x.getContext('2d').putImageData(previous[i],0,0));previous=null;paint()}}),
-    btn('초기화',()=>{mark();const ctx=edit.getContext('2d');ctx.fillStyle='black';ctx.fillRect(0,0,w,h);paint()}),
+   row(...history.buttons,
+    btn('초기화',()=>{mark();const ctx=edit.getContext('2d');ctx.fillStyle='black';ctx.fillRect(0,0,w,h);history.finish();paint()}),
     label('앞뒤 기준점 사이 보간',interp),saveBtn,btn('기준점 삭제',()=>save(true))),report);
   actions.append(btn('결과 비교',async()=>{if(await ui.leave())ui.back()}),check,apply);
   await load(frameNo)

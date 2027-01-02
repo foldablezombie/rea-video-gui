@@ -75,6 +75,7 @@ const Requests=(()=>{
   }));
   selected.onclick=()=>review(values());allBtn.onclick=()=>{const on=checks.some(b=>!b.checked);for(const b of checks)b.checked=on;count()};count()
  }
+ $('itemReview').addEventListener('close',()=>{$('deskSend').hidden=true});
  $('itemClose').onclick=()=>$('itemReview').close();
  function previews(data,path,images){
   const token=path.split(/[\\/]/).at(-2);

@@ -1,4 +1,4 @@
-# rea-video-gui 0.4.8 · Handbuch
+# rea-video-gui 0.4.10 · Handbuch
 
 [← README](../README_de.md)
 
@@ -36,7 +36,7 @@ Markiere nur die gewünschte Ebene und wähle **Agentenanfrage**. Prüfe den Auf
 
 Wähle den Abschnitt, beschreibe die Änderung und prüfe die angekreuzten Ebenen. Füge den Auftrag und den Pfad zu `request.json` in eine Desktop-KI mit Zugriff auf den Projektordner ein und sende die Nachricht. Beim Kopieren allein wird nichts gesendet.
 
-### 0.4.8 · Schnellaktionen `⌘K / Ctrl+K`
+### 0.4.10 · Schnellaktionen `⌘K / Ctrl+K`
 
 Über **☰** öffnen Sie Einstellungen, Besetzung, erweiterte Produktion und Verlauf. Wählen Sie links eine Ebene, markieren Sie das Video mit den Werkzeugen darunter und geben Sie rechts die Anweisung ein. Unter **•••** können Sie Änderungen anwenden oder verwerfen.
 
@@ -63,7 +63,7 @@ Allgemein · Anzeigesprache · Tastenkürzel · Skizze · Zeitleiste · Agentena
 
 Der Agent wählt Skills und Methoden standardmäßig selbst. In den Einstellungen kannst du Skills pro Schritt zuweisen. Bei Teiländerungen und Produktionsaufträgen enthält die Kopie eine kurze Anweisung und den Pfad zu `request.json` mit Umfang, Referenzen und Freigaben.
 
-## Aufträge · 0.4.8
+## Aufträge · 0.4.10
 
 Führe die Anfrage in der Desktop-App aus. `$rea-video` prüft das gesamte Video. `$capsule-cinema` übernimmt die Analyse für die Produktion. Prüfe nach Eingang von `complete.json` die Berichte und fehlenden Dateien unter Analyse und speichere die ZIP-Datei.
 
@@ -73,7 +73,7 @@ Unter **Anfragen und Ergebnisse** lassen sich Ebenen aus mehreren Bildern bünde
 
 Die Videofreigabe ersetzt ganze Bilder im Bereich. Der Ton bleibt erhalten.
 
-## 0.4.8 · D / X / Enter
+## 0.4.10 · D / X / Enter
 
 **Änderung hinzufügen** · **Eigenschaften** · **Änderungsbereich** · **Arbeitsbereich** · **Leere Spuren ausblenden**
 
@@ -120,13 +120,13 @@ Ersetze in Remake257 von Sekunde 20 bis 29 die Kekse durch Shampooschaum. Der We
 
 Entpacke das gesamte Archiv und behalte die Ordnerstruktur bei. Der Editor öffnet ein eigenes Tauri-2-Fenster.
 
-- **macOS · Apple Silicon**　`rea-video-gui-0.4.8-macos-arm64.zip` → `rea-video-gui.app`
-- **Windows x64**　`rea-video-gui-0.4.8-windows-x64.zip` → `rea-video-gui.exe` · WebView2
-- **Linux x64 · glibc**　`rea-video-gui-0.4.8-linux-x64.tar.gz` → `./rea-video-gui` · WebKitGTK 4.1 + GStreamer
+- **macOS · Apple Silicon**　`rea-video-gui-0.4.10-macos-arm64.zip` → `rea-video-gui.app`
+- **Windows x64**　`rea-video-gui-0.4.10-windows-x64.zip` → `rea-video-gui.exe` · WebView2
+- **Linux x64 · glibc**　`rea-video-gui-0.4.10-linux-x64.tar.gz` → `./rea-video-gui` · WebKitGTK 4.1 + GStreamer
 
 ```sh
-tar -xzf rea-video-gui-0.4.8-linux-x64.tar.gz
-cd rea-video-gui-0.4.8-linux-x64
+tar -xzf rea-video-gui-0.4.10-linux-x64.tar.gz
+cd rea-video-gui-0.4.10-linux-x64
 ./rea-video-gui
 ```
 
@@ -191,7 +191,7 @@ Gib dem Agenten die aktuelle `HANDOFF.md`. Jeder Ordner `exports/<version>/` ent
 
 Öffne unter `Verlauf` eine alte Version oder importiere JSON. Speichern erzeugt eine neue Version. Hat ein anderes Fenster gespeichert, lade vor dem Aktualisieren die JSON-Datei herunter.
 
-`JSON herunterladen` → `downloads/` · 0.4.8
+`JSON herunterladen` → `downloads/` · 0.4.10
 
 ## Von der Analyse mit REA Video zum Schnitt mit Capsule Cinema
 

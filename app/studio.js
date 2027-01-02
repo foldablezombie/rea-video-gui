@@ -778,7 +778,7 @@ async function init(){
  RecipeShelf.warm(D.state.base);
  version=D.version;fps=D.fps;N=Math.round(D.duration*fps);
  for(const s of [...D.shots,...D.units]){s.a=frame(s.start);s.b=frame(s.end)}
- $('projectName').textContent=D.name+' · '+tr(D.kind);$('projectName').title=D.root;document.title=D.name+' · rea-video-gui 0.4.8';
+ $('projectName').textContent=D.name+' · '+tr(D.kind);$('projectName').title=D.root;document.title=D.name+' · rea-video-gui 0.4.10';
  $('resolution').textContent=D.size.join(' × ')+'   ·   '+Number(fps.toFixed(3))+' fps';
  
  $('stage').tabIndex=-1;$('duration').textContent=time(N);$('scale').value=Prefs.get('zoom');

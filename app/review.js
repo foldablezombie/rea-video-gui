@@ -165,13 +165,14 @@ const Review=(()=>{
   for(const j of work){
    const item=btn('',()=>openJob(j.id),j.active&&pane==='waiting'?'on':'');
    item.dataset.job=j.id;
-   item.append(tag('b',j.title),tag('small',j.label),tag('small',clock(j.bounds)+' · '+tr('작업 상세')));
-   box.append(item)
+   item.append(tag('b',j.title),tag('small',j.label),tag('small',tr('작업 상세')));
+   DeskContext.card(item,j);box.append(item)
   }
   for(const t of filtered){
    const b=btn('',()=>switchTo(t.id,t.candidates.length?'compare':'edit'),t.id===activeId?'on':'');
    const event=store().log.filter(x=>x.task===t.id).at(-1);
-   b.append(tag('b',t.title),tag('small',clock(t)),tag('small',t.layers.length+' '+tr('레이어')+' · '+t.candidates.length+' '+tr('후보')+(event?' · '+status(event):'')));
+   b.append(tag('b',t.title),tag('small',t.layers.length+' '+tr('레이어')+' · '+t.candidates.length+' '+tr('후보')+(event?' · '+status(event):'')));
+   DeskContext.card(b,t);
    if(Finishing.violation(t))b.append(tag('small','⚠ '+tr('보호 영역 침범'),'fnWarn'));
    if(t.retry)b.append(tag('small','↳ '+tr('다시 요청')));
    const units=D.units.filter(u=>crosses(t,u)).map(u=>u.id);
@@ -420,17 +421,21 @@ const Review=(()=>{
   }
   Finishing.media(ui,t,c,reason);
   if(c.lane==='video')actions.append(btn('미리보기',()=>zoom(url(c.key,'clip'),c.name,true)));
-  const approve=btn('승인',async()=>{
+  const guarded=()=>{
    const linked=available().filter(x=>t.layers.includes(x.id));
    const selectedArea=ui.scope?.()||c;
-   if(selectedArea.a!==c.a||selectedArea.b!==c.b||c.audit||c.anchors||t.layers.length>1||t.retry?.protection?.length||linked.some(x=>
-    x.sketch.layers.some(l=>l.kind==='protect'&&l.visible)||(['add','remove','replace'].includes(x.layer.kind)&&(!x.layer.meaning||x.layer.meaning==='mask')))){
+   return (selectedArea.a!==c.a||selectedArea.b!==c.b||c.audit||c.anchors||t.layers.length>1||t.retry?.protection?.length||linked.some(x=>
+    x.sketch.layers.some(l=>l.kind==='protect'&&l.visible)||(['add','remove','replace'].includes(x.layer.kind)&&(!x.layer.meaning||x.layer.meaning==='mask')))) || (P.review?.log||[]).some(x=>x.kind==='approve'&&x.lane===c.lane&&x.task!==t.id&&x.a<c.b&&c.a<x.b);
+  };
+  const approve=btn('승인',async()=>{
+   if(guarded()){
     return ui.mask(t,c,ui.scope?ui.scope():{a:c.a,b:c.b},reason.value)
    }
    if(!await ask((c.lane==='video'?tr('영상 승인 시 이 구간의 화면 전체를 교체합니다. 음원은 유지합니다.'):tr('키프레임'))+' · '+clock(c)+' · '+tr('승인')+'?'))return;
    await result('approve',t,{candidate:c.id,reason:reason.value})
   },'primary');
   actions.append(tag('span',undefined,'grow'),btn('반려',()=>result('reject',t,{candidate:c.id,reason:reason.value})),approve);
+  Desk.compare({screens,slider,approve,guarded,body,t,c,reason,scrub,readScope:()=>ui.scope?.()||c});
   let timer,seq=0;
   function scrub(delta){
    const f=clamp(+slider.value+delta,c.a,c.b-1),token=++seq;
@@ -450,9 +455,13 @@ const Review=(()=>{
     try{
      await Promise.all(images.map(async(im,i)=>{
       im.title=names[i];if(!urls[i]){im.removeAttribute('src');im.alt='—';return}
-      im.src=urls[i];await im.decode()
+      const ready=Desk.take(urls[i]);
+      if(ready){
+       ready.alt=tr(captions[i]);ready.title=names[i];ready.onclick=()=>zoom(ready.src,ready.title);
+       im.replaceWith(ready);images[i]=ready
+      }else{im.alt=tr(captions[i]);im.src=urls[i];await im.decode()}
      }));
-     if(token===seq&&screens.isConnected){approve.disabled=false;note('')}
+     if(token===seq&&screens.isConnected){approve.disabled=false;note('');Desk.warm(screens,c,f,frameURL)}
     }catch(e){if(token===seq&&screens.isConnected)note(tr('미디어를 처리할 수 없습니다.'),true)}
    },75)
   }

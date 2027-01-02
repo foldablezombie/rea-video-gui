@@ -1278,7 +1278,18 @@ const Sketch=(()=>{
   }
   return true
  }
- return {saveVersion,gate,settle,switchSketch,replaceProject,keydown,canRestore,prepareRestore,
+ // Render only included artwork. Selection handles and onion skins are editor chrome.
+ function drawSelection(ctx,records){
+  for(const {s,l} of records){
+   if(!l.visible||!l.opacity)continue;
+   const layer=document.createElement('canvas');
+   layer.width=s.width||ctx.canvas.width;layer.height=s.height||ctx.canvas.height;
+   paintLayer(l,layer);
+   if(s===draft)art.paint(l,layer.getContext('2d'));
+   ctx.save();ctx.globalAlpha=l.opacity;ctx.drawImage(layer,0,0,ctx.canvas.width,ctx.canvas.height);ctx.restore()
+  }
+ }
+ return {drawSelection,saveVersion,gate,settle,switchSketch,replaceProject,keydown,canRestore,prepareRestore,
   async resumeRedo(item){
    const s=P.sketches.find(x=>x.id===item.id);
    if(!s||draft)return;
@@ -1292,7 +1303,7 @@ const Sketch=(()=>{
    return item&&{order:item[5],name:item[2],sketch:true}
   },
   resumeHistory(){remix.position();remix.counts();schedule()},
-  textDraft,finishText,kindLabel:k=>tr(kinds[k]?.[0]||k),live:()=>draft,marked:()=>!!draft&&!!current().commands.length,active:()=>!!draft,idleBrush,pen,release,finish,preferences,autosave,discardRecovery,hasDraft,pauseView,agentState,agentEdit,remix,open,lane,markers,list,changes,recover,flush:()=>queue,saved:()=>{pendingState=false;timedState=null;clearTimeout(backupTimer);if(hasDraft())schedule()},updated:()=>{
+  textDraft,finishText,toolLabel:k=>tr(tools[k]?.[1]||k),kindLabel:k=>tr(kinds[k]?.[0]||k),live:()=>draft,marked:()=>!!draft&&!!current().commands.length,active:()=>!!draft,idleBrush,pen,release,finish,preferences,autosave,discardRecovery,hasDraft,pauseView,agentState,agentEdit,remix,open,lane,markers,list,changes,recover,flush:()=>queue,saved:()=>{pendingState=false;timedState=null;clearTimeout(backupTimer);if(hasDraft())schedule()},updated:()=>{
   if(!dirty&&!draft&&timedState!==null){
    pendingState=false;timedState=null;clearTimeout(backupTimer);
    queue=queue.then(()=>api('sketch-draft',{clear:true,version})).catch(error)

@@ -8,7 +8,7 @@
 
 이미 구독하는 AI로 원본의 편집 리듬을 살려 영상을 리메이크하세요. REA Video가 분석한 컷 위에 바꿀 곳과 보호할 곳을 표시하고, AI 에이전트를 통해 Capsule Cinema에 제작을 요청하세요. 결과를 비교해 승인한 영역만 합성할 수 있습니다.<br><sub>rea-video-gui는 두 원본 프로젝트와 별도로 개발한 독립 편집기입니다.</sub>
 
-[**v0.4.8**](https://github.com/foldablezombie/rea-video-gui/releases/tag/v0.4.8) · [macOS (Apple Silicon)](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.8/rea-video-gui-0.4.8-macos-arm64.zip) · [Windows x64](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.8/rea-video-gui-0.4.8-windows-x64.zip) · [Linux x64](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.8/rea-video-gui-0.4.8-linux-x64.tar.gz)
+[**v0.4.10**](https://github.com/foldablezombie/rea-video-gui/releases/tag/v0.4.10) · [macOS (Apple Silicon)](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.10/rea-video-gui-0.4.10-macos-arm64.zip) · [Windows x64](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.10/rea-video-gui-0.4.10-windows-x64.zip) · [Linux x64](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.10/rea-video-gui-0.4.10-linux-x64.tar.gz)
 
 [**AI 영상 편집 도구 비교**](README_ko.md#compare) · [왜 기존 AI 구독을 활용하나요?](README_ko.md#subscription) · [화면으로 따라 하기](README_ko.md#walkthrough)
 
@@ -120,9 +120,9 @@ https://github.com/JuneYaooo/capsule-cinema
 
 [GitHub Releases](https://github.com/foldablezombie/rea-video-gui/releases)에서 운영체제에 맞는 압축 파일을 받아 전부 풀고, 실행 파일과 동봉된 폴더를 함께 두세요. [FFmpeg](https://ffmpeg.org/download.html)를 설치하고 터미널에서 `ffmpeg`와 `ffprobe`를 모두 실행할 수 있도록 PATH를 설정하세요.
 
-- **macOS · Apple Silicon**　`rea-video-gui-0.4.8-macos-arm64.zip` → `rea-video-gui.app`
-- **Windows x64 · WebView2**　`rea-video-gui-0.4.8-windows-x64.zip` → `rea-video-gui.exe`
-- **Linux x64 · glibc · WebKitGTK 4.1 · GStreamer**　`rea-video-gui-0.4.8-linux-x64.tar.gz` → `./rea-video-gui`
+- **macOS · Apple Silicon**　`rea-video-gui-0.4.10-macos-arm64.zip` → `rea-video-gui.app`
+- **Windows x64 · WebView2**　`rea-video-gui-0.4.10-windows-x64.zip` → `rea-video-gui.exe`
+- **Linux x64 · glibc · WebKitGTK 4.1 · GStreamer**　`rea-video-gui-0.4.10-linux-x64.tar.gz` → `./rea-video-gui`
 
 ## 빠른 시작 · 두 번째 컷을 밤으로 바꾸기
 
@@ -308,7 +308,7 @@ G 트랙에서 생성 단위를 선택하고 REA 탭에서 원본 분석을 확�
 
 ### 폴더를 끌어놓으면 복사되나요?
 
-0.4.8 데스크톱 앱은 원본을 바로 엽니다. 브라우저 모드에서 끌어놓으면 `imports/`에 복사됩니다. 원본 경로로 열려면 `폴더 선택…`을 사용하세요.
+0.4.10 데스크톱 앱은 원본을 바로 엽니다. 브라우저 모드에서 끌어놓으면 `imports/`에 복사됩니다. 원본 경로로 열려면 `폴더 선택…`을 사용하세요.
 
 ### 이전 작업을 어떻게 이어가나요?
 
