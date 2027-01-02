@@ -2,6 +2,8 @@
 
 [English](../README.md) | [한국어](README_ko.md) | [简体中文](README_zh.md) | [Русский](README_ru.md) | [日本語](README_ja.md) | [Español](README_es.md) | [Português](README_pt.md) | [Français](README_fr.md) | [Deutsch](README_de.md) | [Tiếng Việt](README_vi.md) | **বাংলা** | [Türkçe](README_tr.md)
 
+![রোবটটি নিজের হাসি অক্ষুণ্ন রেখে শুধু রংধনুরঙা ফেনার পরিবর্তনটি অনুমোদন করে।](assets/approve-en.gif)
+
 ## এআই আরও বুদ্ধিমান হয়। সিদ্ধান্ত থাকে আপনার হাতে।
 
 রোবটের মাথার ফেনায় দিন রংধনুর রং, হাসিটা থাকুক আগের মতো। কথায় বোঝানো কঠিন হলে ভিডিওর ওপর এঁকে দেখান।
@@ -12,7 +14,7 @@
 
 <sub>ভিডিও তৈরিতে বাড়তি খরচ হতে পারে।</sub>
 
-[**▶ ২০ সেকেন্ডের অ্যানিমেশন দেখুন (ইংরেজি)**](assets/approve-en.mp4) · [নমুনা ডাউনলোড করুন](assets/sample/Sail.zip) · [ভিডিও সম্পাদনার মাসিক খরচের তুলনা](README_bn.md#subscription)
+[নমুনা ডাউনলোড করুন](assets/sample/Sail.zip) · [ভিডিও সম্পাদনার মাসিক খরচের তুলনা](README_bn.md#subscription)
 
 [**v0.4.10**](https://github.com/foldablezombie/rea-video-gui/releases/tag/v0.4.10) · [macOS (Apple Silicon)](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.10/rea-video-gui-0.4.10-macos-arm64.zip) · [Windows x64](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.10/rea-video-gui-0.4.10-windows-x64.zip) · [Linux x64](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.10/rea-video-gui-0.4.10-linux-x64.tar.gz)
 

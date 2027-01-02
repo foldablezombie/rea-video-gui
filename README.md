@@ -2,6 +2,8 @@
 
 **English** | [한국어](i18n/README_ko.md) | [简体中文](i18n/README_zh.md) | [Русский](i18n/README_ru.md) | [日本語](i18n/README_ja.md) | [Español](i18n/README_es.md) | [Português](i18n/README_pt.md) | [Français](i18n/README_fr.md) | [Deutsch](i18n/README_de.md) | [Tiếng Việt](i18n/README_vi.md) | [বাংলা](i18n/README_bn.md) | [Türkçe](i18n/README_tr.md)
 
+![A robot approves rainbow suds while keeping its original smile.](i18n/assets/approve-en.gif)
+
 ## AI gets smarter. You stay in control.
 
 Give the robot rainbow suds. Keep its smile. Draw on the video to show your AI assistant exactly what you mean.
@@ -12,7 +14,7 @@ Give the robot rainbow suds. Keep its smile. Draw on the video to show your AI a
 
 <sub>Video generation may cost extra.</sub>
 
-[**▶ Watch the 20-second animation**](i18n/assets/approve-en.mp4) · [Try the sample](i18n/assets/sample/Sail.zip) · [Compare monthly editing costs](README.md#subscription)
+[Try the sample](i18n/assets/sample/Sail.zip) · [Compare monthly editing costs](README.md#subscription)
 
 [**v0.4.10**](https://github.com/foldablezombie/rea-video-gui/releases/tag/v0.4.10) · [macOS (Apple Silicon)](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.10/rea-video-gui-0.4.10-macos-arm64.zip) · [Windows x64](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.10/rea-video-gui-0.4.10-windows-x64.zip) · [Linux x64](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.10/rea-video-gui-0.4.10-linux-x64.tar.gz)
 

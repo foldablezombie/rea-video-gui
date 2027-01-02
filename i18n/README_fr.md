@@ -2,6 +2,8 @@
 
 [English](../README.md) | [한국어](README_ko.md) | [简体中文](README_zh.md) | [Русский](README_ru.md) | [日本語](README_ja.md) | [Español](README_es.md) | [Português](README_pt.md) | **Français** | [Deutsch](README_de.md) | [Tiếng Việt](README_vi.md) | [বাংলা](README_bn.md) | [Türkçe](README_tr.md)
 
+![Le robot garde son sourire et valide uniquement la mousse arc-en-ciel.](assets/approve-en.gif)
+
 ## L’IA progresse. Vous gardez la main.
 
 Donnez à la mousse du robot les couleurs de l’arc-en-ciel et gardez son sourire intact. Dessinez sur la vidéo ce qui est difficile à décrire.
@@ -12,7 +14,7 @@ Donnez à la mousse du robot les couleurs de l’arc-en-ciel et gardez son souri
 
 <sub>La génération vidéo peut être facturée séparément.</sub>
 
-[**▶ Voir l’animation de 20 s (anglais)**](assets/approve-en.mp4) · [Essayer l’exemple](assets/sample/Sail.zip) · [Comparer les frais mensuels de montage](README_fr.md#subscription)
+[Essayer l’exemple](assets/sample/Sail.zip) · [Comparer les frais mensuels de montage](README_fr.md#subscription)
 
 [**v0.4.10**](https://github.com/foldablezombie/rea-video-gui/releases/tag/v0.4.10) · [macOS (Apple Silicon)](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.10/rea-video-gui-0.4.10-macos-arm64.zip) · [Windows x64](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.10/rea-video-gui-0.4.10-windows-x64.zip) · [Linux x64](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.10/rea-video-gui-0.4.10-linux-x64.tar.gz)
 

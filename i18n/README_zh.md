@@ -2,6 +2,8 @@
 
 [English](../README.md) | [한국어](README_ko.md) | **简体中文** | [Русский](README_ru.md) | [日本語](README_ja.md) | [Español](README_es.md) | [Português](README_pt.md) | [Français](README_fr.md) | [Deutsch](README_de.md) | [Tiếng Việt](README_vi.md) | [বাংলা](README_bn.md) | [Türkçe](README_tr.md)
 
+![机器人保留原来的笑容，只批准将泡沫变成彩虹色。](assets/approve-en.gif)
+
 ## AI 不断进步，创作由你掌控。
 
 把机器人头上的泡沫变成彩虹色，保留它的微笑。难以用语言描述的细节，直接在视频上画出来。
@@ -12,7 +14,7 @@
 
 <sub>生成视频可能另行收费。</sub>
 
-[**▶ 观看 20 秒动画（英语）**](assets/approve-en.mp4) · [下载示例](assets/sample/Sail.zip) · [比较每月视频剪辑费用](README_zh.md#subscription)
+[下载示例](assets/sample/Sail.zip) · [比较每月视频剪辑费用](README_zh.md#subscription)
 
 [**v0.4.10**](https://github.com/foldablezombie/rea-video-gui/releases/tag/v0.4.10) · [macOS (Apple Silicon)](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.10/rea-video-gui-0.4.10-macos-arm64.zip) · [Windows x64](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.10/rea-video-gui-0.4.10-windows-x64.zip) · [Linux x64](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.10/rea-video-gui-0.4.10-linux-x64.tar.gz)
 

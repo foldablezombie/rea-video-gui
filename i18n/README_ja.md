@@ -2,6 +2,8 @@
 
 [English](../README.md) | [한국어](README_ko.md) | [简体中文](README_zh.md) | [Русский](README_ru.md) | **日本語** | [Español](README_es.md) | [Português](README_pt.md) | [Français](README_fr.md) | [Deutsch](README_de.md) | [Tiếng Việt](README_vi.md) | [বাংলা](README_bn.md) | [Türkçe](README_tr.md)
 
+![ロボットが元の笑顔を残し、虹色の泡だけを承認します。](assets/approve-en.gif)
+
 ## AI は進化する。演出を決めるのはあなたです。
 
 ロボットの泡は虹色に、笑顔はそのままに。言葉にしにくい指示は、映像に直接描いて伝えましょう。
@@ -12,7 +14,7 @@
 
 <sub>動画生成には別途料金がかかる場合があります。</sub>
 
-[**▶ 20 秒のアニメを見る（英語）**](assets/approve-en.mp4) · [サンプルを入手](assets/sample/Sail.zip) · [動画編集の月額費用を比較](README_ja.md#subscription)
+[サンプルを入手](assets/sample/Sail.zip) · [動画編集の月額費用を比較](README_ja.md#subscription)
 
 [**v0.4.10**](https://github.com/foldablezombie/rea-video-gui/releases/tag/v0.4.10) · [macOS (Apple Silicon)](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.10/rea-video-gui-0.4.10-macos-arm64.zip) · [Windows x64](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.10/rea-video-gui-0.4.10-windows-x64.zip) · [Linux x64](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.10/rea-video-gui-0.4.10-linux-x64.tar.gz)
 

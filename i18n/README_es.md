@@ -2,6 +2,8 @@
 
 [English](../README.md) | [한국어](README_ko.md) | [简体中文](README_zh.md) | [Русский](README_ru.md) | [日本語](README_ja.md) | **Español** | [Português](README_pt.md) | [Français](README_fr.md) | [Deutsch](README_de.md) | [Tiếng Việt](README_vi.md) | [বাংলা](README_bn.md) | [Türkçe](README_tr.md)
 
+![El robot conserva su sonrisa y aprueba solo la espuma de colores.](assets/approve-en.gif)
+
 ## La IA mejora. Tú sigues al mando.
 
 Dale a la espuma del robot los colores del arcoíris y conserva su sonrisa. Dibuja sobre el vídeo lo que cuesta explicar con palabras.
@@ -12,7 +14,7 @@ Dale a la espuma del robot los colores del arcoíris y conserva su sonrisa. Dibu
 
 <sub>Generar vídeo puede tener un coste aparte.</sub>
 
-[**▶ Ver la animación de 20 s (inglés)**](assets/approve-en.mp4) · [Probar el ejemplo](assets/sample/Sail.zip) · [Comparar costes mensuales de edición](README_es.md#subscription)
+[Probar el ejemplo](assets/sample/Sail.zip) · [Comparar costes mensuales de edición](README_es.md#subscription)
 
 [**v0.4.10**](https://github.com/foldablezombie/rea-video-gui/releases/tag/v0.4.10) · [macOS (Apple Silicon)](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.10/rea-video-gui-0.4.10-macos-arm64.zip) · [Windows x64](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.10/rea-video-gui-0.4.10-windows-x64.zip) · [Linux x64](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.10/rea-video-gui-0.4.10-linux-x64.tar.gz)
 

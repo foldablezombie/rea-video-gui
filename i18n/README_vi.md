@@ -2,6 +2,8 @@
 
 [English](../README.md) | [한국어](README_ko.md) | [简体中文](README_zh.md) | [Русский](README_ru.md) | [日本語](README_ja.md) | [Español](README_es.md) | [Português](README_pt.md) | [Français](README_fr.md) | [Deutsch](README_de.md) | **Tiếng Việt** | [বাংলা](README_bn.md) | [Türkçe](README_tr.md)
 
+![Rô-bốt giữ nguyên nụ cười và chỉ duyệt phần bọt có màu cầu vồng.](assets/approve-en.gif)
+
 ## AI ngày càng thông minh. Bạn vẫn là người quyết định.
 
 Đổi bọt xà phòng trên đầu rô-bốt thành bảy sắc cầu vồng và giữ nguyên nụ cười. Hãy vẽ lên video những gì khó diễn tả bằng lời.
@@ -12,7 +14,7 @@
 
 <sub>Việc tạo video có thể phát sinh phí riêng.</sub>
 
-[**▶ Xem hoạt hình 20 giây (tiếng Anh)**](assets/approve-en.mp4) · [Thử dự án mẫu](assets/sample/Sail.zip) · [So sánh chi phí chỉnh sửa video hằng tháng](README_vi.md#subscription)
+[Thử dự án mẫu](assets/sample/Sail.zip) · [So sánh chi phí chỉnh sửa video hằng tháng](README_vi.md#subscription)
 
 [**v0.4.10**](https://github.com/foldablezombie/rea-video-gui/releases/tag/v0.4.10) · [macOS (Apple Silicon)](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.10/rea-video-gui-0.4.10-macos-arm64.zip) · [Windows x64](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.10/rea-video-gui-0.4.10-windows-x64.zip) · [Linux x64](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.10/rea-video-gui-0.4.10-linux-x64.tar.gz)
 

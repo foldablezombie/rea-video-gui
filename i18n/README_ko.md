@@ -2,6 +2,8 @@
 
 [English](../README.md) | **한국어** | [简体中文](README_zh.md) | [Русский](README_ru.md) | [日本語](README_ja.md) | [Español](README_es.md) | [Português](README_pt.md) | [Français](README_fr.md) | [Deutsch](README_de.md) | [Tiếng Việt](README_vi.md) | [বাংলা](README_bn.md) | [Türkçe](README_tr.md)
 
+![로봇이 원래 미소는 그대로 지키고 무지개색 거품만 승인합니다.](assets/approve-ko.gif)
+
 ## AI는 계속 발전합니다. 연출은 당신이 결정합니다.
 
 로봇의 거품은 무지개색으로, 미소는 그대로. 말로 설명하기 어려운 편집 의도를 영상 위에 직접 그려 보세요.
@@ -12,7 +14,7 @@
 
 <sub>영상 생성에는 별도 비용이 들 수 있습니다.</sub>
 
-[**▶ 20초 애니메이션 보기**](assets/approve-ko.mp4) · [예제 다운로드](assets/sample/Sail.zip) · [월간 영상 편집 비용 비교](README_ko.md#subscription)
+[예제 다운로드](assets/sample/Sail.zip) · [월간 영상 편집 비용 비교](README_ko.md#subscription)
 
 [**v0.4.10**](https://github.com/foldablezombie/rea-video-gui/releases/tag/v0.4.10) · [macOS (Apple Silicon)](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.10/rea-video-gui-0.4.10-macos-arm64.zip) · [Windows x64](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.10/rea-video-gui-0.4.10-windows-x64.zip) · [Linux x64](https://github.com/foldablezombie/rea-video-gui/releases/download/v0.4.10/rea-video-gui-0.4.10-linux-x64.tar.gz)
 
